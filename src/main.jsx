@@ -22,11 +22,11 @@ import "@fontsource/noto-naskh-arabic/arabic-600.css";
 import "./style.css";
 import "./montaj.css";
 import { Play, tone } from "./play";
-import { Profile, Welcome, Masuk } from "./profile";
+import { Profile, Welcome } from "./profile";
 import { Home, List, menu } from "./home";
 import { Results, modeNames } from "./results";
-import { client, currentAccount, loadCloud, saveCloud } from "./cloud";
-import { book, read, store, merge, diff, starsOf, markDay, spellable } from "./progress";
+import { client, currentAccount, googleLast, googleReady, loadCloud, saveCloud } from "./cloud";
+import { book, read, store, merge, diff, starsOf, gamesOf, markDay, spellable } from "./progress";
 import { url, parse, legacy } from "./rute";
 import { jaga, pesan } from "./jaga";
 import { arked, isArked } from "./arked";
@@ -35,11 +35,9 @@ import { Tips, Tour, tips } from "./bantu";
 import "./glow.css"; // tema mengatasi gaya asas
 import "./arked.css";
 import "./poles.css"; // terakhir: navigasi, panduan dan kemasan
-// Bahagian berat (gerakan nota, ruang guru, panduan) dimuat apabila diperlukan
+// Bahagian berat (gerakan nota, panduan) dimuat apabila diperlukan
 const Chapter = lazy(() => import("./chapter").then((m) => ({ default: m.Chapter })));
-const Guru = lazy(() => import("./guru").then((m) => ({ default: m.Guru })));
 const Panduan = lazy(() => import("./panduan").then((m) => ({ default: m.Panduan })));
-const Ibu = lazy(() => import("./ibu").then((m) => ({ default: m.Ibu })));
 const names = {
   home: "Utama",
   ...Object.fromEntries(menu.map(([k, v]) => [k, v])),
@@ -47,20 +45,16 @@ const names = {
   bab: "Laluan bab",
   nota: "Nota",
   main: "Permainan",
-  hasil: "Hasil Anak",
+  hasil: "Hasil Saya",
   profil: "Profil",
   tonton: "Video Jawi",
   tekap: "Tekap Jawi",
-  masuk: "Log masuk murid",
-  guru: "Ruang guru",
-  ibu: "Ruang ibu bapa",
   panduan: "Panduan",
   hilang: "Halaman tidak ditemui",
 };
 const guideNames = {
-  murid: "Panduan murid",
-  "ibu-bapa": "Panduan ibu bapa",
-  guru: "Panduan guru",
+  belajar: "Cara belajar",
+  akaun: "Akaun Google",
   pasang: "Pasang aplikasi",
   soalan: "Soalan lazim",
 };
@@ -70,9 +64,9 @@ const inChapter = ["bab", "main", "tonton", ...activity];
 const nav = [
   ["home", "Utama", House, []],
   ["edu", "Edu Games", BookOpen, inChapter],
-  ["hasil", "Hasil Anak", Trophy, []],
+  ["hasil", "Hasil Saya", Trophy, []],
   ["panduan", "Panduan", Compass, []],
-  ["profil", "Profil", UserRound, ["masuk", "guru", "ibu"]],
+  ["profil", "Profil", UserRound, []],
 ];
 // Setiap skrin mempunyai satu induk.
 const parent = {
@@ -86,12 +80,9 @@ const parent = {
   bab: "edu",
   main: "bab",
   tonton: "bab",
-  masuk: "profil",
-  guru: "profil",
-  ibu: "profil",
 };
 const up = (r) =>
-  r.id && (r.p === "guru" || r.p === "panduan")
+  r.id && r.p === "panduan"
     ? { p: r.p }
     : { p: parent[r.p] || "home", id: ["bab", "main"].includes(parent[r.p]) ? r.id : undefined };
 // Nama pendek untuk butang kembali dan jejak halaman
@@ -103,9 +94,7 @@ const heading = (r) =>
     ? "Bab " + r.id
     : r.p === "nota"
       ? "Topik " + (r.sub + 1)
-      : r.p === "guru" && r.id
-        ? "Rekod murid"
-        : label(r);
+      : label(r);
 const tabTitle = (r) =>
   r.p === "home"
     ? "JawiZ • Jom Belajar Jawi"
@@ -128,6 +117,17 @@ function route() {
   }
   return r;
 }
+// Watak 0 hingga 3 disimpan bersama profil. Foto sendiri kekal pada peranti sahaja.
+const watakOf = (pic) => (/^\/a([0-3])\.webp$/.test(pic || "") ? +pic[2] : undefined);
+const picOf = (who, profile) => {
+  const own = localStorage["pic." + who];
+  if (own?.startsWith("data:")) return own;
+  return profile?.watak != null ? "/a" + profile.watak + ".webp" : own || "/a1.webp";
+};
+// Ada sesi tersimpan atau baru kembali dari Google
+const awaiting =
+  /[?&]code=/.test(location.search) ||
+  Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k));
 let promptInstall;
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
@@ -190,6 +190,7 @@ function App() {
     [videos, video] = useState({}),
     [error, warn] = useState(""),
     [ready, setReady] = useState(!client),
+    [google, setGoogle] = useState(googleLast),
     [pending, wait] = useState(false),
     [update, setUpdate] = useState(false),
     [leaving, ask] = useState(null),
@@ -203,14 +204,15 @@ function App() {
     home = p === "home",
     who = account?.id || "guest",
     ref = useRef(),
+    loaded = useRef(0),
     spot = useRef(history.state?.n || 0),
     undo = useRef(false),
     title = useRef();
   ref.current = { account, who };
   const profile = {
-    name: account?.murid?.nama || "Kawan",
+    name: "Kawan",
     ...data.profile,
-    pic: localStorage["pic." + who] || "/a1.webp",
+    pic: picOf(who, data.profile),
   };
   // Rekod masuk giliran dahulu. Giliran dikosongkan hanya selepas awan mengesahkannya.
   async function flush(a = ref.current.account) {
@@ -240,24 +242,30 @@ function App() {
   async function openAccount() {
     const a = await currentAccount();
     if (!a) return;
-    let local = read(a.id);
+    loaded.current = Date.now();
     auth(a);
-    write(local);
+    write(read(a.id));
     try {
-      const cloud = await loadCloud(a);
-      const first = sessionStorage.pending && JSON.parse(sessionStorage.pending);
-      delete sessionStorage.pending;
-      if (first && !cloud.profile && !local.profile) {
-        local.profile = { name: first.name };
-        localStorage["pic." + a.id] = first.pic;
-      }
-      if (a.jenis === "murid") local.profile = { name: a.murid.nama };
-      // latihan mungkin berlaku semasa memuat
-      const all = merge({ ...read(a.id), ...local }, cloud);
-      if (a.jenis === "murid") all.profile = { name: a.murid.nama };
+      const cloud = await loadCloud(a),
+        guest = read("guest"),
+        // profil yang ditukar di luar talian mengatasi profil awan
+        waiting = read("antri." + a.id).profile;
+      if (guest.profile) guest.profile = { watak: watakOf(localStorage["pic.guest"]), ...guest.profile };
+      // Kemajuan tetamu pada peranti ini dipindahkan ke dalam akaun yang baru masuk
+      const all = merge(merge(guest, read(a.id)), cloud);
+      if (waiting) all.profile = waiting;
       store(a.id, all);
       store("antri." + a.id, diff(all, cloud));
+      if (Object.keys(guest).length) {
+        if (!localStorage["pic." + a.id] && localStorage["pic.guest"]?.startsWith("data:"))
+          localStorage["pic." + a.id] = localStorage["pic.guest"];
+        delete localStorage["pic.guest"];
+        store("guest", {});
+        if (gamesOf(guest).length || Object.keys(guest).some((k) => k.startsWith("baca")))
+          pesan("Kemajuan pada peranti ini dipindahkan ke akaun kamu");
+      }
       write(all);
+      warn("");
       await flush(a);
     } catch {
       warn("Rekod awan tidak dapat dibuka. Kemajuan disimpan pada peranti.");
@@ -289,6 +297,12 @@ function App() {
       requestAnimationFrame(settle);
     };
     const online = () => flush();
+    // Aplikasi dibuka semula selepas lama ditinggalkan: ambil kemajuan daripada peranti lain
+    const wake = () => {
+      if (document.visibilityState !== "visible" || !ref.current.account || jaga.on) return;
+      if (Date.now() - loaded.current > 3e5) openAccount();
+    };
+    document.addEventListener("visibilitychange", wake);
     const tell = (e) => say(e.detail);
     const roll = () => stick(window.scrollY > (matchMedia("(min-width:1000px)").matches ? 24 : 64));
     window.addEventListener("scroll", roll, { passive: true });
@@ -307,17 +321,27 @@ function App() {
       .catch(() => {});
     if (client)
       (async () => {
-        const db = await client;
-        await db.auth.getSession();
-        if (/[?&](code|error)=/.test(location.search))
+        const db = await client,
+          back = new URLSearchParams(location.search),
+          returned = back.has("code") || back.has("error"),
+          to = returned && sessionStorage.selepas;
+        if (returned) delete sessionStorage.selepas;
+        googleReady().then(setGoogle);
+        const { data: got } = await db.auth.getSession();
+        if (returned) {
           history.replaceState(history.state, "", location.pathname);
+          if (!got.session) pesan("Log masuk Google tidak selesai. Cuba sekali lagi.");
+        }
         await openAccount();
-        if (sessionStorage.selepas) {
-          const to = sessionStorage.selepas;
-          delete sessionStorage.selepas;
-          go(to);
+        if (returned && to) {
+          const r = parse(to);
+          if (r.p !== "hilang") go(r.p, r.id, false, r.sub);
         }
         setReady(true);
+        // Sesi tamat atau log keluar pada tab lain
+        db.auth.onAuthStateChange((e) => {
+          if (e === "SIGNED_OUT" && ref.current.account) location.replace("/");
+        });
         const { data: rows } = await db.from("jawiz_video").select("*");
         if (rows)
           video((old) => ({
@@ -336,6 +360,7 @@ function App() {
       window.removeEventListener("popstate", change);
       window.removeEventListener("jawiz-pesan", tell);
       window.removeEventListener("online", online);
+      document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("jawiz-baharu", fresh);
     };
   }, []);
@@ -418,6 +443,7 @@ function App() {
       id,
       mode,
       stars: Math.max(n, prev?.stars || 0),
+      dapat: n,
       hits,
       total,
       tries: (prev?.tries || 0) + 1,
@@ -440,16 +466,8 @@ function App() {
   }
   const stars = starsOf(data);
   const props = { go, data, c, videos, openLesson, finishTopic, finishTrace, s, p };
-  const login = (
-    <Masuk
-      go={go}
-      done={async () => {
-        await openAccount();
-        go("home");
-      }}
-    />
-  );
-  if (loading)
+  // Peserta yang baru kembali dari Google: tunggu rekodnya, jangan tunjuk halaman pertama
+  if (loading || (!ready && !data.profile && awaiting))
     return (
       <div className="splash" role="status">
         <Logo />
@@ -458,26 +476,27 @@ function App() {
       </div>
     );
   const member = !!data.profile,
-    open = ["guru", "panduan", "hilang"].includes(p);
+    open = ["panduan", "hilang"].includes(p);
   if (!member && !open) {
-    if (p === "masuk") return <div className="welcome">{login}</div>;
     return (
       <Welcome
+        key={who}
         ready={ready}
+        google={google}
+        account={account}
+        note={note}
         go={go}
-        role={history.state?.role}
-        step={(role) => {
+        naming={!!account || !!history.state?.nama}
+        step={() => {
           spot.current++;
-          history.pushState({ ...history.state, n: spot.current, role }, "");
+          history.pushState({ ...history.state, n: spot.current, nama: true }, "");
           page({ ...at });
         }}
-        target={!["home", "ibu", "profil", "hasil"].includes(p) && tabTitle(at).replace(" • JawiZ", "")}
-        enter={(v, role) => {
-          localStorage["pic." + who] = v.pic;
-          save("profile", { name: v.name });
+        target={!["home", "profil", "hasil"].includes(p) && tabTitle(at).replace(" • JawiZ", "")}
+        enter={(v) => {
+          save("profile", { name: v.name, watak: v.watak });
           window.scrollTo(0, 0);
-          if (role === "ibu") go("ibu");
-          else if (home) setTour(true);
+          if (home) setTour(true);
         }}
       />
     );
@@ -512,7 +531,7 @@ function App() {
             {member && (
               <button
                 className="pill"
-                aria-label={stars + " bintang, lihat Hasil Anak"}
+                aria-label={stars + " bintang, lihat Hasil Saya"}
                 onClick={() => go("hasil")}
               >
                 <Star fill="#ffda32" color="#ef9415" />
@@ -557,7 +576,7 @@ function App() {
           </div>
         </div>
       )}
-      <main key={p === "guru" ? p : p + (num ?? "") + (sub ?? "") + key} className={"wrap " + (!home ? "inside" : "")}>
+      <main key={p + (num ?? "") + (sub ?? "") + key} className={"wrap " + (!home ? "inside" : "")}>
         {error && (
           <p role="alert" className="ribbon">
             {error}
@@ -591,12 +610,6 @@ function App() {
               <Home {...props} profile={profile} />
             ) : menu.some(([k]) => k === p) ? (
               <List {...props} />
-            ) : p === "masuk" ? (
-              login
-            ) : p === "guru" ? (
-              <Guru key={who} account={account} murid={num} go={go} leave={back} />
-            ) : p === "ibu" ? (
-              <Ibu {...props} profile={profile} />
             ) : p === "panduan" ? (
               <Panduan
                 page={num}
@@ -627,6 +640,7 @@ function App() {
             ) : p === "profil" ? (
               <Profile
                 account={account}
+                google={google}
                 pending={pending}
                 profile={profile}
                 install={promptInstall}
@@ -638,8 +652,10 @@ function App() {
                 }}
                 save={(v) => {
                   if (!ready) return warn("Tunggu sebentar sehingga akaun siap.");
-                  localStorage["pic." + who] = v.pic;
-                  save("profile", { name: v.name });
+                  const watak = watakOf(v.pic);
+                  if (watak == null) localStorage["pic." + who] = v.pic;
+                  else delete localStorage["pic." + who];
+                  save("profile", { ...data.profile, name: v.name, ...(watak != null && { watak }) });
                   pesan("Profil disimpan");
                   go("home");
                 }}

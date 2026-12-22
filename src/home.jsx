@@ -10,7 +10,6 @@ import {
   Gamepad2,
   Star,
   Compass,
-  Heart,
 } from "lucide-react";
 import { scene, art } from "./illustrations";
 import { Meter } from "./effects";
@@ -143,22 +142,13 @@ export function Home({ profile, data, go, openLesson }) {
         </div>
         <ChevronRight />
       </button>
-      <div className="twins bantu">
-        <button className="extra tepi" onClick={() => go("panduan")}>
-          <Compass />
-          <span>
-            <b>Panduan</b>
-            Cara guna JawiZ
-          </span>
-        </button>
-        <button className="extra tepi" onClick={() => go("ibu")}>
-          <Heart />
-          <span>
-            <b>Ibu bapa</b>
-            Semak kemajuan
-          </span>
-        </button>
-      </div>
+      <button className="extra tepi panduanlink" onClick={() => go("panduan")}>
+        <Compass />
+        <span>
+          <b>Panduan</b>
+          Cara guna JawiZ
+        </span>
+      </button>
     </>
   );
 }

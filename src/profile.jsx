@@ -1,20 +1,47 @@
 import React, { useState } from "react";
-import { enabled, login, logout, loginMurid } from "./cloud";
+import { login, logout, removeAccount } from "./cloud";
 import {
   Camera,
   Check,
   Download,
-  GraduationCap,
-  Users,
   ChevronRight,
   LogOut,
   Compass,
-  Heart,
   ArrowLeft,
   ArrowRight,
+  CircleCheck,
+  CloudOff,
   Trash2,
 } from "lucide-react";
-export function Profile({ account, pending, profile, save, install, go, wipe }) {
+// Logo rasmi Google untuk butang log masuk
+const G = () => (
+  <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+  </svg>
+);
+export function Google({ disabled, path, say }) {
+  const [busy, work] = useState(false);
+  return (
+    <button
+      type="button"
+      className="google"
+      disabled={disabled || busy}
+      onClick={() => {
+        work(true);
+        login(path).catch(() => {
+          work(false);
+          say("Log masuk gagal. Semak Internet dan cuba lagi.");
+        });
+      }}
+    >
+      <G /> {busy ? "Membuka Google…" : "Masuk dengan Google"}
+    </button>
+  );
+}
+export function Profile({ account, google, pending, profile, save, install, go, wipe }) {
   const [name, set] = useState(profile.name),
     [pic, select] = useState(profile.pic),
     [message, say] = useState("");
@@ -85,37 +112,12 @@ export function Profile({ account, pending, profile, save, install, go, wipe }) 
         Simpan profil
       </button>
       <hr />
-      <h2>Bantuan & keluarga</h2>
-      <div className="stack">
-        <button className="row" onClick={() => go("panduan")}>
-          <Compass />
-          <div>
-            Panduan
-            <br />
-            <small>Cara guna untuk murid, ibu bapa dan guru</small>
-          </div>
-          <ChevronRight />
-        </button>
-        <button className="row" onClick={() => go("ibu")}>
-          <Heart />
-          <div>
-            Ruang ibu bapa
-            <br />
-            <small>Kemajuan anak dan bab yang perlu diulang</small>
-          </div>
-          <ChevronRight />
-        </button>
-      </div>
-      <hr />
-      <h2>Akaun & kelas</h2>
-      {account && (
+      <h2>Akaun</h2>
+      {account ? (
         <div className="account">
-          <b>
-            {account.jenis === "murid"
-              ? account.murid.nama + " · " + account.murid.kelas
-              : account.email}
-          </b>
-          <small>
+          <b>{account.email}</b>
+          <small className="simpan">
+            {pending ? <CloudOff size={18} /> : <CircleCheck size={18} />}
             {pending
               ? "Menunggu Internet untuk menyimpan kemajuan"
               : "Kemajuan disimpan dalam akaun"}
@@ -138,47 +140,30 @@ export function Profile({ account, pending, profile, save, install, go, wipe }) 
             Log keluar
           </button>
         </div>
+      ) : (
+        <>
+          {google && (
+            <>
+              <p>Simpan kemajuan dan sambung belajar pada telefon atau komputer lain.</p>
+              <Google path="/profil" say={say} />
+            </>
+          )}
+          <p className="fine">
+            Tanpa akaun · Kemajuan disimpan dalam pelayar ini sahaja.
+          </p>
+        </>
       )}
-      <div className="stack">
-        {!account && enabled && (
-          <button className="row" onClick={() => go("masuk")}>
-            <GraduationCap />
-            <div>
-              Log masuk murid
-              <br />
-              <small>Guna kod kelas dan PIN daripada cikgu</small>
-            </div>
-            <ChevronRight />
-          </button>
-        )}
-        {account?.jenis !== "murid" && (
-          <button className="row" onClick={() => go("guru")}>
-            <Users />
-            <div>
-              Ruang guru
-              <br />
-              <small>{enabled ? "Pantau kemajuan setiap murid" : "Contoh paparan untuk satu kelas"}</small>
-            </div>
-            <ChevronRight />
-          </button>
-        )}
-      </div>
-      {!account && enabled && (
-        <button
-          className="soft wide gap"
-          onClick={() =>
-            login().catch(() => say("Log masuk gagal. Cuba lagi."))
-          }
-        >
-          Ibu bapa: log masuk dengan Google
-        </button>
-      )}
-      {!account && (
-        <p className="fine">
-          Tanpa akaun · Kemajuan disimpan dalam pelayar ini sahaja.
-        </p>
-      )}
-      <p role="status">{message}</p>
+      <hr />
+      <h2>Bantuan</h2>
+      <button className="row" onClick={() => go("panduan")}>
+        <Compass />
+        <div>
+          Panduan
+          <br />
+          <small>Cara belajar, akaun dan soalan lazim</small>
+        </div>
+        <ChevronRight />
+      </button>
       <hr />
       <h2>Pasang JawiZ</h2>
       {install ? (
@@ -191,6 +176,33 @@ export function Profile({ account, pending, profile, save, install, go, wipe }) 
           <Download />
           Tunjuk cara memasang
         </button>
+      )}
+      {account && (
+        <>
+          <hr />
+          <button
+            className="soft danger"
+            onClick={async () => {
+              if (
+                !confirm(
+                  "Padam akaun " +
+                    account.email +
+                    " daripada JawiZ? Semua bintang, pelekat dan kemajuan dipadam selama-lamanya.",
+                )
+              )
+                return;
+              try {
+                await removeAccount(account);
+                location.replace("/");
+              } catch {
+                say("Akaun belum dipadam. Semak Internet dan cuba lagi.");
+              }
+            }}
+          >
+            <Trash2 />
+            Padam akaun & semua rekod
+          </button>
+        </>
       )}
       {!account && (
         <>
@@ -210,16 +222,22 @@ export function Profile({ account, pending, profile, save, install, go, wipe }) 
           </button>
         </>
       )}
+      <p role="status">{message}</p>
     </section>
   );
 }
-export function Welcome({ enter, ready, go, role, step, target }) {
-  const [name, set] = useState(""),
+// Halaman pertama: log masuk Google atau cuba tanpa akaun, kemudian nama dan watak
+export function Welcome({ enter, ready, google, account, note, go, naming, step, target }) {
+  const [name, set] = useState(account?.nama || ""),
     [i, choose] = useState(1),
     [msg, say] = useState("");
   const valid = !!name.trim() && ready,
-    adult = role === "ibu";
-  if (!role)
+    status = (
+      <p className="fine" role="status">
+        {msg || note}
+      </p>
+    );
+  if (!naming)
     return (
       <div className="welcome">
         <section className="panel center">
@@ -228,40 +246,26 @@ export function Welcome({ enter, ready, go, role, step, target }) {
             <span>Selamat datang ke</span>
             <img className="welcomeBrand" src="/jawiz.webp" alt="JawiZ by Teacher ila" />
           </h1>
-          <p>Belajar Jawi dalam 22 bab. Siapa yang guna sekarang?</p>
-          <div className="pilih">
-            <button onClick={() => step("murid")}>
-              <img src="/a1.webp" alt="" />
-              <span>
-                <b>Saya murid</b>
-                Pilih watak dan terus belajar
-              </span>
-              <ArrowRight />
-            </button>
-            <button onClick={() => step("ibu")}>
-              <i>
-                <Heart />
-              </i>
-              <span>
-                <b>Saya ibu bapa</b>
-                Sediakan untuk anak dan pantau
-              </span>
-              <ArrowRight />
-            </button>
-            <button onClick={() => go("panduan", "guru")}>
-              <i>
-                <GraduationCap />
-              </i>
-              <span>
-                <b>Saya guru</b>
-                Cara guna JawiZ di kelas
-              </span>
-              <ArrowRight />
-            </button>
-          </div>
+          <p>Belajar Jawi dalam 22 bab dengan nota, game dan kuiz.</p>
+          {google ? (
+            <div className="pilih">
+              <Google disabled={!ready} path={location.pathname} say={say} />
+              <p className="fine">Kemajuan disimpan dan boleh disambung di mana-mana peranti.</p>
+              <button className="soft wide tetamu" onClick={step}>
+                Cuba tanpa akaun
+              </button>
+            </div>
+          ) : (
+            <div className="pilih">
+              <button className="lime wide glowing tetamu" onClick={step}>
+                Mula belajar <ArrowRight strokeWidth={3} />
+              </button>
+            </div>
+          )}
           <button className="link" onClick={() => go("panduan")}>
             Lihat cara guna dahulu
           </button>
+          {status}
         </section>
       </div>
     );
@@ -271,17 +275,23 @@ export function Welcome({ enter, ready, go, role, step, target }) {
         className="panel center"
         onSubmit={(e) => {
           e.preventDefault();
-          if (valid) enter({ name: name.trim(), pic: "/a" + i + ".webp" }, role);
+          if (valid) enter({ name: name.trim(), watak: i });
         }}
       >
         <img className="hello readers" src={i === 2 ? "/pose0.webp" : "/bersama.webp"}
           alt={i === 2 ? "Harimau membaca buku" : "Dua sahabat membaca buku bersama"} />
-        <button type="button" className="kembali atas" onClick={() => history.back()}>
-          <ArrowLeft strokeWidth={3} /> Kembali
-        </button>
-        <h1>{adult ? "Sediakan profil anak" : "Siapa kamu?"}</h1>
-        {target && !adult && <p className="tuju">Selepas ini: <b>{target}</b></p>}
-        <p>{adult ? "Pilih watak untuk anak." : "Pilih watak kamu."}</p>
+        {account ? (
+          <p className="masuksebagai">
+            <CircleCheck size={18} /> {account.email}
+          </p>
+        ) : (
+          <button type="button" className="kembali atas" onClick={() => history.back()}>
+            <ArrowLeft strokeWidth={3} /> Kembali
+          </button>
+        )}
+        <h1>Siapa kamu?</h1>
+        {target && <p className="tuju">Selepas ini: <b>{target}</b></p>}
+        <p>Pilih watak kamu.</p>
         <div className="avatars">
           {[0, 1, 2, 3].map((n) => (
             <button
@@ -297,7 +307,7 @@ export function Welcome({ enter, ready, go, role, step, target }) {
           ))}
         </div>
         <label>
-          {adult ? "Nama panggilan anak" : "Siapa nama kamu?"}
+          Siapa nama kamu?
           <input
             required
             className="input"
@@ -305,133 +315,25 @@ export function Welcome({ enter, ready, go, role, step, target }) {
             autoComplete="off"
             value={name}
             onChange={(e) => set(e.target.value)}
-            placeholder={adult ? "Contoh: Aina" : "Nama panggilan"}
+            placeholder="Nama panggilan"
             enterKeyHint="go"
           />
         </label>
         <button className="lime wide glowing" disabled={!valid}>
-          {adult ? "Simpan & lihat Ruang ibu bapa" : name.trim() ? "Jom mula, " + name.trim() + "!" : "Taip nama untuk mula"}
+          {name.trim() ? "Jom mula, " + name.trim() + "!" : "Taip nama untuk mula"}
         </button>
-        {enabled ? (
-          <>
-            <button
-              type="button"
-              className="soft wide"
-              disabled={!ready}
-              onClick={() => go("masuk")}
-            >
-              <GraduationCap /> Saya ada kod kelas
-            </button>
-            <button
-              type="button"
-              className="link"
-              disabled={!ready}
-              onClick={() => {
-                if (name.trim())
-                  sessionStorage.pending = JSON.stringify({
-                    name: name.trim(),
-                    pic: "/a" + i + ".webp",
-                  });
-                login().catch(() => say("Log masuk gagal. Cuba lagi."));
-              }}
-            >
-              Ibu bapa atau guru: Google
-            </button>
-          </>
-        ) : (
-          <p className="fine">
-            Tiada e-mel diperlukan. Nama disimpan pada peranti ini sahaja.
-          </p>
+        <p className="fine">
+          {account
+            ? "Nama dan kemajuan disimpan dalam akaun kamu."
+            : "Tiada e-mel diperlukan. Nama disimpan pada peranti ini sahaja."}
+        </p>
+        {account && (
+          <button type="button" className="link" onClick={() => logout().then(() => location.replace("/"))}>
+            Bukan kamu? Tukar akaun
+          </button>
         )}
-        {msg}
+        {status}
       </form>
     </div>
-  );
-}
-
-export function Masuk({ done, go }) {
-  const [kod, setKod] = useState(""),
-    [nama, setNama] = useState(""),
-    [pin, setPin] = useState(""),
-    [msg, say] = useState(""),
-    [busy, work] = useState(false);
-  const valid =
-    enabled && kod.length === 6 && nama.trim() && pin.length === 4 && !busy;
-  return (
-    <form
-      className="panel center login"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (!valid) return;
-        work(true);
-        say("");
-        try {
-          await loginMurid(kod, nama.trim(), pin);
-          await done();
-        } catch (x) {
-          say(
-            x.code || x.status || x instanceof TypeError
-              ? "Tidak dapat menghubungi kelas. Semak Internet dan cuba lagi."
-              : x.message,
-          );
-          work(false);
-        }
-      }}
-    >
-      <img className="hello" src="/pose1.webp" alt="" />
-      <h2 className="tight">Masuk ke kelas</h2>
-      {!enabled && (
-        <p className="ribbon">
-          Log masuk kelas belum dibuka. Buat masa ini, belajar tanpa akaun.
-        </p>
-      )}
-      <label>
-        Kod kelas
-        <input
-          className="input codeinput"
-          autoCapitalize="characters"
-          autoComplete="off"
-          placeholder="JAWI23"
-          maxLength="6"
-          value={kod}
-          disabled={!enabled}
-          onChange={(e) =>
-            setKod(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))
-          }
-        />
-      </label>
-      <label>
-        Nama kamu
-        <input
-          className="input"
-          autoComplete="off"
-          maxLength="15"
-          placeholder="Seperti pada kad"
-          value={nama}
-          disabled={!enabled}
-          onChange={(e) => setNama(e.target.value)}
-        />
-      </label>
-      <label>
-        PIN 4 angka
-        <input
-          className="input codeinput"
-          inputMode="numeric"
-          autoComplete="off"
-          maxLength="4"
-          placeholder="••••"
-          value={pin}
-          disabled={!enabled}
-          onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
-        />
-      </label>
-      <button className={enabled ? "lime wide" : "soft wide"} disabled={!valid}>
-        {busy ? "Membuka kelas…" : "Masuk kelas"}
-      </button>
-      <p role="alert">{msg}</p>
-      <button type="button" className={enabled ? "soft" : "lime wide"} onClick={() => go("home")}>
-        Main tanpa akaun
-      </button>
-    </form>
   );
 }

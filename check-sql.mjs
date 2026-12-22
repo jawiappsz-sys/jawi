@@ -1,28 +1,26 @@
 // Menguji supabase.sql dalam Postgres setempat (PGlite) dengan tiruan skema auth dan storage Supabase.
 import { PGlite } from "@electric-sql/pglite";
-import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const db = new PGlite({ extensions: { pgcrypto } });
+const db = new PGlite();
 await db.exec(`create role anon; create role authenticated;
 create schema auth; create schema storage;
-create table auth.users(id uuid primary key);
+create table auth.users(id uuid primary key, email text, last_sign_in_at timestamptz);
 create table storage.buckets(id text primary key,name text,public boolean,allowed_mime_types text[]);
 create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb $$;
 create function auth.uid() returns uuid language sql stable as $$ select (auth.jwt()->>'sub')::uuid $$;
 grant usage on schema auth, public to anon, authenticated;
 alter default privileges in schema public grant all on tables to anon, authenticated;
 alter default privileges in schema public grant execute on functions to anon, authenticated;`);
+const id = (n) => `00000000-0000-0000-0000-00000000000${n}`;
+await db.query("insert into auth.users values($1)", [id(9)]); // wujud sebelum jadual dibuat
 const sql = fs.readFileSync("supabase.sql", "utf8");
 await db.exec(sql);
 await db.exec(sql); // mesti selamat dijalankan dua kali
-const id = (n) => `00000000-0000-0000-0000-00000000000${n}`;
-for (const n of [1, 2, 3, 4]) await db.query("insert into auth.users values($1)", [id(n)]);
-const as = async (n, anonymous, q, args = []) => {
+for (const n of [1, 2]) await db.query("insert into auth.users values($1,$2)", [id(n), n + "@example.com"]);
+const as = async (n, q, args = []) => {
   await db.exec("reset role");
-  await db.query("select set_config('request.jwt.claims',$1,false)", [
-    n ? JSON.stringify({ sub: id(n), is_anonymous: anonymous }) : "",
-  ]);
+  await db.query("select set_config('request.jwt.claims',$1,false)", [n ? JSON.stringify({ sub: id(n) }) : ""]);
   await db.exec("set role " + (n ? "authenticated" : "anon"));
   try {
     return (await db.query(q, args)).rows;
@@ -30,59 +28,58 @@ const as = async (n, anonymous, q, args = []) => {
     await db.exec("reset role");
   }
 };
-const guru = (q, a) => as(1, false, q, a),
-  lain = (q, a) => as(2, false, q, a),
-  murid = (q, a) => as(3, true, q, a),
-  asing = (q, a) => as(4, true, q, a);
-const [{ k: kod }] = await guru("select jawiz_buat_kelas('3 Bestari') k");
-assert.match(kod, /^[A-Z2-9]{6}$/);
-const [kelas] = await guru("select * from jawiz_kelas");
-const [{ p: pin }] = await guru("select jawiz_tambah_murid($1,'Aina') p", [kelas.id]);
-assert.match(pin, /^\d{4}$/);
-await assert.rejects(guru("select jawiz_tambah_murid($1,'aina')", [kelas.id]), /jawiz_murid_nama/);
-await assert.rejects(lain("select jawiz_tambah_murid($1,'X')", [kelas.id]), /Bukan kelas/);
-await assert.rejects(murid("select jawiz_buat_kelas('x')"), /Akaun guru/);
-await assert.rejects(guru("select pin_hash from jawiz_murid"), /permission denied/);
-for (const t of ["kelas", "murid", "sesi", "rekod"])
-  await assert.rejects(as(0, false, "select id from jawiz_" + t), /permission denied|does not exist/);
-await assert.rejects(as(0, false, "select jawiz_masuk('A','B','1')"), /permission denied/);
-assert.equal((await lain("select * from jawiz_kelas")).length, 0);
-assert.equal((await lain("select id from jawiz_murid")).length, 0);
-console.log("1. Kelas, PIN dan pemisahan guru");
-const masuk = (f, p, n = " AINA ") =>
-  f("select jawiz_masuk($1,$2,$3) r", [kod.toLowerCase(), n, p]).then((r) => r[0].r);
-const salah = pin === "0000" ? "1111" : "0000";
-assert.equal((await masuk(murid, salah)).ok, false);
-const r = await masuk(murid, pin);
-assert.equal(r.ok, true);
-assert.equal(r.murid.nama, "Aina");
-assert.equal((await murid("select jawiz_saya() s"))[0].s.kelas, "3 Bestari");
-const m = r.murid.id;
-const tulis = "insert into jawiz_rekod values($1,'baca1-0','true') on conflict(murid,activity) do update set value=excluded.value";
-await murid(tulis, [m]);
-await murid(tulis, [m]);
-await assert.rejects(asing(tulis, [m]), /row-level security/);
-await assert.rejects(guru(tulis, [m]), /row-level security/);
-assert.equal((await asing("select * from jawiz_rekod")).length, 0);
-assert.equal((await lain("select * from jawiz_rekod")).length, 0);
-assert.equal((await guru("select * from jawiz_rekod")).length, 1);
-await assert.rejects(murid("insert into jawiz_sesi values($1,$2)", [id(3), m]), /permission denied/);
-console.log("2. Log masuk murid dan pemisahan rekod");
-for (let i = 0; i < 5; i++) assert.equal((await masuk(asing, salah)).sebab, "salah");
-assert.equal((await masuk(asing, pin)).sebab, "kunci");
-await assert.rejects(lain("select jawiz_pin_baharu($1)", [m]), /Bukan murid/);
-const [{ p: pin2 }] = await guru("select jawiz_pin_baharu($1) p", [m]);
-assert.equal((await murid("select jawiz_saya() s"))[0].s, null);
-assert.equal((await murid("select * from jawiz_rekod")).length, 0);
-assert.equal((await masuk(murid, pin2)).ok, true);
-await lain("delete from jawiz_murid where id=$1", [m]);
-assert.equal((await guru("select id from jawiz_murid")).length, 1);
-await guru("delete from jawiz_murid where id=$1", [m]);
-assert.equal((await guru("select * from jawiz_rekod")).length, 0);
-console.log("3. Kunci selepas 5 PIN salah, PIN baharu dan buang murid");
-await guru("insert into jawiz_progress values($1,'last','{}')", [id(1)]);
-assert.equal((await lain("select * from jawiz_progress")).length, 0);
-await as(0, false, "select * from jawiz_video");
-await assert.rejects(guru("insert into jawiz_video values(1,0,'https://x')"), /permission denied/);
-console.log("4. Rekod akaun ibu bapa dan video");
+const put = (n, k, v, owner = n) =>
+  as(n, "insert into jawiz_progress(owner,activity,value) values($1,$2,$3) on conflict(owner,activity) do update set value=excluded.value", [id(owner), k, JSON.stringify(v)]);
+const log = (n) => as(n, "select * from jawiz_sejarah order by id");
+
+assert.equal((await db.query("select * from jawiz_peserta")).rows.length, 3);
+await put(1, "profile", { name: "Aina", watak: 2 });
+const [me] = await as(1, "select * from jawiz_peserta");
+assert.equal(me.nama, "Aina"); assert.equal(me.watak, 2);
+await put(1, "profile", { name: "  ", watak: 77 });
+assert.equal((await as(1, "select * from jawiz_peserta"))[0].nama, "Aina");
+await put(1, "profile", { name: "Nama yang terlalu panjang" });
+assert.equal((await as(1, "select * from jawiz_peserta"))[0].nama.length, 15);
+console.log("1. Peserta dibuat sendiri dan profil dikemas kini");
+
+const main = { id: 5, mode: "tarik-tali", hits: 4, total: 5, stars: 2, dapat: 2, tries: 1, date: Date.now() - 36e5 };
+await put(1, "tarik-tali5", main);
+await put(1, "tarik-tali5", main); // hantar semula tidak menambah catatan
+await put(1, "tarik-tali5", { ...main, stars: 1, dapat: 1, hits: 2, tries: 2 });
+await put(1, "baca5-0", true); await put(1, "baca5-0", true);
+await put(1, "kuiz22", { id: 22, mode: "kuiz", hits: 6, total: 6, stars: 3, dapat: 3, tries: 1, date: "bukan nombor" });
+await put(1, "tekap9", true); await put(1, "hari", { d: "2026-12-22", streak: 1 });
+const h = await log(1);
+assert.deepEqual(h.map((x) => [x.jenis, x.bab, x.topik, x.aktiviti, x.betul, x.bintang]), [
+  ["main", 5, null, "tarik-tali", 4, 2], ["main", 5, null, "tarik-tali", 2, 1], ["baca", 5, 1, "baca", null, null], ["kuiz", 22, null, "kuiz", 6, 3], ["main", 9, null, "tekap", null, null]]);
+assert(Date.now() - h[0].masa > 35e5);
+const [g] = await as(1, "select value from jawiz_progress where activity='tarik-tali5'");
+assert.equal(g.value.stars, 2); assert.equal(g.value.tries, 2); assert.equal(g.value.hits, 2);
+for (const k of ["kuiz23", "kuiz0", "x", "DROP", "baca5", "main 5"]) await assert.rejects(put(1, k, true), /check constraint/);
+await assert.rejects(put(1, "last", { x: Array.from({ length: 900 }, () => Math.random()) }), /check constraint/);
+console.log("2. Setiap aktiviti dicatat dan bintang tidak menurun");
+
+for (const t of ["peserta", "progress", "sejarah"]) {
+  assert.equal((await as(2, `select * from jawiz_${t}`)).length, t === "peserta" ? 1 : 0);
+  await assert.rejects(as(0, `select * from jawiz_${t}`), /permission denied/);
+}
+await assert.rejects(put(2, "kuiz1", true, 1), /row-level security/);
+await as(2, "delete from jawiz_progress"); assert.equal((await as(1, "select * from jawiz_progress")).length, 6);
+await assert.rejects(as(1, "update jawiz_peserta set nama='X'"), /permission denied/);
+await assert.rejects(as(1, "insert into jawiz_sejarah(owner,jenis,bab,aktiviti) values($1,'kuiz',1,'kuiz')", [id(1)]), /permission denied/);
+for (const v of ["laporan_peserta", "laporan_bab"]) await assert.rejects(as(1, "select * from jawiz_dalaman." + v), /permission denied/);
+await as(0, "select * from jawiz_video");
+await assert.rejects(as(1, "insert into jawiz_video values(1,0,'https://x')"), /permission denied/);
+console.log("3. Peserta lain dan pelawat tidak boleh melihat atau mengubah rekod");
+
+const [r] = (await db.query("select * from jawiz_dalaman.laporan_peserta where id=$1", [id(1)])).rows;
+assert.deepEqual([r.emel, +r.topik_dibaca, r.bintang, +r.pelekat, +r.kali_main, +r.kali_kuiz, +r.purata_kuiz], ["1@example.com", 1, 5, 1, 3, 1, 100]);
+const bab = (await db.query("select * from jawiz_dalaman.laporan_bab")).rows;
+assert.equal(bab.length, 22); assert.equal(+bab[4].peserta, 1);
+await assert.rejects(as(0, "select jawiz_padam_akaun()"), /permission denied/);
+await as(1, "select jawiz_padam_akaun()").catch((e) => { if (!/auth/.test(e.message)) throw e; });
+assert.equal((await db.query("select * from auth.users where id=$1", [id(1)])).rows.length, 0);
+for (const t of ["peserta", "progress", "sejarah"]) assert.equal((await db.query(`select * from jawiz_${t} where ${t === "peserta" ? "id" : "owner"}=$1`, [id(1)])).rows.length, 0);
+assert.equal((await db.query("select * from auth.users where id=$1", [id(2)])).rows.length, 1);
+console.log("4. Laporan pemilik dan padam akaun sendiri");
 process.exit(0);

@@ -66,21 +66,6 @@ export const weakOf = (data) =>
     const q = data["kuiz" + b.id];
     return q && q.stars < 3 && q.hits / q.total < 0.6;
   });
-export const lastDay = (data) =>
-  [
-    data.hari?.d || "",
-    ...gamesOf(data).map((g) => (g.date ? today(g.date) : "")),
-  ]
-    .sort()
-    .at(-1);
-export const when = (d) =>
-  !d
-    ? "Belum mula"
-    : d === today()
-      ? "Aktif hari ini"
-      : d === today(Date.now() - 864e5)
-        ? "Aktif semalam"
-        : "Kali terakhir " + d.split("-").reverse().join("/");
 // Baca semua topik, main sekali, kemudian kuiz.
 export function nextStep(data, c) {
   const i = c.sections.findIndex((_, i) => !isRead(data, c.id, i));

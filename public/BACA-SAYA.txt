@@ -15,7 +15,7 @@ Alamat halaman
 /bab/3-sambung-huruf-jawi/main/kereta-jawi   game khas bab (22 bab, 22 game)
 /bab/3-sambung-huruf-jawi/kuiz    kuiz bab
 /permainan  /lembaran  /video  /hasil  /profil
-/ibu-bapa   /guru      /panduan
+/hasil      /profil    /panduan
 Pautan lama seperti /#bab/3 masih berfungsi.
 
 Jangan buang fail _redirects. Tanpa fail itu, alamat di atas tidak boleh dibuka terus.

@@ -1,5 +1,5 @@
 import React from "react";
-import { RefreshCcw, Star, BookOpen, Trophy, Lock, Heart, ChevronRight } from "lucide-react";
+import { RefreshCcw, Star, BookOpen, Trophy, Lock, ChevronRight } from "lucide-react";
 import { scene } from "./illustrations";
 import { arkedNames } from "./arked";
 import {
@@ -9,6 +9,7 @@ import {
   perfect,
   readCount,
   totalTopics,
+  weakOf,
 } from "./progress";
 const ranks = [
   [0, "Kadet Jawi"],
@@ -30,6 +31,7 @@ export function Results({ go, data }) {
     rank = ranks.findLast(([n]) => stars >= n),
     up = ranks.find(([n]) => n > stars),
     topics = book.reduce((n, b) => n + readCount(data, b), 0),
+    weak = weakOf(data),
     earned = book.filter((b) => perfect(data, b.id)).length;
   return (
     <>
@@ -67,13 +69,24 @@ export function Results({ go, data }) {
           pelekat
         </div>
       </div>
-      <button className="row jarak" onClick={() => go("ibu")}>
-        <Heart />
-        <div>
-          Ibu bapa: lihat bab yang perlu diulang
-        </div>
-        <ChevronRight />
-      </button>
+      {weak.length > 0 && (
+        <>
+          <h2>Cuba sekali lagi</h2>
+          <div className="stack">
+            {weak.map((b) => (
+              <button className="row" key={b.id} onClick={() => go("bab", b.id)}>
+                <img className="actpic" src={"/ch" + b.id + ".webp"} alt="" />
+                <div>
+                  <small>BAB {b.id}</small>
+                  <h3>{b.title}</h3>
+                  Kuiz {data["kuiz" + b.id].hits}/{data["kuiz" + b.id].total}. Baca semula, kemudian cuba lagi.
+                </div>
+                <ChevronRight />
+              </button>
+            ))}
+          </div>
+        </>
+      )}
       <h2>Album pelekat</h2>
       <p>Dapatkan markah penuh dalam kuiz untuk membuka pelekat bab.</p>
       <div className="album">

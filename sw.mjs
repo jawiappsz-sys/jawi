@@ -15,7 +15,7 @@ const files = fs
 const book = ["awal", "akhir"].flatMap((f) => JSON.parse(fs.readFileSync("src/" + f + ".json")));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const site = "https://jawiz.netlify.app";
-const pages = ["/", "/bab", "/permainan", "/lembaran", "/video", "/panduan", ...["murid", "ibu-bapa", "guru", "pasang", "soalan"].map((x) => "/panduan/" + x), ...book.map((b) => "/bab/" + b.id + "-" + slug(b.title))];
+const pages = ["/", "/bab", "/permainan", "/lembaran", "/video", "/panduan", ...["belajar", "akaun", "pasang", "soalan"].map((x) => "/panduan/" + x), ...book.map((b) => "/bab/" + b.id + "-" + slug(b.title))];
 fs.writeFileSync(
   "dist/sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + pages.map((p) => "<url><loc>" + site + p + "</loc></url>").join("") + "</urlset>\n",

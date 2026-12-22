@@ -173,7 +173,7 @@ function Path({ c, go, openLesson, data }) {
             <small>GANJARAN</small>
             <h3>{perfect(data, id) ? "Pelekat ini milik kamu!" : "Pelekat bab"}</h3>
             {perfect(data, id)
-              ? "Lihat dalam album Hasil Anak."
+              ? "Lihat dalam album Hasil Saya."
               : "Dapatkan markah penuh kuiz."}
           </div>
         </div>

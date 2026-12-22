@@ -35,6 +35,8 @@ if (part === "data") {
 const browser = await chromium.launch({ channel: "chrome" });
 const width = part.startsWith("lebar") ? +part.split("-")[1] : 390;
 const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce", serviceWorkers: part === "luartalian" ? "allow" : "block" });
+// Ujian tetamu: tanpa Supabase. Log masuk Google diuji dalam check-akaun.mjs
+if (part !== "luartalian") await ctx.route("**/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: "window.JAWIZ_CONFIG={}" }));
 const p = await ctx.newPage(), errors = [];
 p.setDefaultTimeout(8000);
 p.on("pageerror", (e) => errors.push(e.message));
@@ -58,9 +60,9 @@ const B3 = "/bab/3-sambung-huruf-jawi", B1 = "/bab/1-huruf-jawi-tunggal";
 const backLabel = async () => (await p.locator(".kembali span").innerText()).replace(/\s+/g, " ").trim();
 if (part === "alur") {
   // pautan terus dikekalkan selepas pendaftaran murid
-  await p.goto(base + "/bab/7"); await p.getByText("Saya murid").click();
+  await p.goto(base + "/bab/7"); await click(".tetamu");
   await p.locator(".tuju").waitFor();
-  await p.goBack(); await p.getByText("Saya ibu bapa").waitFor(); await p.getByText("Saya murid").click();
+  await p.goBack(); await click(".tetamu");
   await click(".avatars button"); await p.fill("input", "Muhammad Afiq"); await click(".welcome .lime");
   await at("/bab/7-penggunaan-huruf-k-dan-hukum-ka-ga"); await check();
   await goto("/"); await check();
@@ -92,7 +94,7 @@ if (part === "alur") {
   await goto("/"); assert.equal(await p.locator(".missions .done").count(), 1);
   // padam kemajuan meminta pengesahan
   await goto("/profil"); p.once("dialog", (d) => d.dismiss()); await click(".danger"); assert(await p.evaluate(() => JSON.parse(localStorage["jawiz.guest"]).profile));
-  p.once("dialog", (d) => d.accept()); await click(".danger"); await p.getByText("Saya murid").waitFor();
+  p.once("dialog", (d) => d.accept()); await click(".danger"); await p.locator(".tetamu").waitFor();
 }
 if (part === "kembali") {
   await seed(); await p.goto(base + "/bab/3");
@@ -117,8 +119,9 @@ if (part === "kembali") {
   await p.goBack(); await p.waitForSelector(".sheet"); await p.getByText("Ya, keluar").click(); await at(B3); await p.waitForSelector(".story"); assert.equal(await p.locator(".sheet").count(), 0);
   await p.goForward(); await at(B3 + "/kuiz"); await p.goBack(); await at(B3);
   await click(".kembali"); await at("/bab"); await click(".kembali"); await at("/"); await p.waitForSelector(".hero");
-  // rekod murid mempunyai alamat sendiri
-  await goto("/guru"); await p.locator(".row", { hasText: "Iman" }).click(); await at("/guru/murid/4"); await p.getByText("Perlu bimbingan").waitFor(); assert.equal(await backLabel(), "Kembali ke Ruang guru"); await p.goBack(); await at("/guru"); await p.locator(".row", { hasText: "Iman" }).waitFor();
+  // mod ibu bapa, guru dan kod kelas sudah tiada: pautan lama dibuka di tempat paling hampir
+  for (const [old, now] of [["/guru", "/panduan"], ["/guru/murid/4", "/panduan"], ["/ibu-bapa", "/hasil"], ["/masuk", "/profil"], ["/panduan/murid", "/panduan/belajar"], ["/panduan/guru", "/panduan"], ["/#guru", "/panduan"], ["/#ibu", "/hasil"]]) { await p.goto("about:blank"); await p.goto(base + old); await at(now); await check(); }
+  for (const r of ["/", "/profil", "/hasil", "/panduan", "/panduan/belajar", "/panduan/akaun", "/panduan/soalan"]) { await goto(r); await check(); assert.doesNotMatch(await p.locator("body").innerText(), /ibu bapa|guru|cikgu|kod kelas|\banak\b/i); }
   // jejak halaman dan kedudukan skrol
   await p.goto(base + "/bab"); await p.waitForSelector(".stack .row"); const row = p.locator(".stack .row").nth(17); await row.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY); await row.click(); await at("/bab/18*"); assert.equal(await p.evaluate(() => scrollY), 0); await p.goBack(); await p.waitForFunction((y) => Math.abs(scrollY - y) < 4, y);
   await p.goto(base + B3 + "/main"); await p.locator(".jejak button", { hasText: "Edu Games" }).click(); await at("/bab");
@@ -178,7 +181,7 @@ if (part === "main") {
 }
 if (part.startsWith("lebar")) {
   await seed({ kuiz2: { id: 2, mode: "kuiz", hits: 2, total: 6, stars: 1, tries: 1, date: Date.now() } }); await p.goto(base); await p.waitForSelector(".hero"); await check();
-  for (const r of ["/", "/bab", "/permainan", "/lembaran", "/video", "/profil", "/hasil", "/guru", "/guru/murid/2", "/masuk", "/ibu-bapa", "/panduan", "/panduan/murid", "/panduan/ibu-bapa", "/panduan/guru", "/panduan/pasang", "/panduan/soalan", "/bab/5/main", "/bab/7", "/bab/11/nota/2", "/bab/22/main/padan-bintang", "/bab/20/kuiz", "/bab/6/main/cari-planet", "/bab/13/main/susun-huruf"]) {
+  for (const r of ["/", "/bab", "/permainan", "/lembaran", "/video", "/profil", "/hasil", "/panduan", "/panduan/belajar", "/panduan/akaun", "/panduan/pasang", "/panduan/soalan", "/bab/5/main", "/bab/7", "/bab/11/nota/2", "/bab/22/main/padan-bintang", "/bab/20/kuiz", "/bab/6/main/cari-planet", "/bab/13/main/susun-huruf"]) {
     await goto(r); await check();
     // sasaran sentuh utama sekurang-kurangnya 40 px dan tidak bertindih
     const small = await p.evaluate(() => [...document.querySelectorAll(".bar button, nav button, header button, main .lime, main .primary, main .soft, main .row")].filter((e) => e.offsetParent !== null || getComputedStyle(e).position === "fixed").map((e) => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && r.height < 39.5).map(([r, e]) => e.className + "|" + e.innerText.slice(0, 20) + "|" + Math.round(r.height)));
@@ -208,22 +211,21 @@ if (part === "luartalian") {
   await seed(); await p.goto(base); await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 40000 }); await p.goto(base + "/bab/5"); await p.waitForSelector(".story");
   await p.evaluate(async () => { await Promise.all([...Array(22)].map(async (_, i) => { const r = await fetch("/pdf/" + (i + 1) + ".pdf"); if (!r.ok || !(await r.text()).startsWith("%PDF")) throw Error("pdf " + (i + 1)); })); });
   await ctx.setOffline(true);
-  for (const r of ["/", "/bab/5/nota/2", "/bab/12/main/cari-planet", "/panduan/murid", "/guru", "/ibu-bapa"]) { await p.goto(base + r); await check(); }
+  for (const r of ["/", "/bab/5/nota/2", "/bab/12/main/cari-planet", "/panduan/belajar", "/profil", "/hasil"]) { await p.goto(base + r); await check(); }
   assert(await p.evaluate(async () => (await (await fetch("/pdf/1.pdf")).text()).startsWith("%PDF")));
 }
 if (part === "panduan") {
-  await p.goto(base); await p.getByText("Lihat cara guna dahulu").click(); await at("/panduan"); await p.getByText("Saya guru").click(); await at("/panduan/guru"); await click(".kembali"); await at("/panduan"); await click(".kembali"); await p.getByText("Saya ibu bapa").click(); await p.fill("input", "Hana"); await click(".welcome .lime"); await at("/ibu-bapa"); await check();
-  await p.getByText("Mula bersama anak").click(); await at(B1 + "/nota/1");
+  await p.goto(base); await p.getByText("Lihat cara guna dahulu").click(); await at("/panduan"); await p.getByText("Akaun Google").click(); await at("/panduan/akaun"); await click(".kembali"); await at("/panduan"); await click(".kembali"); await click(".tetamu"); await p.fill("input", "Hana"); await click(".welcome .lime"); await p.waitForSelector(".tur"); await p.getByText("Langkau").click(); await check();
   // setiap butang dalam panduan membuka skrin yang dijanjikan
-  for (const g of ["murid", "ibu-bapa", "guru"]) {
+  for (const g of ["belajar", "akaun"]) {
     await goto("/panduan/" + g); await p.waitForSelector(".tutorial"); const n = await p.locator(".tutorial .soft").count(); assert(n >= 4);
     for (let i = 0; i < n; i++) { await p.locator(".tutorial .soft").nth(i).click(); await p.waitForSelector(".tutorial", { state: "detached" }); await check(); await goto("/panduan/" + g); await p.waitForSelector(".tutorial"); }
   }
   await goto("/panduan/soalan"); for (const d of await p.locator("details summary").all()) await d.click(); assert.equal(await p.locator("details[open]").count(), 1);
   await goto("/panduan"); await p.getByText("Tunjuk saya di skrin").click(); for (let i = 0; i < 4; i++) { await p.getByText(i + 1 + " / 4").waitFor(); await click(".turkad .lime"); } await p.waitForSelector(".tur", { state: "detached" });
   // butang ? pada setiap skrin
-  for (const r of ["/bab", "/permainan", "/lembaran", "/video", "/bab/3", "/bab/3/nota/1", "/bab/3/main", "/bab/3/main/cari-planet", "/bab/3/main/padan-bintang", "/bab/5/main/susun-huruf", "/bab/3/main/tekap-jawi", "/bab/3/kuiz", "/bab/3/video", "/hasil", "/profil", "/ibu-bapa", "/guru", "/masuk"]) { await goto(r); await click(".tanya"); await p.waitForSelector(".tips[open]"); await p.getByText("Faham", { exact: true }).click(); await p.waitForSelector(".tips", { state: "detached" }); }
-  await click(".tanya"); await p.getByText("Buka panduan penuh").click(); await at("/panduan/guru");
+  for (const r of ["/bab", "/permainan", "/lembaran", "/video", "/bab/3", "/bab/3/nota/1", "/bab/3/main", "/bab/3/main/cari-planet", "/bab/3/main/padan-bintang", "/bab/5/main/susun-huruf", "/bab/3/main/tekap-jawi", "/bab/3/kuiz", "/bab/3/video", "/hasil", "/profil"]) { await goto(r); await click(".tanya"); await p.waitForSelector(".tips[open]"); await p.getByText("Faham", { exact: true }).click(); await p.waitForSelector(".tips", { state: "detached" }); }
+  await click(".tanya"); await p.getByText("Buka panduan penuh").click(); await at("/panduan/akaun");
 }
 assert.deepEqual(errors, []);
 console.log("OK");

@@ -4,22 +4,22 @@ PWA React + Vite dalam Bahasa Melayu. Gunakan Node 22.12+ dan npm ci, kemudian n
 
 ## Peta projek untuk Claude
 
-- src/main.jsx: rangka, navigasi, butang kembali (peta `parent`), simpanan dan giliran penyegerakan. src/rute.js: alamat mesra (/bab/3-sambung-huruf-jawi/nota/1) dan penukaran pautan hash lama. src/jaga.js: pengesahan sebelum keluar permainan. src/bantu.jsx: bantuan ? setiap skrin dan jelajah. src/panduan.jsx: halaman panduan. src/ibu.jsx: ruang ibu bapa. src/poles.css: gaya kemasan, diimport terakhir. src/home.jsx: utama dan senarai. src/chapter.jsx: laluan bab, nota, pilih permainan, tekap, video. src/play.jsx: permainan. src/results.jsx: hasil dan album. src/profile.jsx: profil, selamat datang, log masuk murid. src/guru.jsx: ruang guru. src/progress.js: kemajuan dan penggabungan rekod. src/cloud.js: Supabase. src/effects.jsx: konfeti, suara, kad besar.
+- src/main.jsx: rangka, navigasi, butang kembali (peta `parent`), simpanan dan giliran penyegerakan. src/rute.js: alamat mesra (/bab/3-sambung-huruf-jawi/nota/1) dan penukaran pautan hash lama. src/jaga.js: pengesahan sebelum keluar permainan. src/bantu.jsx: bantuan ? setiap skrin dan jelajah. src/panduan.jsx: halaman panduan. src/poles.css: gaya kemasan, diimport terakhir. src/home.jsx: utama dan senarai. src/chapter.jsx: laluan bab, nota, pilih permainan, tekap, video. src/play.jsx: permainan. src/results.jsx: hasil dan album. src/profile.jsx: selamat datang, log masuk Google, profil dan padam akaun. src/progress.js: kemajuan dan penggabungan rekod. src/cloud.js: Supabase. src/effects.jsx: konfeti, suara, kad besar.
 - src/style.css dan src/montaj.css ialah gaya asas. src/glow.css ialah tema malam bercahaya dan mesti diimport terakhir.
 - src/awal.json mengandungi Bab 1–11 dan src/akhir.json Bab 12–22. Setiap bab mempunyai sections, pairs dan quiz. Indeks jawapan bermula pada sifar. Kekalkan urutan subbab dan ID apabila mengubah kandungan, kerana kemajuan dan video menggunakan urutan itu.
 - Game bab: 22 game berdiri sendiri dalam public/g/<slug>/ (HTML, css/, js/ tanpa langkah binaan), satu game untuk setiap bab. Urutan dalam src/arked.js ialah urutan bab 1 hingga 22. src/arked.jsx memaparkan kad di Fun Games dan halaman Main, dan membuka game dalam iframe `/g/<slug>/?bab=N`. public/g/_kit dikongsi: bank.js dijana oleh arked.mjs daripada src/awal.json dan src/akhir.json; jawi.js memberi soalan dan menghantar mesej `mula`/`tamat`; pentas.js dan pentas.css ialah rangka menu, HUD, bunyi dan keputusan bagi 10 game kanvas. Bintang disimpan dengan kunci slug + nombor bab. Setiap folder game perlu kulit.webp (480×360). X-Frame-Options mesti SAMEORIGIN. sw.js menyimpan /g/ ketika dimainkan sahaja.
 - rujukan.md menerangkan sumber dan batas kandungan. Foto halaman pengajaran yang ada tidak meliputi keseluruhan buku. Sila semak dengan guru Jawi.
 - public/pdf ialah hasil cetakan. Kod dan data PDF berasingan dalam print. Selaraskan data.txt apabila mengubah contoh dalam aplikasi.
 - sw.mjs menjana pekerja perkhidmatan baharu setiap binaan. Aplikasi dan aset boleh digunakan di luar talian selepas pemasangan cache berjaya. PDF disimpan ketika diakses. Video menggunakan sambungan Internet.
-- Tetamu menggunakan satu profil bagi setiap pelayar. Kemajuan tetamu dan akaun berasingan. Foto tidak dihantar ke Supabase. Markah terbaik disimpan bersama markah terakhir dan bilangan percubaan. Markah penuh kuiz membuka pelekat.
+- Tetamu menggunakan satu profil bagi setiap pelayar. Apabila tetamu masuk dengan Google, kemajuannya dipindahkan ke akaun itu. Kemajuan setiap akaun berasingan. Foto tidak dihantar ke Supabase. Markah terbaik disimpan bersama markah terakhir dan bilangan percubaan. Markah penuh kuiz membuka pelekat.
 
 ## Google dan Supabase
 
-Ikut SAMBUNG-SUPABASE.md. Selagi public/config.js kosong, aplikasi berjalan dalam mod tetamu, dan Ruang guru serta Log masuk murid dipaparkan sebagai pratonton.
+Ikut SAMBUNG-SUPABASE.md. Tiada mod ibu bapa, guru atau kod kelas. Butang Google muncul sendiri apabila Google dihidupkan dalam Supabase; sebelum itu aplikasi berjalan dalam mod tetamu. supabase.sql ialah pangkalan data penuh dan selamat dijalankan semula.
 
 ## Ujian
 
-npm run build, npm run serve, kemudian npm test, npm run test:sql (dasar RLS dalam Postgres setempat) dan npm run test:akaun (guru dan murid hujung ke hujung dengan API tiruan). npm test menjalankan 16 bahagian serentak. Satu bahagian: node check.mjs kembali. Selepas rupa berubah, jalankan npm run gambar untuk menjana semula gambar panduan, kemudian bina sekali lagi.
+npm run build, npm run serve, kemudian npm test, npm run test:sql (dasar RLS dalam Postgres setempat) dan npm run test:akaun (log masuk Google, luar talian, dua peranti dan padam akaun dengan API tiruan). npm test menjalankan 16 bahagian serentak. Satu bahagian: node check.mjs kembali. Selepas rupa berubah, jalankan npm run gambar untuk menjana semula gambar panduan, kemudian bina sekali lagi.
 
 ## Ruang video
 

@@ -1,4 +1,4 @@
-// Alamat mesra: /bab/3-sambung-huruf-jawi/nota/1, /bab/3-.../main/cari-planet, /panduan/murid
+// Alamat mesra: /bab/3-sambung-huruf-jawi/nota/1, /bab/3-.../main/cari-planet, /panduan/belajar
 // Kod dalaman kekal { p, id, sub }. Alamat lama (#nota/3/0) masih dibuka dan ditukar.
 import { book } from "./progress";
 import { arked } from "./arked";
@@ -16,8 +16,6 @@ const single = {
   video: "video",
   hasil: "hasil",
   profil: "profil",
-  masuk: "masuk",
-  ibu: "ibu-bapa",
 };
 const inside = {
   main: "main",
@@ -30,13 +28,21 @@ const inside = {
   // Game bab: /bab/6-.../main/lompat-jawi
   ...Object.fromEntries(arked.map(([k]) => [k, "main/" + k])),
 };
-export const guides = ["murid", "ibu-bapa", "guru", "pasang", "soalan"];
+export const guides = ["belajar", "akaun", "pasang", "soalan"];
+// Halaman yang sudah dibuang: pautan lama dibuka di tempat yang paling hampir
+const moved = {
+  guru: { p: "panduan" },
+  "ibu-bapa": { p: "hasil" },
+  masuk: { p: "profil" },
+  "panduan/murid": { p: "panduan", id: "belajar" },
+  "panduan/ibu-bapa": { p: "panduan" },
+  "panduan/guru": { p: "panduan" },
+};
 const flip = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]));
 const singles = flip(single),
   insides = flip(inside);
 export const chapterSlug = (id) => id + "-" + slug(book[id - 1].title);
 export function url(p, id, sub) {
-  if (p === "guru") return "/guru" + (id ? "/murid/" + encodeURIComponent(id) : "");
   if (p === "panduan") return "/panduan" + (id ? "/" + id : "");
   if (p in single) return "/" + single[p];
   const base = "/bab/" + chapterSlug(+id || 1);
@@ -54,10 +60,8 @@ export function parse(path) {
     [a, b, c, d] = parts;
   if (!a || a === "index.html") return { p: "home" };
   if (parts.length === 1 && singles[a]) return { p: singles[a] };
-  if (a === "guru") {
-    if (!b) return { p: "guru" };
-    return b === "murid" && c && !d ? { p: "guru", id: c } : lost;
-  }
+  if (a === "guru") return moved.guru;
+  if (moved[parts.join("/")]) return moved[parts.join("/")];
   if (a === "panduan")
     return !b ? { p: a } : guides.includes(b) && !c ? { p: a, id: b } : lost;
   if (a !== "bab") return lost;
@@ -76,7 +80,7 @@ export function parse(path) {
 export function legacy(hash) {
   const [p, id, sub] = hash.replace(/^#\/?/, "").split("/");
   if (p in single) return url(p);
-  if (p === "guru") return url(p);
+  if (p === "guru" || p === "ibu" || p === "masuk") return url(moved[p === "ibu" ? "ibu-bapa" : p].p);
   if (p !== "nota" && p !== "bab" && !(p in inside)) return null;
   if (!book[+id - 1]) return "/bab";
   return url(p, +id, book[+id - 1].sections[+sub] ? +sub : 0);

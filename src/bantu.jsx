@@ -2,88 +2,77 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 export const tips = {
-  edu: ["Pilih bab", "murid", [
+  edu: ["Pilih bab", "belajar", [
     "Mula dengan Bab 1. Bab boleh dibuka mengikut apa-apa urutan.",
     "Cari guna nama bab atau topik, contohnya “angka”.",
     "Bar hijau menunjukkan kemajuan. Tanda betul bermaksud pelekat sudah diperoleh.",
   ]],
-  fun: ["Terus bermain", "murid", [
+  fun: ["Terus bermain", "belajar", [
     "Setiap bab mempunyai satu game yang berbeza. Ketik kad untuk terus bermain.",
     "Semua soalan dalam game menggunakan perkataan bab itu.",
     "Jika perkataannya belum biasa, baca topik bab itu dahulu.",
   ]],
-  pdf: ["Cetak lembaran", "ibu-bapa", [
+  pdf: ["Cetak lembaran", "belajar", [
     "Ketik satu bab untuk membuka latihan dan jawapannya dalam tab baharu.",
     "“Cetak latihan” memuat turun 22 bab sekali gus. Skema jawapan ialah fail berasingan.",
     "Cetak pada kertas A4. Hitam putih sudah memadai.",
   ]],
-  video: ["Video Jawi", "murid", [
+  video: ["Video Jawi", "belajar", [
     "Bab yang mempunyai video ditanda dengan bilangan video.",
     "Bab lain boleh dipelajari melalui nota bergerak.",
   ]],
-  bab: ["Laluan satu bab", "murid", [
+  bab: ["Laluan satu bab", "belajar", [
     "Langkah 1: baca semua topik.",
     "Langkah 2: main satu permainan.",
     "Langkah 3: jawab kuiz. Markah penuh membuka pelekat bab.",
     "Butang hijau sentiasa membawa kamu ke langkah seterusnya.",
   ]],
-  nota: ["Cara membaca nota", "murid", [
+  nota: ["Cara membaca nota", "belajar", [
     "Lihat kad bergerak. Ketik “Uji ingatan” untuk mencuba sendiri.",
     "Ketik kad contoh untuk membesarkannya.",
     "Sudah faham? Ketik butang hijau di bawah untuk topik seterusnya.",
   ]],
-  main: ["Pilih permainan", "murid", [
+  main: ["Pilih permainan", "belajar", [
     "Mana-mana satu permainan sudah cukup untuk melengkapkan langkah Main.",
     "Kad besar di atas ialah game khas bab ini. Bintang terbaik disimpan sendiri.",
     "Tiga bintang untuk semua jawapan tepat pada cubaan pertama.",
   ]],
-  cari: ["Cari Planet", "murid", [
+  cari: ["Cari Planet", "belajar", [
     "Baca perkataan Rumi.",
     "Ketik planet yang mempunyai tulisan Jawinya.",
     "Tersilap? Cuba planet lain. Bintang dikira daripada cubaan pertama.",
   ]],
-  padan: ["Padan Bintang", "murid", [
+  padan: ["Padan Bintang", "belajar", [
     "Ketik satu kad, kemudian ketik pasangannya di sebelah.",
     "Boleh mula dengan kad Rumi atau kad Jawi.",
   ]],
-  susun: ["Susun Huruf", "murid", [
+  susun: ["Susun Huruf", "belajar", [
     "Ketik huruf satu demi satu, mula dari kanan.",
     "“Undur” membuang huruf terakhir. “Petunjuk” memberi huruf pertama.",
     "Kamu ada dua cubaan sebelum jawapan ditunjukkan.",
   ]],
-  tekap: ["Tekap Jawi", "murid", [
+  tekap: ["Tekap Jawi", "belajar", [
     "Ikut bentuk pudar dengan jari, dari kanan ke kiri.",
     "Ketik “Semak tulisan”. Ketik “Padam” untuk mula semula.",
   ]],
-  kuiz: ["Kuiz Jawi", "murid", [
+  kuiz: ["Kuiz Jawi", "belajar", [
     "Pilih satu jawapan. Jika tersilap, kamu boleh cuba sekali lagi.",
     "Markah dikira daripada cubaan pertama.",
     "Semua tepat? Pelekat bab menjadi milik kamu.",
   ]],
-  tonton: ["Video bab", "murid", [
+  tonton: ["Video bab", "belajar", [
     "Ketik video untuk menonton. Video memerlukan Internet.",
     "Topik tanpa video membuka nota bergerak.",
   ]],
-  hasil: ["Hasil Anak", "ibu-bapa", [
+  hasil: ["Hasil Saya", "belajar", [
     "Bintang datang daripada permainan dan kuiz. Bintang menaikkan pangkat.",
     "Pelekat berwarna bermaksud kuiz bab itu mendapat markah penuh.",
     "Ketik pelekat yang berkunci untuk terus menjawab kuiznya.",
   ]],
-  profil: ["Profil", "ibu-bapa", [
+  profil: ["Profil", "akaun", [
     "Tukar nama, watak atau foto, kemudian ketik “Simpan profil”.",
+    "Masuk dengan Google supaya kemajuan boleh disambung pada peranti lain.",
     "Tanpa akaun, kemajuan disimpan dalam pelayar pada peranti ini sahaja.",
-  ]],
-  ibu: ["Ruang ibu bapa", "ibu-bapa", [
-    "Lihat apa yang sudah dibuat anak dan bab yang perlu diulang.",
-    "Cadangan minggu ini berubah mengikut kemajuan anak.",
-  ]],
-  guru: ["Ruang guru", "guru", [
-    "Ketik nama murid untuk melihat kemajuan setiap bab.",
-    "Label “Bimbing” muncul apabila markah kuiz di bawah 60%.",
-  ]],
-  masuk: ["Log masuk murid", "guru", [
-    "Kod kelas dan PIN datang daripada cikgu.",
-    "Tiada kod? Pilih “Main tanpa akaun”.",
   ]],
 };
 export function Tips({ p, go, close }) {

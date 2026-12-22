@@ -7,7 +7,7 @@ try {
 const p=await b.newPage({viewport:{width:320,height:740},reducedMotion:'reduce'})
 p.setDefaultTimeout(5000)
 await p.goto(process.env.URL||'http://localhost:4612')
-await p.getByText('Saya murid').click()
+await p.locator('.tetamu').click()
 await p.fill('input','Aina')
 await p.click('.welcome .lime')
 await p.waitForSelector('.hero')

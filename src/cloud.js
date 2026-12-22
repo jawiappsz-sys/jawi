@@ -12,100 +12,72 @@ const ok = ({ data, error }) => {
   if (error) throw error;
   return data;
 };
-const rpc = async (name, args) => ok(await (await client).rpc(name, args));
-
-// Ibu bapa dan guru: Google
-export async function login(to = "") {
-  if (to) sessionStorage.selepas = to;
+// Butang Google muncul sendiri sebaik sahaja Google dihidupkan dalam Supabase.
+// Jawapan terakhir disimpan supaya halaman pertama tidak bertukar rupa semasa memuat.
+export const googleLast = () => enabled && localStorage["jawiz.google"] === "1";
+export async function googleReady() {
+  if (!enabled) return false;
+  try {
+    const r = await fetch(url + "/auth/v1/settings", {
+      headers: { apikey: key },
+      signal: AbortSignal.timeout(6000),
+    });
+    const on = !!(await r.json()).external?.google;
+    localStorage["jawiz.google"] = on ? "1" : "0";
+    return on;
+  } catch {
+    return googleLast();
+  }
+}
+// Selepas log masuk, peserta kembali ke halaman yang dibuka tadi.
+export async function login(path = "") {
+  if (path) sessionStorage.selepas = path;
   ok(
     await (
       await client
     ).auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: location.origin + "/" },
+      options: {
+        redirectTo: location.origin + "/",
+        queryParams: { prompt: "select_account" },
+      },
     }),
   );
 }
 export const logout = async () =>
   (await client).auth.signOut({ scope: "local" });
-
-// Murid: kod kelas + nama + PIN. Sesi tanpa nama diikat kepada murid oleh pangkalan data.
-export async function loginMurid(kod, nama, pin) {
-  const db = await client;
-  const {
-    data: { session },
-  } = await db.auth.getSession();
-  if (session && !session.user.is_anonymous)
-    throw Error("Log keluar akaun Google dahulu.");
-  if (!session) ok(await db.auth.signInAnonymously());
-  const r = await rpc("jawiz_masuk", { p_kod: kod, p_nama: nama, p_pin: pin });
-  if (!r.ok)
-    throw Error(
-      r.sebab === "kunci"
-        ? "Terlalu banyak cubaan. Tunggu 10 minit atau minta PIN baharu daripada cikgu."
-        : "Kod kelas, nama atau PIN tidak sepadan. Semak kad kamu.",
-    );
-  return r.murid;
-}
-
-// Akaun semasa: { id, jenis: "murid" | "akaun", ... } atau null
+// Akaun semasa { id, email, nama } atau null
 export async function currentAccount() {
-  const db = await client;
   const {
     data: { session },
-  } = await db.auth.getSession();
+  } = await (await client).auth.getSession();
   if (!session) return null;
-  const u = session.user;
-  if (!u.is_anonymous) return { id: u.id, jenis: "akaun", email: u.email };
-  const m = await rpc("jawiz_saya");
-  return m ? { id: "m-" + m.id, jenis: "murid", murid: m } : null;
+  const u = session.user,
+    m = u.user_metadata || {};
+  return {
+    id: u.id,
+    email: u.email,
+    nama: (m.given_name || m.full_name || m.name || "").trim().split(/\s+/)[0].slice(0, 15),
+  };
 }
-const place = (a) =>
-  a.jenis === "murid"
-    ? ["jawiz_rekod", "murid", a.murid.id]
-    : ["jawiz_progress", "owner", a.id];
 export async function loadCloud(a) {
-  const [table, col, id] = place(a);
   const rows = ok(
-    await (await client).from(table).select("activity,value").eq(col, id),
+    await (await client).from("jawiz_progress").select("activity,value").eq("owner", a.id),
   );
   return Object.fromEntries(rows.map((r) => [r.activity, r.value]));
 }
 export async function saveCloud(a, items) {
-  const [table, col, id] = place(a);
   const rows = Object.entries(items).map(([activity, value]) => ({
-    [col]: id,
+    owner: a.id,
     activity,
     value,
   }));
-  if (rows.length) ok(await (await client).from(table).upsert(rows));
+  if (rows.length) ok(await (await client).from("jawiz_progress").upsert(rows));
 }
-
-// Ruang guru
-export async function loadKelas() {
-  const db = await client;
-  const kelas = ok(
-    await db
-      .from("jawiz_kelas")
-      .select("id,nama,kod,jawiz_murid(id,nama,jawiz_rekod(activity,value))")
-      .order("dibuat"),
-  );
-  return kelas.map((k) => ({
-    ...k,
-    murid: k.jawiz_murid
-      .map((m) => ({
-        id: m.id,
-        nama: m.nama,
-        data: Object.fromEntries(
-          m.jawiz_rekod.map((r) => [r.activity, r.value]),
-        ),
-      }))
-      .sort((a, b) => a.nama.localeCompare(b.nama, "ms")),
-  }));
+// Padam akaun dan semua rekod peserta, di awan dan pada peranti ini
+export async function removeAccount(a) {
+  ok(await (await client).rpc("jawiz_padam_akaun"));
+  for (const k of ["jawiz." + a.id, "jawiz.antri." + a.id, "pic." + a.id])
+    localStorage.removeItem(k);
+  await logout();
 }
-export const buatKelas = (nama) => rpc("jawiz_buat_kelas", { p_nama: nama });
-export const tambahMurid = (kelas, nama) =>
-  rpc("jawiz_tambah_murid", { p_kelas: kelas, p_nama: nama });
-export const pinBaharu = (murid) => rpc("jawiz_pin_baharu", { p_murid: murid });
-export const buangMurid = async (id) =>
-  ok(await (await client).from("jawiz_murid").delete().eq("id", id));

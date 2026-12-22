@@ -5,9 +5,7 @@ import {
   ChevronRight,
   Download,
   Gamepad2,
-  GraduationCap,
   CircleHelp,
-  Heart,
   Smartphone,
   Star,
   Sticker,
@@ -15,45 +13,34 @@ import {
   Compass,
 } from "lucide-react";
 const roles = [
-  ["murid", "Saya murid", "Dari pilih bab sampai dapat pelekat", UserRound],
-  ["ibu-bapa", "Saya ibu bapa", "Teman anak, semak hasil dan cetak latihan", Heart],
-  ["guru", "Saya guru", "Guna di kelas dan kongsi pautan bab", GraduationCap],
+  ["belajar", "Cara belajar", "Dari pilih bab sampai dapat pelekat", BookOpen],
+  ["akaun", "Akaun Google", "Simpan kemajuan dan sambung di peranti lain", UserRound],
   ["pasang", "Pasang di telefon", "Buka JawiZ seperti aplikasi biasa", Smartphone],
-  ["soalan", "Soalan lazim", "Kemajuan hilang, tiada bunyi, dua anak", CircleHelp],
+  ["soalan", "Soalan lazim", "Kemajuan hilang, tiada bunyi, dua pengguna", CircleHelp],
 ];
 // [gambar, tajuk, ayat, butang, tujuan]
 const guides = {
-  murid: {
-    intro: "Ikut lima langkah ini untuk siapkan satu bab.",
+  belajar: {
+    intro: "Ikut langkah ini untuk siapkan satu bab.",
     steps: [
       ["utama", "Ketik butang hijau", "Di halaman Utama, butang hijau membuka pelajaran seterusnya. JawiZ ingat tempat kamu berhenti.", "Ke halaman Utama", ["home"]],
       ["bab", "Ikut laluan bab", "Setiap bab ada tiga langkah: Baca, Main dan Kuiz. Langkah yang perlu dibuat sekarang bersinar hijau.", "Buka Bab 1", ["bab", 1]],
       ["nota", "Baca topik", "Lihat kad bergerak dan ketik kad contoh untuk membesarkannya. Sudah faham? Ketik “Faham, seterusnya”.", "Baca topik pertama", ["nota", 1, 0]],
       ["main", "Main satu permainan", "Pilih game khas bab itu, atau Cari Planet, Padan Bintang, Susun Huruf dan Tekap Jawi. Satu permainan sudah cukup.", "Pilih permainan", ["main", 1]],
       ["kuiz", "Jawab kuiz", "Tersilap? Kamu boleh cuba sekali lagi. Semua tepat pada cubaan pertama membuka pelekat bab.", "Jawab kuiz Bab 1", ["kuiz", 1]],
+      ["pdf", "Latih tulisan tangan", "Setiap bab ada latihan A4 dan skema jawapan. Cetak, tulis dan semak sendiri.", "Buka Koleksi Bundle", ["pdf"]],
     ],
     after: ["Mahu patah balik?", "Butang putih di atas sentiasa menyebut ke mana ia membawa kamu, contohnya “Kembali ke Bab 1”."],
   },
-  "ibu-bapa": {
-    intro: "Lima belas minit sehari sudah memadai. Ini cara menemani anak.",
+  akaun: {
+    intro: "Akaun menyimpan bintang, pelekat dan topik yang sudah dibaca.",
     steps: [
-      ["nama", "Mulakan dengan nama anak", "Pilih watak dan taip nama panggilan. Tiada e-mel atau kata laluan diperlukan.", "Semak profil", ["profil"]],
-      ["nota", "Satu sesi, satu topik", "Duduk bersama ketika anak membaca satu topik. Minta anak sebut perkataan sebelum mengetik kad.", "Buka Edu Games", ["edu"]],
-      ["ibu", "Semak Ruang ibu bapa", "Lihat bab yang siap, bab yang perlu diulang dan cadangan untuk minggu ini.", "Buka Ruang ibu bapa", ["ibu"]],
-      ["pdf", "Cetak lembaran latihan", "Setiap bab ada latihan A4 dan jawapan. Tulisan tangan membantu anak ingat bentuk huruf.", "Buka Koleksi Bundle", ["pdf"]],
-      ["hasil", "Raikan pelekat", "Buka album Hasil Anak bersama-sama. Pelekat muncul apabila kuiz bab mendapat markah penuh.", "Lihat Hasil Anak", ["hasil"]],
+      ["masuk", "Masuk dengan Google", "Ketik butang Google di halaman pertama atau dalam Profil, kemudian pilih akaun kamu.", "Buka Profil", ["profil"]],
+      ["nama", "Pilih watak dan nama", "Guna nama panggilan sahaja. Nama dan watak boleh ditukar pada bila-bila masa.", "Tukar nama atau watak", ["profil"]],
+      ["akaun", "Semak simpanan", "Profil menunjukkan “Kemajuan disimpan dalam akaun”. Tanpa Internet, kemajuan menunggu dan dihantar kemudian.", "Semak Profil", ["profil"]],
+      ["hasil", "Sambung di peranti lain", "Masuk dengan akaun Google yang sama. Bintang, pelekat dan topik terakhir muncul semula.", "Lihat Hasil Saya", ["hasil"]],
     ],
-    after: ["Di mana kemajuan disimpan?", "Dalam pelayar pada peranti ini. Guna telefon atau tablet yang sama supaya kemajuan anak bersambung."],
-  },
-  guru: {
-    intro: "JawiZ boleh digunakan di kelas hari ini tanpa akaun.",
-    steps: [
-      ["bab", "Paparkan di skrin kelas", "Buka satu bab pada papan pintar atau projektor. Kad bergerak menunjukkan cara huruf bersambung.", "Pilih bab", ["edu"]],
-      ["kongsi", "Kongsi pautan bab", "Setiap bab, topik dan kuiz ada alamat sendiri. Ketik ikon kongsi, kemudian hantar ke kumpulan kelas.", "Cuba dengan Bab 1", ["bab", 1]],
-      ["pdf", "Cetak latihan dan skema", "Latihan 22 bab dan skema jawapan disediakan sebagai fail berasingan.", "Buka Koleksi Bundle", ["pdf"]],
-      ["guru", "Lihat contoh Ruang guru", "Paparan ini menunjukkan rekod murid dan bab yang perlu dibimbing. Nama di dalamnya rekaan.", "Buka Ruang guru", ["guru"]],
-    ],
-    after: ["Akaun kelas belum dibuka", "Kod kelas, PIN murid dan rekod sebenar akan berfungsi selepas akaun kelas diaktifkan. Buat masa ini murid belajar tanpa akaun."],
+    after: ["Apa yang disimpan?", "E-mel Google, nama panggilan, watak dan kemajuan belajar. Foto profil kekal pada peranti. Semua rekod boleh dipadam sendiri dalam Profil."],
   },
 };
 const install = [
@@ -62,8 +49,10 @@ const install = [
   ["Komputer", "Buka JawiZ dalam Chrome atau Edge.", "Klik ikon pasang di hujung bar alamat.", "Klik Pasang."],
 ];
 const faq = [
-  ["Kemajuan anak saya hilang. Kenapa?", "Kemajuan disimpan dalam pelayar pada peranti yang digunakan. Ia tidak muncul pada telefon lain, dalam mod penyamaran, atau selepas data pelayar dipadam."],
-  ["Bolehkah dua anak guna satu telefon?", "Satu pelayar menyimpan satu profil. Anak kedua boleh menggunakan pelayar lain, contohnya Chrome untuk kakak dan Safari untuk adik."],
+  ["Kemajuan saya hilang. Kenapa?", "Tanpa akaun, kemajuan disimpan dalam pelayar pada peranti itu sahaja. Masuk dengan Google supaya kemajuan disimpan dalam akaun dan muncul pada peranti lain."],
+  ["Bolehkah dua orang guna satu telefon?", "Boleh. Log keluar dalam Profil, kemudian masuk dengan akaun Google yang lain. Kemajuan setiap akaun berasingan."],
+  ["Sudah belajar tanpa akaun. Hilangkah jika log masuk?", "Tidak. Kemajuan pada peranti itu dipindahkan ke akaun Google yang pertama masuk."],
+  ["Google tidak membenarkan log masuk.", "Buka JawiZ dalam Chrome atau Safari. Google menyekat log masuk daripada pelayar dalam aplikasi seperti Instagram dan Facebook."],
   ["Kenapa butang “Dengar” tiada?", "Butang itu muncul jika peranti mempunyai suara Bahasa Melayu atau Bahasa Indonesia. Suara boleh ditambah dalam tetapan bahasa peranti."],
   ["Tiada bunyi langsung.", "Semak ikon pembesar suara di bahagian atas JawiZ, kemudian kelantangan peranti."],
   ["Bolehkah guna tanpa Internet?", "Boleh, selepas JawiZ dibuka sekali dengan Internet sehingga selesai dimuat. PDF perlu dibuka sekali dahulu. Video memerlukan Internet."],
