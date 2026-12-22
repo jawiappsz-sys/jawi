@@ -1,0 +1,21 @@
+JAWIZ - CARA TERBIT DI NETLIFY
+
+Laman sedia ada (jawiz.netlify.app):
+1. Buka app.netlify.com dan pilih projek "jawiz".
+2. Buka tab Deploys.
+3. Seret seluruh folder ini ke kotak di bahagian bawah halaman.
+
+Laman baharu: buka app.netlify.com/drop dan seret folder ini.
+
+Alamat halaman
+/bab                              22 bab
+/bab/3-sambung-huruf-jawi         satu bab (pautan pendek: /bab/3)
+/bab/3-sambung-huruf-jawi/nota/1  satu topik
+/bab/3-sambung-huruf-jawi/main    pilih permainan
+/bab/3-sambung-huruf-jawi/main/kereta-jawi   game khas bab (22 bab, 22 game)
+/bab/3-sambung-huruf-jawi/kuiz    kuiz bab
+/permainan  /lembaran  /video  /hasil  /profil
+/ibu-bapa   /guru      /panduan
+Pautan lama seperti /#bab/3 masih berfungsi.
+
+Jangan buang fail _redirects. Tanpa fail itu, alamat di atas tidak boleh dibuka terus.

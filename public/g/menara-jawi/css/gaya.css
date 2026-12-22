@@ -1,0 +1,8 @@
+/* tapak bina waktu senja, poster rata biru tua dan kuning */
+:root{--latar:#2a3a78;--hud:#ffce3a;--hud-t:#1b2350;--utama:#ffce3a;--utama-t:#1b2350;--kad:#1b2350;--tinta:#fff;--bulat:6px;--f:Fredoka,sans-serif}
+#tanya{border-radius:6px;background:#ffce3a}
+#bawah{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:680px;margin:auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+#bawah button{min-height:78px;border-radius:8px;background:#fff;color:#1b2350;font-size:26px;padding:0 4px;overflow:hidden}
+#bawah .jw{line-height:1.3;display:block}#bawah .ya{background:#5fd08a}#bawah .tidak{opacity:.4}
+#bawah .lepas{grid-column:1/-1;background:#ff7a45;color:#2a0d00;font-size:25px}
+#info{bottom:auto;top:34%}

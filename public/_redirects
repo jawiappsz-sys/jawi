@@ -1,0 +1,8 @@
+# Fail yang tiada mesti memberi 404, bukan halaman utama
+/assets/*   /404.html  404
+/montaj/*   /404.html  404
+/bantuan/*  /404.html  404
+/pdf/*      /404.html  404
+/g/*        /404.html  404
+# Semua alamat lain dibuka oleh aplikasi: /bab/3-sambung-huruf-jawi, /panduan/murid
+/*          /index.html  200

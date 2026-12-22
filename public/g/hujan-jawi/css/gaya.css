@@ -1,0 +1,5 @@
+/* malam hujan cat air */
+:root{--latar:#1b2b52;--hud:#f3f0ff;--hud-t:#1b2b52;--utama:#ffd45e;--utama-t:#2a2050;--kad:#24386b;--tinta:#fff;--bulat:22px;--f:Nunito,sans-serif}
+.kad h1,.kad h2,#tanya{font-weight:900}
+#tanya i{font-style:normal;padding:0 3px;opacity:.55}#tanya i.kini{opacity:1;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-color:#ff8a3c}#tanya i.siap{opacity:1;color:#23854f}
+#info{bottom:auto;top:44%}

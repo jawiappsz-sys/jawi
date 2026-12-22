@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jawiz.netlify.app/sitemap.xml

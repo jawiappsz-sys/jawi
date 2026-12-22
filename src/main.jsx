@@ -1,0 +1,707 @@
+import React, { Suspense, lazy, useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  ArrowLeft,
+  Volume2,
+  VolumeX,
+  Star,
+  House,
+  BookOpen,
+  Trophy,
+  UserRound,
+  RefreshCcw,
+  CircleHelp,
+  Compass,
+  Share2,
+  ChevronRight,
+} from "lucide-react";
+import "@fontsource-variable/nunito/index.css";
+import "@fontsource/fredoka/latin-600.css";
+import "@fontsource/fredoka/latin-700.css";
+import "@fontsource/noto-naskh-arabic/arabic-600.css";
+import "./style.css";
+import "./montaj.css";
+import { Play, tone } from "./play";
+import { Profile, Welcome, Masuk } from "./profile";
+import { Home, List, menu } from "./home";
+import { Results, modeNames } from "./results";
+import { client, currentAccount, loadCloud, saveCloud } from "./cloud";
+import { book, read, store, merge, diff, starsOf, markDay, spellable } from "./progress";
+import { url, parse, legacy } from "./rute";
+import { jaga, pesan } from "./jaga";
+import { arked, isArked } from "./arked";
+import { ArkedMain } from "./arked.jsx";
+import { Tips, Tour, tips } from "./bantu";
+import "./glow.css"; // tema mengatasi gaya asas
+import "./arked.css";
+import "./poles.css"; // terakhir: navigasi, panduan dan kemasan
+// Bahagian berat (gerakan nota, ruang guru, panduan) dimuat apabila diperlukan
+const Chapter = lazy(() => import("./chapter").then((m) => ({ default: m.Chapter })));
+const Guru = lazy(() => import("./guru").then((m) => ({ default: m.Guru })));
+const Panduan = lazy(() => import("./panduan").then((m) => ({ default: m.Panduan })));
+const Ibu = lazy(() => import("./ibu").then((m) => ({ default: m.Ibu })));
+const names = {
+  home: "Utama",
+  ...Object.fromEntries(menu.map(([k, v]) => [k, v])),
+  ...modeNames,
+  bab: "Laluan bab",
+  nota: "Nota",
+  main: "Permainan",
+  hasil: "Hasil Anak",
+  profil: "Profil",
+  tonton: "Video Jawi",
+  tekap: "Tekap Jawi",
+  masuk: "Log masuk murid",
+  guru: "Ruang guru",
+  ibu: "Ruang ibu bapa",
+  panduan: "Panduan",
+  hilang: "Halaman tidak ditemui",
+};
+const guideNames = {
+  murid: "Panduan murid",
+  "ibu-bapa": "Panduan ibu bapa",
+  guru: "Panduan guru",
+  pasang: "Pasang aplikasi",
+  soalan: "Soalan lazim",
+};
+// Aktiviti: menu bawah disembunyikan pada telefon, dan butang kembali tidak membukanya semula.
+const activity = ["nota", "kuiz", "cari", "padan", "susun", "tekap", ...arked.map(([k]) => k)];
+const inChapter = ["bab", "main", "tonton", ...activity];
+const nav = [
+  ["home", "Utama", House, []],
+  ["edu", "Edu Games", BookOpen, inChapter],
+  ["hasil", "Hasil Anak", Trophy, []],
+  ["panduan", "Panduan", Compass, []],
+  ["profil", "Profil", UserRound, ["masuk", "guru", "ibu"]],
+];
+// Setiap skrin mempunyai satu induk.
+const parent = {
+  nota: "bab",
+  kuiz: "bab",
+  cari: "main",
+  padan: "main",
+  susun: "main",
+  tekap: "main",
+  ...Object.fromEntries(arked.map(([k]) => [k, "main"])),
+  bab: "edu",
+  main: "bab",
+  tonton: "bab",
+  masuk: "profil",
+  guru: "profil",
+  ibu: "profil",
+};
+const up = (r) =>
+  r.id && (r.p === "guru" || r.p === "panduan")
+    ? { p: r.p }
+    : { p: parent[r.p] || "home", id: ["bab", "main"].includes(parent[r.p]) ? r.id : undefined };
+// Nama pendek untuk butang kembali dan jejak halaman
+const label = (r) =>
+  r.p === "bab" ? "Bab " + r.id : r.p === "panduan" && r.id ? guideNames[r.id] : names[r.p];
+// Tajuk halaman dan tab pelayar
+const heading = (r) =>
+  r.p === "bab"
+    ? "Bab " + r.id
+    : r.p === "nota"
+      ? "Topik " + (r.sub + 1)
+      : r.p === "guru" && r.id
+        ? "Rekod murid"
+        : label(r);
+const tabTitle = (r) =>
+  r.p === "home"
+    ? "JawiZ • Jom Belajar Jawi"
+    : (r.p === "bab"
+        ? "Bab " + r.id + ": " + book[r.id - 1].title
+        : r.p === "nota"
+          ? book[r.id - 1].sections[r.sub].title + " • Bab " + r.id
+          : inChapter.includes(r.p)
+            ? names[r.p] + " • Bab " + r.id
+            : heading(r)) + " • JawiZ";
+const samePlace = (a, b) => a.p === b.p && a.id === b.id && a.sub === b.sub;
+// Baca alamat semasa. Alamat lama (#bab/3) dan alamat pendek (/bab/3) ditukar kepada alamat penuh.
+function route() {
+  const old = legacy(location.hash),
+    r = parse(old || location.pathname);
+  if (r.p !== "hilang") {
+    const full = url(r.p, r.id, r.sub);
+    if (old || full !== location.pathname)
+      history.replaceState(history.state, "", full + location.search);
+  }
+  return r;
+}
+let promptInstall;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  promptInstall = e;
+});
+window.addEventListener("appinstalled", () => (promptInstall = null));
+// Selepas versi baharu diterbitkan, bahagian lama mungkin sudah tiada: muat semula sekali.
+window.addEventListener("vite:preloadError", (e) => {
+  if (sessionStorage.muatSemula) return;
+  sessionStorage.muatSemula = "1";
+  e.preventDefault();
+  location.reload();
+});
+function Logo() {
+  return <img className="brandMark" src="/jawiz.webp" alt="JawiZ by Teacher ila" />;
+}
+class Selamat extends React.Component {
+  state = { rosak: false };
+  static getDerivedStateFromError() {
+    return { rosak: true };
+  }
+  render() {
+    if (!this.state.rosak) return this.props.children;
+    return (
+      <section className="panel center lost">
+        <img src="/pose2.webp" width="140" alt="" />
+        <h2>Halaman ini tersangkut</h2>
+        <p>Kemajuan kamu masih selamat. Muat semula untuk sambung.</p>
+        <button className="primary" onClick={() => location.reload()}>
+          <RefreshCcw /> Muat semula
+        </button>
+      </section>
+    );
+  }
+}
+function Keluar({ stay, leave }) {
+  const ref = useRef();
+  useEffect(() => ref.current.showModal(), []);
+  return (
+    <dialog ref={ref} className="sheet" onCancel={stay} aria-labelledby="keluar">
+      <img src="/pose2.webp" width="110" alt="" />
+      <h2 id="keluar">Keluar sekarang?</h2>
+      <p>Permainan ini belum habis. Jawapan pusingan ini tidak akan disimpan.</p>
+      <button className="lime wide" autoFocus onClick={stay}>
+        Teruskan bermain
+      </button>
+      <button className="soft wide" onClick={leave}>
+        Ya, keluar
+      </button>
+    </dialog>
+  );
+}
+function App() {
+  const [at, page] = useState(route),
+    [loading, load] = useState(true),
+    [key, restart] = useState(0),
+    [muted, mute] = useState(localStorage.mute === "1"),
+    [account, auth] = useState(null),
+    [data, write] = useState(() => read("guest")),
+    [videos, video] = useState({}),
+    [error, warn] = useState(""),
+    [ready, setReady] = useState(!client),
+    [pending, wait] = useState(false),
+    [update, setUpdate] = useState(false),
+    [leaving, ask] = useState(null),
+    [help, openHelp] = useState(false),
+    [tour, setTour] = useState(false),
+    [note, say] = useState(""),
+    [stuck, stick] = useState(false);
+  const { p, id: num, sub } = at,
+    c = book[(inChapter.includes(p) ? num : 1) - 1] || book[0],
+    s = sub || 0,
+    home = p === "home",
+    who = account?.id || "guest",
+    ref = useRef(),
+    spot = useRef(history.state?.n || 0),
+    undo = useRef(false),
+    title = useRef();
+  ref.current = { account, who };
+  const profile = {
+    name: account?.murid?.nama || "Kawan",
+    ...data.profile,
+    pic: localStorage["pic." + who] || "/a1.webp",
+  };
+  // Rekod masuk giliran dahulu. Giliran dikosongkan hanya selepas awan mengesahkannya.
+  async function flush(a = ref.current.account) {
+    if (!a) return;
+    const box = "antri." + a.id,
+      items = read(box);
+    if (!Object.keys(items).length) return wait(false);
+    try {
+      await saveCloud(a, items);
+      const left = diff(read(box), items);
+      store(box, left);
+      wait(!!Object.keys(left).length);
+    } catch {
+      wait(true);
+    }
+  }
+  function save(k, v) {
+    const next = { ...read(who), [k]: v };
+    write(next);
+    store(who, next);
+    if (account) {
+      store("antri." + who, { ...read("antri." + who), [k]: v });
+      wait(true);
+      flush();
+    }
+  }
+  async function openAccount() {
+    const a = await currentAccount();
+    if (!a) return;
+    let local = read(a.id);
+    auth(a);
+    write(local);
+    try {
+      const cloud = await loadCloud(a);
+      const first = sessionStorage.pending && JSON.parse(sessionStorage.pending);
+      delete sessionStorage.pending;
+      if (first && !cloud.profile && !local.profile) {
+        local.profile = { name: first.name };
+        localStorage["pic." + a.id] = first.pic;
+      }
+      if (a.jenis === "murid") local.profile = { name: a.murid.nama };
+      // latihan mungkin berlaku semasa memuat
+      const all = merge({ ...read(a.id), ...local }, cloud);
+      if (a.jenis === "murid") all.profile = { name: a.murid.nama };
+      store(a.id, all);
+      store("antri." + a.id, diff(all, cloud));
+      write(all);
+      await flush(a);
+    } catch {
+      warn("Rekod awan tidak dapat dibuka. Kemajuan disimpan pada peranti.");
+      wait(true);
+    }
+  }
+  useEffect(() => {
+    history.scrollRestoration = "manual";
+    const change = () => {
+      if (undo.current) return (undo.current = false);
+      const n = history.state?.n || 0,
+        step = n - spot.current;
+      // Butang kembali telefon semasa bermain: pulang dahulu, kemudian tanya
+      if (jaga.on && step) {
+        undo.current = true;
+        history.go(-step);
+        return ask(() => () => history.go(step));
+      }
+      spot.current = n;
+      openHelp(false);
+      setTour(false);
+      page(route());
+      const y = history.state?.y || 0;
+      let tries = 0;
+      const settle = () => {
+        window.scrollTo(0, y);
+        if (Math.abs(window.scrollY - y) > 2 && ++tries < 20) requestAnimationFrame(settle);
+      };
+      requestAnimationFrame(settle);
+    };
+    const online = () => flush();
+    const tell = (e) => say(e.detail);
+    const roll = () => stick(window.scrollY > (matchMedia("(min-width:1000px)").matches ? 24 : 64));
+    window.addEventListener("scroll", roll, { passive: true });
+    window.addEventListener("popstate", change);
+    window.addEventListener("jawiz-pesan", tell);
+    window.addEventListener("online", online);
+    const fresh = () => setUpdate(true);
+    window.addEventListener("jawiz-baharu", fresh);
+    const timer = setTimeout(
+      () => load(false),
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : 550,
+    );
+    fetch("/video.json")
+      .then((r) => r.json())
+      .then((v) => video((old) => ({ ...v, ...old })))
+      .catch(() => {});
+    if (client)
+      (async () => {
+        const db = await client;
+        await db.auth.getSession();
+        if (/[?&](code|error)=/.test(location.search))
+          history.replaceState(history.state, "", location.pathname);
+        await openAccount();
+        if (sessionStorage.selepas) {
+          const to = sessionStorage.selepas;
+          delete sessionStorage.selepas;
+          go(to);
+        }
+        setReady(true);
+        const { data: rows } = await db.from("jawiz_video").select("*");
+        if (rows)
+          video((old) => ({
+            ...old,
+            ...Object.fromEntries(
+              rows.map((r) => [r.bab + "-" + r.subbab, r.url]),
+            ),
+          }));
+      })().catch(() => {
+        warn("Akaun tidak dapat disambungkan.");
+        setReady(true);
+      });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", roll);
+      window.removeEventListener("popstate", change);
+      window.removeEventListener("jawiz-pesan", tell);
+      window.removeEventListener("online", online);
+      window.removeEventListener("jawiz-baharu", fresh);
+    };
+  }, []);
+  useEffect(() => {
+    document.title = tabTitle(at);
+  }, [at]);
+  useEffect(() => {
+    if (!note) return;
+    const t = setTimeout(() => say(""), 3200);
+    return () => clearTimeout(t);
+  }, [note]);
+  // Pembaca skrin diberitahu halaman berubah
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) return void (first.current = false);
+    title.current?.focus({ preventScroll: true });
+  }, [p, num, sub]);
+  const guarded = (act) => {
+    if (!jaga.on) return act();
+    ask(() => act);
+  };
+  function go(to, id, again = false, section, back = false) {
+    guarded(() => move(to, id, again, section, back));
+  }
+  function move(to, id, again, section, back) {
+    const next = url(to, id, section),
+      now = location.pathname;
+    openHelp(false);
+    setTour(false);
+    if (again || now === next) {
+      restart((x) => x + 1);
+      window.scrollTo(0, 0);
+    }
+    if (now === next) return;
+    const swap = again || back || (to === p && to === "nota");
+    if (!swap) history.replaceState({ ...history.state, y: window.scrollY }, "");
+    if (!swap) spot.current++;
+    history[swap ? "replaceState" : "pushState"](
+      { n: spot.current, from: back ? null : swap ? history.state?.from : now },
+      "",
+      next,
+    );
+    page(parse(next));
+    window.scrollTo(0, 0);
+  }
+  // Butang kembali: halaman asal jika sesuai, jika tidak induk skrin ini. Labelnya sentiasa menyebut destinasi.
+  const from = history.state?.from ? parse(history.state.from) : null,
+    loose = parent[p] || p === "panduan" || p === "hilang",
+    viaHistory =
+      !!from &&
+      from.p !== "hilang" &&
+      !activity.includes(from.p) &&
+      !samePlace(from, at) &&
+      (!!loose || from.p === "home"),
+    dest = viaHistory ? from : up(at);
+  const back = () =>
+    guarded(() => (viaHistory ? history.back() : move(dest.p, dest.id, false, undefined, true)));
+  const trail = [];
+  for (let r = up(at); ; r = up(r)) {
+    trail.unshift(r);
+    if (r.p === "home") break;
+  }
+  async function share() {
+    const link = { title: tabTitle(at), url: location.origin + location.pathname };
+    try {
+      if (navigator.share) await navigator.share(link);
+      else {
+        await navigator.clipboard.writeText(link.url);
+        pesan("Pautan disalin. Tampal dalam WhatsApp.");
+      }
+    } catch (e) {
+      if (e.name !== "AbortError") pesan("Salin pautan daripada bar alamat pelayar.");
+    }
+  }
+  const day = (kind) => save("hari", markDay(read(who).hari, kind));
+  function finish(id, mode, n, hits, total) {
+    const k = mode + id,
+      prev = data[k];
+    save(k, {
+      id,
+      mode,
+      stars: Math.max(n, prev?.stars || 0),
+      hits,
+      total,
+      tries: (prev?.tries || 0) + 1,
+      date: Date.now(),
+    });
+    day(mode === "kuiz" ? "kuiz" : "main");
+  }
+  // Tekap yang berjaya dikira sebagai permainan, tanpa bintang
+  function finishTrace(id) {
+    if (!data["tekap" + id]) save("tekap" + id, true);
+    day("main");
+  }
+  function openLesson(i, id = c.id) {
+    save("last", { id, i, t: Date.now() });
+    go("nota", id, false, i);
+  }
+  function finishTopic(id, i) {
+    save("baca" + id + "-" + i, true);
+    day("baca");
+  }
+  const stars = starsOf(data);
+  const props = { go, data, c, videos, openLesson, finishTopic, finishTrace, s, p };
+  const login = (
+    <Masuk
+      go={go}
+      done={async () => {
+        await openAccount();
+        go("home");
+      }}
+    />
+  );
+  if (loading)
+    return (
+      <div className="splash" role="status">
+        <Logo />
+        <div aria-hidden="true" />
+        <b>Memuatkan dunia Jawi…</b>
+      </div>
+    );
+  const member = !!data.profile,
+    open = ["guru", "panduan", "hilang"].includes(p);
+  if (!member && !open) {
+    if (p === "masuk") return <div className="welcome">{login}</div>;
+    return (
+      <Welcome
+        ready={ready}
+        go={go}
+        role={history.state?.role}
+        step={(role) => {
+          spot.current++;
+          history.pushState({ ...history.state, n: spot.current, role }, "");
+          page({ ...at });
+        }}
+        target={!["home", "ibu", "profil", "hasil"].includes(p) && tabTitle(at).replace(" • JawiZ", "")}
+        enter={(v, role) => {
+          localStorage["pic." + who] = v.pic;
+          save("profile", { name: v.name });
+          window.scrollTo(0, 0);
+          if (role === "ibu") go("ibu");
+          else if (home) setTour(true);
+        }}
+      />
+    );
+  }
+  const mode = p === "susun" && !spellable(c) ? "padan" : p,
+    focus = activity.includes(p);
+  const sound = (
+    <button
+      className="round"
+      aria-label={muted ? "Hidupkan bunyi" : "Matikan bunyi"}
+      onClick={() => {
+        localStorage.mute = muted ? "0" : "1";
+        mute(!muted);
+        tone();
+        pesan(muted ? "Bunyi dihidupkan" : "Bunyi dimatikan");
+      }}
+    >
+      {muted ? <VolumeX /> : <Volume2 />}
+    </button>
+  );
+  return (
+    <div className={"app" + (focus ? " focus" : "")}>
+      <a className="skip" href="#kandungan" onClick={(e) => (e.preventDefault(), title.current?.focus())}>
+        Terus ke kandungan
+      </a>
+      <header>
+        <div className="wrap line">
+          <button aria-label="JawiZ, ke halaman utama" onClick={() => go("home")}>
+            <Logo />
+          </button>
+          <div className="line controls">
+            {member && (
+              <button
+                className="pill"
+                aria-label={stars + " bintang, lihat Hasil Anak"}
+                onClick={() => go("hasil")}
+              >
+                <Star fill="#ffda32" color="#ef9415" />
+                {stars}
+              </button>
+            )}
+            {sound}
+            <button
+              onClick={() => go(member ? "profil" : "home")}
+              aria-label={member ? "Buka profil " + profile.name : "Mula guna JawiZ"}
+              className="kid"
+            >
+              <span>{member ? profile.name : "Mula"}</span>
+              <img className="avatar" src={profile.pic} alt="" />
+            </button>
+          </div>
+        </div>
+      </header>
+      {!home && (
+        <div className={"bar" + (stuck ? " lekat" : "")}>
+          <div className="wrap inside line">
+            <button className="kembali" onClick={back}>
+              <ArrowLeft strokeWidth={3} />
+              <span>
+                <small>Kembali ke</small>
+                {label(dest)}
+              </span>
+            </button>
+            <div className="line tools">
+              {focus && <span className="soundtool">{sound}</span>}
+              {["bab", "main", "tonton", ...activity].includes(p) && (
+                <button className="round" aria-label="Kongsi pautan halaman ini" onClick={share}>
+                  <Share2 />
+                </button>
+              )}
+              {tips[p] && (
+                <button className="round tanya" aria-label="Bantuan untuk skrin ini" onClick={() => openHelp(true)}>
+                  <CircleHelp />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+      <main key={p === "guru" ? p : p + (num ?? "") + (sub ?? "") + key} className={"wrap " + (!home ? "inside" : "")}>
+        {error && (
+          <p role="alert" className="ribbon">
+            {error}
+          </p>
+        )}
+        {!home && (
+          <div className="title">
+            <h1 ref={title} tabIndex={-1} id="kandungan">
+              {mode !== p ? names[mode] : heading(at)}
+            </h1>
+            <ol className="jejak" aria-label="Lokasi halaman">
+              {trail.map((r) => (
+                <li key={r.p + r.id}>
+                  <button onClick={() => go(r.p, r.id)}>{label(r)}</button>
+                  <ChevronRight size={14} />
+                </li>
+              ))}
+              <li aria-current="page">{mode !== p ? names[mode] : heading(at)}</li>
+            </ol>
+          </div>
+        )}
+        <Selamat>
+          <Suspense
+            fallback={
+              <p className="muat" role="status">
+                Memuatkan…
+              </p>
+            }
+          >
+            {home ? (
+              <Home {...props} profile={profile} />
+            ) : menu.some(([k]) => k === p) ? (
+              <List {...props} />
+            ) : p === "masuk" ? (
+              login
+            ) : p === "guru" ? (
+              <Guru key={who} account={account} murid={num} go={go} leave={back} />
+            ) : p === "ibu" ? (
+              <Ibu {...props} profile={profile} />
+            ) : p === "panduan" ? (
+              <Panduan
+                page={num}
+                go={go}
+                install={promptInstall}
+                tour={() => {
+                  go("home");
+                  if (member) setTimeout(() => setTour(true), 60);
+                }}
+              />
+            ) : p === "hilang" ? (
+              <section className="panel center lost">
+                <img src="/pose2.webp" width="150" alt="" />
+                <h2>Alamat ini tiada dalam JawiZ</h2>
+                <p>Mungkin pautan tersalah taip. Pilih salah satu di bawah.</p>
+                <button className="lime wide" onClick={() => go("home")}>
+                  Ke halaman utama
+                </button>
+                <div className="twins">
+                  <button className="soft" onClick={() => go("edu")}>
+                    Lihat 22 bab
+                  </button>
+                  <button className="soft" onClick={() => go("panduan")}>
+                    Buka panduan
+                  </button>
+                </div>
+              </section>
+            ) : p === "profil" ? (
+              <Profile
+                account={account}
+                pending={pending}
+                profile={profile}
+                install={promptInstall}
+                go={go}
+                wipe={() => {
+                  store("guest", {});
+                  delete localStorage["pic.guest"];
+                  location.assign("/");
+                }}
+                save={(v) => {
+                  if (!ready) return warn("Tunggu sebentar sehingga akaun siap.");
+                  localStorage["pic." + who] = v.pic;
+                  save("profile", { name: v.name });
+                  pesan("Profil disimpan");
+                  go("home");
+                }}
+              />
+            ) : p === "hasil" ? (
+              <Results go={go} data={data} />
+            ) : isArked(p) ? (
+              <ArkedMain key={p + num} slug={p} c={c} data={data} finish={finish} back={back} />
+            ) : modeNames[p] ? (
+              <Play chapter={c} mode={mode} finish={finish} go={go} />
+            ) : (
+              <Chapter {...props} />
+            )}
+          </Suspense>
+        </Selamat>
+      </main>
+      <nav aria-label="Menu utama">
+        <div>
+          {nav.map(([k, text, Icon, inner]) => {
+            const on = p === k || inner.includes(p);
+            return (
+              <button
+                key={k}
+                aria-current={on ? "page" : undefined}
+                className={on ? "active" : ""}
+                onClick={() => go(k)}
+              >
+                <Icon strokeWidth={2.4} />
+                {text}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+      {leaving && (
+        <Keluar
+          stay={() => ask(null)}
+          leave={() => {
+            jaga.on = false;
+            ask(null);
+            leaving();
+          }}
+        />
+      )}
+      {help && tips[p] && <Tips p={p} go={go} close={() => openHelp(false)} />}
+      {tour && home && <Tour close={() => setTour(false)} />}
+      <div className="pesan" role="status">
+        {note && <span key={note}>{note}</span>}
+      </div>
+      {update && (
+        <button className="toast" onClick={() => guarded(() => location.reload())}>
+          <RefreshCcw /> Versi baharu sedia. Ketik untuk buka.
+        </button>
+      )}
+    </div>
+  );
+}
+createRoot(document.getElementById("root")).render(<App />);
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (had) window.dispatchEvent(new Event("jawiz-baharu"));
+  });
+  navigator.serviceWorker.register("/sw.js");
+}

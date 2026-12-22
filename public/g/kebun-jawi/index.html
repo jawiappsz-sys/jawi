@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kebun Jawi</title>
+<meta name="description" content="Game kebun: tanam pasukan Rimau, halang zombi Comot dan baca Jawi untuk dapat matahari.">
+<meta name="theme-color" content="#efebe2">
+<link rel="icon" href="/192.png">
+<link rel="stylesheet" href="../_kit/fon.css">
+<link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<div id="app">
+  <div id="atas">
+    <div class="sunbox" id="sunbox"><canvas id="sunIco" width="68" height="68"></canvas><b id="nSun">150</b></div>
+    <div id="seeds"></div>
+    <button class="alat" id="bSekop" data-uji="sekop" aria-label="Sekop"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 9 6-6M18 3l3 3M14 8l2 2-5.500 5.500c-2 4-5 5.500-8.500 5.500 0-3.500 1.500-6.500 5.500-8.500z"/></svg></button>
+    <button class="alat" id="bJeda" data-uji="jeda" aria-label="Jeda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+  </div>
+  <div id="kebun"><canvas id="cv" aria-label="Kebun Jawi"></canvas></div>
+  <div class="ov" id="jeda" hidden>
+    <div class="card center" style="max-width:360px"><h2 data-t="jeda"></h2>
+      <div class="aksi"><button class="big" id="bLanjut" data-t="lanjut"></button><button id="bUlang" data-t="ulang"></button><button id="bKeMenu" data-t="keMenu"></button></div></div>
+  </div>
+  
+  <div class="ov" id="hasil" hidden>
+    <div class="card center" style="max-width:440px">
+      <span class="tag" id="rTag"></span>
+      <h2 id="rJudul" style="font-size:34px"></h2>
+      <canvas id="hadiahCv" width="280" height="350"></canvas>
+      <p class="note" id="rHadiah"></p>
+      <div class="hasilStat">
+        <div><b id="rBenar">0</b><span data-t="soalBenar"></span></div>
+        <div><b id="rSun">0</b><span data-t="sunSoal"></span></div>
+        <div><b id="rZombi">0</b><span data-t="zombiKalah"></span></div>
+      </div>
+      <div class="aksi"><button class="big" data-uji="lanjutLevel" id="bNext"></button><button id="bMenu" data-uji="menu" data-t="keMenu"></button></div>
+    </div>
+  </div>
+  <div id="bawah">
+    <div class="soalM" id="soalM"><div class="sq"><small data-t="soalMatahari"></small><span id="mQ">—</span></div><div class="sa" id="mA"></div><span class="kombo" id="mK" hidden></span></div>
+  </div>
+</div>
+
+<div class="ov" id="menu">
+  <div class="card">
+    <div class="brand">
+      <canvas id="logoCv" width="260" height="260"></canvas>
+      <div>
+        <span class="tag" data-t="tag"></span>
+        <h1>Kebun Jawi</h1>
+        <p class="note" data-t="sub"></p>
+      </div>
+    </div>
+    <div><div class="lbl" data-t="pilihLevel"></div><div class="levels" id="levels"></div></div>
+    <div><div class="lbl" data-t="tanamanmu"></div><div class="koleksi" id="koleksi"></div></div>
+    <div class="rows">
+      <div><div class="lbl" data-t="tingkat"></div><div class="seg2"><button data-lvl="mudah" data-uji="mudah" data-t="mudah"></button><button data-lvl="sedang" data-uji="sedang" data-t="sedang"></button></div></div>
+    </div>
+    <div class="how" id="how"></div>
+    <div class="aksi"><button class="big" data-uji="mula" id="bMula" data-t="mula"></button></div>
+    <p class="hint center" id="mPutar"></p>
+  </div>
+</div>
+
+<script src="../_kit/bank.js"></script>
+<script src="../_kit/jawi.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

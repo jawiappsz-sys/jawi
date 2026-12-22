@@ -1,0 +1,7 @@
+/* arked vektor: garis menyala di atas hitam */
+:root{--latar:#04060d;--hud:#0b1426;--hud-t:#7dfcff;--utama:#04060d;--utama-t:#ffe14d;--kad:#060b18;--tinta:#e6f7ff;--bulat:4px;--f:"IBM Plex Mono",monospace;--ya:#5dff9b;--tidak:#ff4f7b}
+.kad{border:2px solid #7dfcff}.kad h1,.kad h2{font-weight:700;letter-spacing:-.04em;color:#7dfcff}
+.utama{border:2px solid #ffe14d}.hb{border:1.5px solid #7dfcff}#tanya{border:1.5px solid #7dfcff}#tanya b{color:#ffe14d}
+#info{border:1.5px solid #ffe14d;background:#04060d}#titik i{border-radius:0}
+.butang button:not(.utama){background:none;border:2px solid #7dfcff;color:#7dfcff}
+#titik i{background:#7dfcff40}#titik i.kini{background:#ffe14d}#nyawa svg{fill:#7dfcff30}

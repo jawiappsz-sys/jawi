@@ -1,0 +1,682 @@
+[
+  {
+    "bab": 1,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 1,
+    "subbab": 1,
+    "title": "Kenali 37 huruf tunggal"
+  },
+  {
+    "bab": 1,
+    "subbab": 2,
+    "title": "Menulis di atas garisan"
+  },
+  {
+    "bab": 1,
+    "subbab": 3,
+    "title": "Menulis di bawah garisan"
+  },
+  {
+    "bab": 1,
+    "subbab": 4,
+    "title": "Kira titik"
+  },
+  {
+    "bab": 1,
+    "subbab": 5,
+    "title": "Bentuk serupa, titik berbeza"
+  },
+  {
+    "bab": 2,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 2,
+    "subbab": 1,
+    "title": "Huruf vokal"
+  },
+  {
+    "bab": 2,
+    "subbab": 2,
+    "title": "Huruf konsonan"
+  },
+  {
+    "bab": 2,
+    "subbab": 3,
+    "title": "Huruf digraf"
+  },
+  {
+    "bab": 2,
+    "subbab": 4,
+    "title": "Padanan kata serapan Arab"
+  },
+  {
+    "bab": 3,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 3,
+    "subbab": 1,
+    "title": "Lapan huruf yang memutuskan sambungan"
+  },
+  {
+    "bab": 3,
+    "subbab": 2,
+    "title": "Huruf yang boleh bersambung"
+  },
+  {
+    "bab": 3,
+    "subbab": 3,
+    "title": "Enam bentuk istimewa"
+  },
+  {
+    "bab": 3,
+    "subbab": 4,
+    "title": "Konsep sambungan Jawi"
+  },
+  {
+    "bab": 3,
+    "subbab": 5,
+    "title": "Latihan sambung dan putus"
+  },
+  {
+    "bab": 4,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 4,
+    "subbab": 1,
+    "title": "Maksud Jawi tradisi"
+  },
+  {
+    "bab": 4,
+    "subbab": 2,
+    "title": "Konsep dan cara mengingat"
+  },
+  {
+    "bab": 4,
+    "subbab": 3,
+    "title": "Baca dalam ayat"
+  },
+  {
+    "bab": 5,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 5,
+    "subbab": 1,
+    "title": "Konsep suku kata terbuka"
+  },
+  {
+    "bab": 5,
+    "subbab": 2,
+    "title": "Teknik Hari Hujan"
+  },
+  {
+    "bab": 5,
+    "subbab": 3,
+    "title": "Bunyi a dengan alif"
+  },
+  {
+    "bab": 5,
+    "subbab": 4,
+    "title": "Mari baca bunyi a"
+  },
+  {
+    "bab": 5,
+    "subbab": 5,
+    "title": "Bunyi i dengan ya"
+  },
+  {
+    "bab": 5,
+    "subbab": 6,
+    "title": "Mari baca bunyi a dan i"
+  },
+  {
+    "bab": 5,
+    "subbab": 7,
+    "title": "Bunyi u dengan wau"
+  },
+  {
+    "bab": 5,
+    "subbab": 8,
+    "title": "Mari baca bunyi a, i dan u"
+  },
+  {
+    "bab": 5,
+    "subbab": 9,
+    "title": "Bunyi e pepet"
+  },
+  {
+    "bab": 5,
+    "subbab": 10,
+    "title": "Mari baca e pepet"
+  },
+  {
+    "bab": 5,
+    "subbab": 11,
+    "title": "Bunyi e taling"
+  },
+  {
+    "bab": 5,
+    "subbab": 12,
+    "title": "Bunyi o"
+  },
+  {
+    "bab": 5,
+    "subbab": 13,
+    "title": "Baca dua suku kata terbuka (KVKV)"
+  },
+  {
+    "bab": 5,
+    "subbab": 14,
+    "title": "Baca tiga suku kata terbuka (KVKVKV)"
+  },
+  {
+    "bab": 5,
+    "subbab": 15,
+    "title": "Petikan suku kata terbuka"
+  },
+  {
+    "bab": 6,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 6,
+    "subbab": 1,
+    "title": "Konsep suku kata tertutup"
+  },
+  {
+    "bab": 6,
+    "subbab": 2,
+    "title": "Teknik Hari Hujan"
+  },
+  {
+    "bab": 6,
+    "subbab": 3,
+    "title": "Jadual suku kata tertutup"
+  },
+  {
+    "bab": 6,
+    "subbab": 4,
+    "title": "Cara membaca"
+  },
+  {
+    "bab": 6,
+    "subbab": 5,
+    "title": "Cara menulis"
+  },
+  {
+    "bab": 6,
+    "subbab": 6,
+    "title": "Petikan suku kata tertutup"
+  },
+  {
+    "bab": 7,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 7,
+    "subbab": 1,
+    "title": "Penggunaan huruf k"
+  },
+  {
+    "bab": 7,
+    "subbab": 2,
+    "title": "Asal perkataan dan kedudukan k"
+  },
+  {
+    "bab": 7,
+    "subbab": 3,
+    "title": "Hukum Ka / Ga"
+  },
+  {
+    "bab": 7,
+    "subbab": 4,
+    "title": "Pengecualian Ka / Ga"
+  },
+  {
+    "bab": 7,
+    "subbab": 5,
+    "title": "Petikan Hukum Ka / Ga"
+  },
+  {
+    "bab": 8,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 8,
+    "subbab": 1,
+    "title": "Bandingkan KT 12 dan KT 5"
+  },
+  {
+    "bab": 8,
+    "subbab": 2,
+    "title": "KT 12 tanpa alif akhir"
+  },
+  {
+    "bab": 8,
+    "subbab": 3,
+    "title": "KT 5 atau Hukum Darlung"
+  },
+  {
+    "bab": 8,
+    "subbab": 4,
+    "title": "Petikan KT 12 dan KT 5"
+  },
+  {
+    "bab": 9,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 9,
+    "subbab": 1,
+    "title": "Padanan vokal awal kata"
+  },
+  {
+    "bab": 9,
+    "subbab": 2,
+    "title": "Alif pada awal kata"
+  },
+  {
+    "bab": 9,
+    "subbab": 3,
+    "title": "Alif dan ya"
+  },
+  {
+    "bab": 9,
+    "subbab": 4,
+    "title": "Alif dan wau"
+  },
+  {
+    "bab": 9,
+    "subbab": 5,
+    "title": "Petikan bunyi vokal awal"
+  },
+  {
+    "bab": 10,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 10,
+    "subbab": 1,
+    "title": "Diftong"
+  },
+  {
+    "bab": 10,
+    "subbab": 2,
+    "title": "Konsep diftong dan kedudukan awal"
+  },
+  {
+    "bab": 10,
+    "subbab": 3,
+    "title": "Vokal berganding"
+  },
+  {
+    "bab": 10,
+    "subbab": 4,
+    "title": "Formula hamzah"
+  },
+  {
+    "bab": 10,
+    "subbab": 5,
+    "title": "Langkah menulis vokal berganding"
+  },
+  {
+    "bab": 10,
+    "subbab": 6,
+    "title": "Baca diftong dan vokal berganding"
+  },
+  {
+    "bab": 11,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 11,
+    "subbab": 1,
+    "title": "Maksud kata berimbuhan"
+  },
+  {
+    "bab": 11,
+    "subbab": 2,
+    "title": "Imbuhan awalan"
+  },
+  {
+    "bab": 11,
+    "subbab": 3,
+    "title": "Perubahan bunyi pada awal kata dasar"
+  },
+  {
+    "bab": 11,
+    "subbab": 4,
+    "title": "Semak ejaan awalan"
+  },
+  {
+    "bab": 11,
+    "subbab": 5,
+    "title": "Hukum Hamzah Sekedi"
+  },
+  {
+    "bab": 11,
+    "subbab": 6,
+    "title": "Petikan imbuhan awalan"
+  },
+  {
+    "bab": 11,
+    "subbab": 7,
+    "title": "Imbuhan akhiran -an"
+  },
+  {
+    "bab": 11,
+    "subbab": 8,
+    "title": "Imbuhan akhiran -i"
+  },
+  {
+    "bab": 11,
+    "subbab": 9,
+    "title": "Akhiran -kan, -nya dan -wan"
+  },
+  {
+    "bab": 11,
+    "subbab": 10,
+    "title": "Petikan imbuhan akhiran"
+  },
+  {
+    "bab": 11,
+    "subbab": 11,
+    "title": "Imbuhan apitan"
+  },
+  {
+    "bab": 11,
+    "subbab": 12,
+    "title": "Petikan imbuhan apitan"
+  },
+  {
+    "bab": 12,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 12,
+    "subbab": 1,
+    "title": "Hukum Ha"
+  },
+  {
+    "bab": 12,
+    "subbab": 2,
+    "title": "Dengar dan kira"
+  },
+  {
+    "bab": 12,
+    "subbab": 3,
+    "title": "Hukum A-Ha"
+  },
+  {
+    "bab": 12,
+    "subbab": 4,
+    "title": "Apabila ha di hujung"
+  },
+  {
+    "bab": 13,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 13,
+    "subbab": 1,
+    "title": "Konsep"
+  },
+  {
+    "bab": 13,
+    "subbab": 2,
+    "title": "Bunyi i sebelum wau"
+  },
+  {
+    "bab": 13,
+    "subbab": 3,
+    "title": "Baca dan bandingkan"
+  },
+  {
+    "bab": 14,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 14,
+    "subbab": 1,
+    "title": "Konsep"
+  },
+  {
+    "bab": 14,
+    "subbab": 2,
+    "title": "Semak suku kata awal"
+  },
+  {
+    "bab": 14,
+    "subbab": 3,
+    "title": "Semak dua suku kata akhir"
+  },
+  {
+    "bab": 14,
+    "subbab": 4,
+    "title": "Uji bacaan"
+  },
+  {
+    "bab": 15,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 15,
+    "subbab": 1,
+    "title": "Maksud"
+  },
+  {
+    "bab": 15,
+    "subbab": 2,
+    "title": "Konsep"
+  },
+  {
+    "bab": 15,
+    "subbab": 3,
+    "title": "Homograf Hakiki"
+  },
+  {
+    "bab": 15,
+    "subbab": 4,
+    "title": "Cari petunjuk"
+  },
+  {
+    "bab": 16,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 16,
+    "subbab": 1,
+    "title": "Konsep"
+  },
+  {
+    "bab": 16,
+    "subbab": 2,
+    "title": "Hamzah di atas alif"
+  },
+  {
+    "bab": 16,
+    "subbab": 3,
+    "title": "Hamzah setara"
+  },
+  {
+    "bab": 16,
+    "subbab": 4,
+    "title": "Hamzah di bawah alif dan hamzah berumah"
+  },
+  {
+    "bab": 17,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 17,
+    "subbab": 1,
+    "title": "Maksud"
+  },
+  {
+    "bab": 17,
+    "subbab": 2,
+    "title": "Konsep"
+  },
+  {
+    "bab": 17,
+    "subbab": 3,
+    "title": "Dengar gugus konsonan"
+  },
+  {
+    "bab": 17,
+    "subbab": 4,
+    "title": "Cuba baca"
+  },
+  {
+    "bab": 18,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 18,
+    "subbab": 1,
+    "title": "Maksud"
+  },
+  {
+    "bab": 18,
+    "subbab": 2,
+    "title": "Konsep"
+  },
+  {
+    "bab": 18,
+    "subbab": 3,
+    "title": "Ta Marbutah dan Ta Maftuhah"
+  },
+  {
+    "bab": 18,
+    "subbab": 4,
+    "title": "Ha Pedas dan Ha Bulat"
+  },
+  {
+    "bab": 19,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 19,
+    "subbab": 1,
+    "title": "Pembahagian Akronim"
+  },
+  {
+    "bab": 19,
+    "subbab": 2,
+    "title": "Akronim dan singkatan huruf demi huruf"
+  },
+  {
+    "bab": 19,
+    "subbab": 3,
+    "title": "Padanan nama huruf Rumi dalam huruf Jawi"
+  },
+  {
+    "bab": 19,
+    "subbab": 4,
+    "title": "Akronim yang disebut sebagai satu perkataan"
+  },
+  {
+    "bab": 20,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 20,
+    "subbab": 1,
+    "title": "Konsep"
+  },
+  {
+    "bab": 20,
+    "subbab": 2,
+    "title": "Bentuk penulisan angka"
+  },
+  {
+    "bab": 20,
+    "subbab": 3,
+    "title": "Tulis dengan perkataan"
+  },
+  {
+    "bab": 20,
+    "subbab": 4,
+    "title": "Tarikh dan nombor"
+  },
+  {
+    "bab": 21,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 21,
+    "subbab": 1,
+    "title": "Konsep"
+  },
+  {
+    "bab": 21,
+    "subbab": 2,
+    "title": "Kata Ganda Penuh atau Seluruh"
+  },
+  {
+    "bab": 21,
+    "subbab": 3,
+    "title": "Kata Ganda Separa"
+  },
+  {
+    "bab": 21,
+    "subbab": 4,
+    "title": "Kata Ganda Berimbuhan"
+  },
+  {
+    "bab": 21,
+    "subbab": 5,
+    "title": "Kata Ganda Berirama"
+  },
+  {
+    "bab": 22,
+    "subbab": 0,
+    "title": "Pengenalan"
+  },
+  {
+    "bab": 22,
+    "subbab": 1,
+    "title": "Konsep"
+  },
+  {
+    "bab": 22,
+    "subbab": 2,
+    "title": "Jenis-jenis Kata Majmuk"
+  },
+  {
+    "bab": 22,
+    "subbab": 3,
+    "title": "Pengecualian daripada kaedah kata majmuk"
+  },
+  {
+    "bab": 22,
+    "subbab": 4,
+    "title": "Apitan dan ruang"
+  }
+]

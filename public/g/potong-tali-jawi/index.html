@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Potong Tali Jawi</title>
+<meta name="description" content="Game potong tali: hantar gula-gula ke mulut Rimau dan baca Jawi untuk setiap bintang.">
+<meta name="theme-color" content="#efebe2">
+<link rel="icon" href="/192.png">
+<link rel="stylesheet" href="../_kit/fon.css">
+<link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<div id="app">
+  <div id="atas">
+    <button class="alat" id="bJeda" data-uji="jeda" aria-label="Jeda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+    <div id="lvLabel"><small id="lvBox"></small><span id="lvNama">1-1</span></div>
+    <div class="bintangHud" id="hudB"><span>★</span><span>★</span><span>★</span></div>
+    <button class="alat" id="bUlangHud" data-uji="ulang" aria-label="Ulang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
+  </div>
+  <div id="papan">
+    <canvas id="cv" aria-label="Papan permainan"></canvas>
+    <div id="soal" hidden>
+      <div class="soalKartu" id="soalKartu">
+        <div class="bt">★</div>
+        <span class="tag" data-t="soalBintang"></span>
+        <div id="sQ">—</div>
+        <div id="sA"></div>
+        <div id="sF"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="jeda" hidden>
+  <div class="card center" style="max-width:360px"><h2 data-t="jeda"></h2>
+    <div class="aksi"><button class="big" id="bLanjut" data-t="lanjut"></button><button id="bUlang" data-t="ulang"></button><button id="bKeMenu" data-uji="keMenu" data-t="keMenu"></button></div>
+    <button id="bBunyi" data-uji="bunyi"></button></div>
+</div>
+
+<div class="ov" id="hasil" hidden>
+  <div class="card center" style="max-width:420px">
+    <span class="tag" id="rTag"></span>
+    <h2 id="rJudul" style="font-size:34px"></h2>
+    <canvas id="hasilCv" width="300" height="300"></canvas>
+    <div class="bintangBesar" id="rBintang"><span>★</span><span>★</span><span>★</span></div>
+    <p class="note" id="rNote"></p>
+    <div class="hasilStat">
+      <div><b id="rBenar">0/0</b><span data-t="soalBenar"></span></div>
+      <div><b id="rTotal">0</b><span data-t="totalBintang"></span></div>
+    </div>
+    <div class="aksi"><button class="big" data-uji="lanjutLevel" id="bNext"></button><button id="bUlang2" data-uji="ulangLevel" data-t="ulang"></button><button id="bMenu" data-uji="menu" data-t="keMenu"></button></div>
+  </div>
+</div>
+
+<div class="ov" id="menu">
+  <div class="card">
+    <div class="brand">
+      <canvas id="logoCv" width="240" height="320"></canvas>
+      <div>
+        <span class="tag" data-t="tag"></span>
+        <h1>Potong Tali Jawi</h1>
+        <p class="note" data-t="sub"></p>
+      </div>
+    </div>
+    <div>
+      <div class="lbl"><span data-t="pilihKotak" style="font:700 16px var(--font-serif);color:var(--ink)"></span><span id="mTotal"></span></div>
+      <div class="kotak" id="kotak"></div>
+      <div class="levels" id="levels"></div>
+    </div>
+    <div class="rows">
+      <div><div class="lbl" data-t="tingkat"></div><div class="seg2"><button data-lvl="mudah" data-uji="mudah" data-t="mudah"></button><button data-lvl="sedang" data-uji="sedang" data-t="sedang"></button></div></div>
+    </div>
+    <div class="how" id="how"></div>
+    <div class="aksi"><button class="big" data-uji="mula" id="bMula" data-t="mula"></button></div>
+  </div>
+</div>
+
+<script src="../_kit/bank.js"></script>
+<script src="../_kit/jawi.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* sukan sekolah: padang, bendera, poster cetak dua warna */
+:root{--latar:#7cc86a;--hud:#fff;--hud-t:#17324d;--utama:#17324d;--utama-t:#fff;--kad:#ffe27a;--tinta:#17324d;--bulat:10px;--f:Geist,sans-serif}
+.kad h1,.kad h2,#tanya{font-weight:800;letter-spacing:-.02em}
+#tanya{background:#ffe27a;border-radius:10px}
+#bawah{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:auto;padding:12px 14px calc(16px + env(safe-area-inset-bottom))}
+#bawah button{min-height:112px;border-radius:14px;color:#fff;font-weight:700;font-size:15px;line-height:1.2;padding:6px}
+#bawah button .jw{display:block;font-size:42px;line-height:1.45}
+#bawah button:nth-child(1){background:#1d5fa8}#bawah button:nth-child(2){background:#b83a26}
+#bawah button:active{transform:scale(.97)}#bawah .ya{background:#1f7a45!important}#bawah .tidak{opacity:.4}
+#info{bottom:auto;top:20%}

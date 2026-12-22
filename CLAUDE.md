@@ -1,0 +1,1 @@
+Baca SAMBUNG-CLAUDE.md dan README.md dahulu. Folder rujukan-asal mengandungi foto dan video rujukan pengguna untuk kerja reka bentuk sahaja. Jangan terbitkan folder tersebut. Terbitkan dist sahaja. Jalankan npm ci untuk memasang kebergantungan.

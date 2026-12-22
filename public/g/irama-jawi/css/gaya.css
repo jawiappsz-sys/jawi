@@ -1,0 +1,5 @@
+/* pentas dewan: tirai baldu, lampu sorot */
+:root{--latar:#1d0b33;--hud:#2f1450;--hud-t:#ffe9c7;--utama:#ff4f8b;--utama-t:#2a0016;--kad:#2f1450;--tinta:#ffe9c7;--bulat:999px;--f:Nunito,sans-serif}
+.kad{border-radius:26px}.kad h1,.kad h2,#tanya{font-weight:900}.hb{border-radius:50%}
+#tanya{background:#ffe9c7;color:#2f1450}#info{bottom:auto;top:38%}
+#titik i{background:#ffe9c740}#titik i.kini{background:#ffe9c7}#nyawa svg{fill:#ffe9c730}

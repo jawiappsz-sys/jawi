@@ -1,0 +1,18 @@
+# Rujukan kandungan JawiZ
+
+Foto Smart Jawi yang dibekalkan merangkumi bahan Bab 1 hingga 21. Tambahan Bab 12 hingga 21 menggunakan 43 foto baharu dan contoh yang diolah semula untuk kanak-kanak. Bab 22 berpandukan isi kandungan dan bahan tambahan. Semak ejaan Jawi bersama guru sebelum penggunaan rasmi.
+
+## Rujukan tambahan bagi Bab 12 hingga 22
+
+- **Bab 12 dan 14.** [Dewan Bahasa, Januari 2021, halaman 25](https://eseminar.dbp.gov.my/majalah/2021/db012021/files/basic-html/page25.html) membincangkan kata tiga suku kata, Darlung dan A-Ha. [Siri Belajar Jawi MAIS, 1/2020, halaman 14](https://mais.gov.my/wp-content/uploads/2020/03/Final-EDISI-MAIS-Bil.1.2020-1.pdf#page=14) membandingkan paha, maha dan usaha. [Hukum Ejaan Jawi, Hukum 5](https://anyflip.com/vexyf/qycm/basic) memberi contoh ha di awal kata.
+- **Bab 13.** [Dewan Bahasa, Januari 2026, Wacana Jawi](https://jendeladbp.my/app/uploads/woocommerce_uploads/2025/12/DEWAN-BAHASA-JANUARI-2026-JendelaDBP-ejmzal.pdf#page=48) memberi contoh tewas. [E-Buku Kaedah Jawi, halaman 42](https://anyflip.com/wxper/pzwo/basic) menerangkan penggunaan alif selepas wau bagi pola e-wa dan i-wa.
+- **Bab 15.** [Majlis Ugama Islam dan Adat Resam Melayu Pahang, Modul Siri 11](https://ejawimakmur.my/muat_turun/Modul-Siri-11.pdf) membandingkan homograf hakiki dan bentuk yang dibezakan dengan alif.
+- **Bab 16.** [Jawi dan Khat Tahun 3, 4 dan 5, halaman 15](https://gurubesar.my/wp-content/uploads/2025/11/Jawi-Khat-Tahun-3-4-5.pdf#page=15) menghuraikan kedudukan hamzah. Contoh awalan turut berpandukan foto halaman 85 dan 86.
+- **Bab 17.** Foto halaman 58 dan 77 membezakan penggunaan kaf dan qaf. Semakan ejaan dibuat melalui kamus e-Munsyi termasuk [teksi](https://emunsyijawi.sistemguru.my/kamus/teksi), [klinik](https://emunsyijawi.sistemguru.my/kamus/klinik) dan [komputer](https://emunsyijawi.sistemguru.my/kamus/komputer).
+- **Bab 18.** PRPM DBP menerangkan [ta marbutah dan ta maftuhah](https://prpm.dbp.gov.my/Cari1?d=175768&keyword=marbutah) serta [nama huruf ha](https://prpm.dbp.gov.my/Cari1?d=10456&keyword=ha). Semak juga [solat](https://emunsyijawi.sistemguru.my/kamus/solat) dan [nikmat](https://emunsyijawi.sistemguru.my/kamus/nikmat).
+- **Bab 19.** [Pedoman Umum Ejaan Jawi Bahasa Melayu, akronim dan singkatan](https://smartmurabbi.islam.gov.my/attachment-download/uoxxvc5mlpekl840938jntjfwtdn0hcx) pada portal JAKIM memberikan padanan nama huruf Rumi A hingga Z di halaman 116. [Khidmat Nasihat DBP](https://prpm.dbp.gov.my/Cari1?d=175768&keyword=z) menjelaskan ejaan BSN.
+- **Bab 20.** [Pedoman Umum Ejaan Jawi Bahasa Melayu, Bab Lima](https://smartmurabbi.islam.gov.my/attachment-download/4yxktyyl7iwkj840938ulqrigrhqrzti) menerangkan bentuk angka Arab dan Hindi, arah penulisan serta tarikh.
+- **Bab 21.** [Wacana Jawi DBP, Kata Ganda Berimbuhan](https://pdigital.dbp.gov.my/storage/processed_yB6LlRSWcTA46gpwDHga5ztriRUF20h0agJbiqMo.pdf#page=18) menerangkan bentuk bersama-sama. Semak [berlari-lari](https://emunsyijawi.sistemguru.my/kamus/berlari-lari) dan [kuih-muih](https://emunsyijawi.sistemguru.my/kamus/kuih-muih).
+- **Bab 22.** [Nota Bahasa Melayu Tahun 6, Kata Majmuk](https://systempublications.com.my/S.Classroom25/Tahun6/BM/BM6-Nota.pdf#page=11) membincangkan bentuk mantap. [Kaedah K18 e-Munsyi](https://emunsyijawi.sistemguru.my/peraturan-ejaan/k18) menerangkan kata majmuk berapitan.
+
+Untuk menyemak ejaan lain, gunakan [kamus e-Munsyi Jawi](https://emunsyijawi.sistemguru.my/) bersama [Pusat Rujukan Persuratan Melayu](https://prpm.dbp.gov.my/). Ejaan tajuk bab mengikut rujukan pengguna apabila terdapat perbezaan dengan kamus digital.

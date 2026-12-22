@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lastik Rimau Matematik</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Game lastik: baca perkataan Jawi, kemudian lontar Rimau ke kubu Si Comot.">
+<link rel="icon" href="/192.png">
+<script src="../_kit/vendor/matter.min.js"></script>
+<link rel="stylesheet" href="../_kit/fon.css">
+<link rel="stylesheet" href="css/gaya.css">
+
+<main>
+  <section id="menu" class="card" aria-labelledby="ttl">
+    <div class="brand">
+      <canvas id="heroCv" width="360" height="202" aria-hidden="true"></canvas>
+      <div>
+        <p class="tag">Game lastik · baca Jawi</p>
+        <h1 id="ttl">Lastik <span>Jawi</span></h1>
+        <p>Si Comot curi huruf Jawi dan bersembunyi dalam kubu kadbod! Baca satu perkataan Jawi, kemudian tarik lastik dan runtuhkan kubunya. Jawab betul untuk buka <b>kuasa istimewa</b> Rimau.</p>
+        <p class="note">Tarik ke belakang, bidik, lepas!</p>
+      </div>
+    </div>
+    <div class="birds" id="birdGuide"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+      <span class="tag">Tahap soalan</span>
+      <div class="seg" role="group" aria-label="Tahap soalan">
+        <button id="dMudah" data-uji="mudah" aria-pressed="true">Mudah</button>
+        <button id="dSukar" data-uji="sukar" aria-pressed="false">Sukar</button>
+      </div>
+    </div>
+    <div class="levels" id="lvlGrid"></div>
+  </section>
+
+  <section id="game" hidden aria-label="Permainan">
+    <div class="card">
+      <div class="hud">
+        <span class="lv" id="hLv">Tahap 1</span>
+        <span>Si Comot <b id="hCom">0</b></span>
+        <span>Rimau <b id="hBird">0</b></span>
+        <span>Skor <b id="hScore">0</b></span>
+      </div>
+      <div class="stage">
+        <canvas id="cv" width="1000" height="560" aria-label="Padang lastik"></canvas>
+        <div class="toast" id="toast" hidden></div>
+      </div>
+      <div class="ctl">
+        <p class="hint" id="hint">Tarik Rimau ke belakang, kemudian lepas.</p>
+        <div class="grp">
+          <button id="bPow" data-uji="kuasa" disabled>Kuasa</button>
+          <button id="bRetry">Ulang</button>
+          <button id="bPause" data-uji="jeda">Jeda</button>
+          <button id="bMute">Bunyi</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden><div class="paper" id="paper" role="dialog" aria-modal="true"></div></div>
+
+<script src="../_kit/bank.js"></script>
+<script src="../_kit/jawi.js"></script>
+<script src="js/game.js"></script>
+
+</html>

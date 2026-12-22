@@ -1,0 +1,70 @@
+{
+ "name": "JawiZ • Jom Belajar Jawi",
+ "short_name": "JawiZ",
+ "lang": "ms-MY",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#2b0b66",
+ "theme_color": "#2b0b66",
+ "icons": [
+  {
+   "src": "/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "id": "/",
+ "scope": "/",
+ "description": "Belajar Jawi dalam 22 bab dengan nota bergerak, permainan, kuiz dan lembaran kerja.",
+ "categories": [
+  "education",
+  "kids"
+ ],
+ "shortcuts": [
+  {
+   "name": "Edu Games",
+   "url": "/bab",
+   "icons": [
+    {
+     "src": "/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Fun Games",
+   "url": "/permainan",
+   "icons": [
+    {
+     "src": "/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Hasil Anak",
+   "url": "/hasil",
+   "icons": [
+    {
+     "src": "/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Panduan",
+   "url": "/panduan",
+   "icons": [
+    {
+     "src": "/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4247 @@
+[
+  {
+    "id": 1,
+    "title": "Huruf Jawi Tunggal",
+    "jawi": "حروف جاوي توڠݢل",
+    "sections": [
+      {
+        "title": "Kenali 37 huruf tunggal",
+        "text": "Baca dari kanan ke kiri. Huruf tunggal berdiri sendiri. Sebut nama setiap huruf, kemudian tutup namanya dan cuba lagi. Dua huruf yang hampir sama bunyinya boleh mempunyai bentuk yang berbeza.",
+        "examples": [
+          [
+            "Alif",
+            "ا"
+          ],
+          [
+            "Ba",
+            "ب"
+          ],
+          [
+            "Ta",
+            "ت"
+          ],
+          [
+            "Ta marbutah",
+            "ة"
+          ],
+          [
+            "Sa",
+            "ث"
+          ],
+          [
+            "Jim",
+            "ج"
+          ],
+          [
+            "Ca",
+            "چ"
+          ],
+          [
+            "Ha pedas",
+            "ح"
+          ],
+          [
+            "Kha",
+            "خ"
+          ],
+          [
+            "Dal",
+            "د"
+          ],
+          [
+            "Zal",
+            "ذ"
+          ],
+          [
+            "Ra",
+            "ر"
+          ],
+          [
+            "Zai",
+            "ز"
+          ],
+          [
+            "Sin",
+            "س"
+          ],
+          [
+            "Syin",
+            "ش"
+          ],
+          [
+            "Sad",
+            "ص"
+          ],
+          [
+            "Dad",
+            "ض"
+          ],
+          [
+            "Ta tebal",
+            "ط"
+          ],
+          [
+            "Za",
+            "ظ"
+          ],
+          [
+            "Ain",
+            "ع"
+          ],
+          [
+            "Ghain",
+            "غ"
+          ],
+          [
+            "Nga",
+            "ڠ"
+          ],
+          [
+            "Fa",
+            "ف"
+          ],
+          [
+            "Pa",
+            "ڤ"
+          ],
+          [
+            "Qaf",
+            "ق"
+          ],
+          [
+            "Kaf",
+            "ک"
+          ],
+          [
+            "Ga",
+            "ݢ"
+          ],
+          [
+            "Lam",
+            "ل"
+          ],
+          [
+            "Mim",
+            "م"
+          ],
+          [
+            "Nun",
+            "ن"
+          ],
+          [
+            "Wau",
+            "و"
+          ],
+          [
+            "Va",
+            "ۏ"
+          ],
+          [
+            "Ha bulat",
+            "ه"
+          ],
+          [
+            "Hamzah",
+            "ء"
+          ],
+          [
+            "Ya",
+            "ي"
+          ],
+          [
+            "Ye atau alif maqsurah",
+            "ى"
+          ],
+          [
+            "Nya",
+            "ڽ"
+          ]
+        ]
+      },
+      {
+        "title": "Menulis di atas garisan",
+        "text": "Lukis satu garisan. Untuk alif, tarik satu garis dari atas ke bawah hingga menyentuh garisan. Untuk ba, mulakan di kanan, bawa lengkung ke kiri dan tambah satu titik di bawah. Badan huruf duduk di atas garisan walaupun titiknya di bawah. Bentuk lam-alif ialah gabungan dua huruf.",
+        "examples": [
+          [
+            "Kumpulan 1",
+            "ا ب ت ث د ذ"
+          ],
+          [
+            "Kumpulan 2",
+            "ف ڤ ک ݢ ل ط"
+          ],
+          [
+            "Kumpulan 3",
+            "ظ ه ء ي لا"
+          ]
+        ]
+      },
+      {
+        "title": "Menulis di bawah garisan",
+        "text": "Sebahagian huruf mempunyai ekor atau lengkung yang turun melepasi garisan. Cuba tulis ra dengan gerakan melengkung turun ke kiri. Bentukkan badan jim dahulu, kemudian lengkungkan ekornya di bawah garisan dan tambah titik.",
+        "examples": [
+          [
+            "Kumpulan 1",
+            "ص ض ع غ ڠ ق"
+          ],
+          [
+            "Kumpulan 2",
+            "ج ح خ چ م و"
+          ],
+          [
+            "Kumpulan 3",
+            "ر ز س ش ۏ ن"
+          ]
+        ]
+      },
+      {
+        "title": "Kira titik",
+        "text": "Kira titik pada huruf tunggal sahaja. Ada 15 huruf tanpa titik, 12 dengan satu titik, 4 dengan dua titik dan 6 dengan tiga titik. Cuba cari semua huruf bertitik tiga.",
+        "examples": [
+          [
+            "Tiada titik",
+            "ا ح د ر س ص ط ع ک ل م و ه ء ى"
+          ],
+          [
+            "Satu titik",
+            "ب ج خ ذ ز ض ظ غ ف ݢ ن ۏ"
+          ],
+          [
+            "Dua titik",
+            "ت ة ق ي"
+          ],
+          [
+            "Tiga titik",
+            "ث چ ش ڠ ڤ ڽ"
+          ]
+        ]
+      },
+      {
+        "title": "Bentuk serupa, titik berbeza",
+        "text": "Bandingkan badan huruf dalam setiap kumpulan. Lihat bilangan dan kedudukan titik. Jim bertitik satu di bawah, ca bertitik tiga di bawah, ha pedas tiada titik dan kha bertitik satu di atas.",
+        "examples": [
+          [
+            "Ba, ta, sa",
+            "ب ت ث"
+          ],
+          [
+            "Sin, syin",
+            "س ش"
+          ],
+          [
+            "Sad, dad",
+            "ص ض"
+          ],
+          [
+            "Ain, ghain, nga",
+            "ع غ ڠ"
+          ],
+          [
+            "Ha, jim, kha, ca",
+            "ح ج خ چ"
+          ],
+          [
+            "Fa, qaf, pa",
+            "ف ق ڤ"
+          ],
+          [
+            "Kaf, ga",
+            "ک ݢ"
+          ],
+          [
+            "Nun, nya",
+            "ن ڽ"
+          ],
+          [
+            "Ra, zai",
+            "ر ز"
+          ],
+          [
+            "Ta marbutah, ha",
+            "ة ه"
+          ],
+          [
+            "Ya, ye",
+            "ي ى"
+          ],
+          [
+            "Dal, zal",
+            "د ذ"
+          ],
+          [
+            "Ta tebal, za",
+            "ط ظ"
+          ],
+          [
+            "Wau, va",
+            "و ۏ"
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Berapa huruf Jawi tunggal yang kita pelajari?",
+        "answer": 0,
+        "options": [
+          "37",
+          "26",
+          "29"
+        ],
+        "why": "Jumlah empat kumpulan titik ialah 15 + 12 + 4 + 6."
+      },
+      {
+        "q": "Cari ba yang bertitik satu di bawah.",
+        "answer": 1,
+        "options": [
+          "ت",
+          "ب",
+          "ث"
+        ],
+        "why": "Ta ada dua titik di atas dan sa ada tiga."
+      },
+      {
+        "q": "Huruf manakah mempunyai tiga titik di bawah?",
+        "answer": 2,
+        "options": [
+          "ج",
+          "خ",
+          "چ"
+        ],
+        "why": "Ca mempunyai tiga titik di bawah badan huruf."
+      },
+      {
+        "q": "Apakah nama huruf ڠ?",
+        "answer": 0,
+        "options": [
+          "Nga",
+          "Ghain",
+          "Nya"
+        ],
+        "why": "Nga berbentuk seperti ain dengan tiga titik di atas."
+      },
+      {
+        "q": "Huruf manakah tiada titik?",
+        "answer": 1,
+        "options": [
+          "ش",
+          "س",
+          "ڤ"
+        ],
+        "why": "Sin tiada titik. Syin dan pa mempunyai tiga titik."
+      },
+      {
+        "q": "Huruf manakah berekor di bawah garisan?",
+        "answer": 2,
+        "options": [
+          "ا",
+          "د",
+          "ر"
+        ],
+        "why": "Ekor ra melengkung turun ke kiri."
+      }
+    ],
+    "pairs": [
+      [
+        "Alif",
+        "ا"
+      ],
+      [
+        "Ba",
+        "ب"
+      ],
+      [
+        "Ta",
+        "ت"
+      ],
+      [
+        "Jim",
+        "ج"
+      ],
+      [
+        "Ca",
+        "چ"
+      ],
+      [
+        "Kha",
+        "خ"
+      ],
+      [
+        "Dal",
+        "د"
+      ],
+      [
+        "Ra",
+        "ر"
+      ],
+      [
+        "Zai",
+        "ز"
+      ],
+      [
+        "Sin",
+        "س"
+      ],
+      [
+        "Syin",
+        "ش"
+      ],
+      [
+        "Nga",
+        "ڠ"
+      ],
+      [
+        "Nya",
+        "ڽ"
+      ],
+      [
+        "Pa",
+        "ڤ"
+      ],
+      [
+        "Ga",
+        "ݢ"
+      ],
+      [
+        "Va",
+        "ۏ"
+      ],
+      [
+        "Ya",
+        "ي"
+      ],
+      [
+        "Wau",
+        "و"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Padanan Jawi",
+    "jawi": "ڤادنن جاوي",
+    "sections": [
+      {
+        "title": "Huruf vokal",
+        "text": "Rumi mempunyai lima huruf vokal, iaitu a, e, i, o dan u. Huruf e ada dua bunyi. Selepas konsonan dalam suku kata terbuka, e taling seperti dalam beca menggunakan ya. E pepet seperti dalam kera biasanya tidak ditulis dengan huruf vokal.",
+        "examples": [
+          [
+            "a",
+            "ا"
+          ],
+          [
+            "i",
+            "ي"
+          ],
+          [
+            "u",
+            "و"
+          ],
+          [
+            "e taling",
+            "ي"
+          ],
+          [
+            "o",
+            "و"
+          ],
+          [
+            "beca",
+            "بيچا"
+          ],
+          [
+            "kera",
+            "کرا"
+          ]
+        ]
+      },
+      {
+        "title": "Huruf konsonan",
+        "text": "Sebut bunyi awal perkataan seperti bola, ceri dan gigi. Pilih huruf Jawi yang sepadan dengan bunyinya. Huruf k boleh diwakili kaf atau qaf. Wau dan ya juga boleh berfungsi sebagai konsonan seperti dalam wau dan yakin.",
+        "examples": [
+          [
+            "b",
+            "ب"
+          ],
+          [
+            "c",
+            "چ"
+          ],
+          [
+            "d",
+            "د"
+          ],
+          [
+            "f",
+            "ف"
+          ],
+          [
+            "g",
+            "ݢ"
+          ],
+          [
+            "h",
+            "ه"
+          ],
+          [
+            "j",
+            "ج"
+          ],
+          [
+            "k",
+            "ک ق"
+          ],
+          [
+            "l",
+            "ل"
+          ],
+          [
+            "m",
+            "م"
+          ],
+          [
+            "n",
+            "ن"
+          ],
+          [
+            "p",
+            "ڤ"
+          ],
+          [
+            "q",
+            "ق"
+          ],
+          [
+            "r",
+            "ر"
+          ],
+          [
+            "s",
+            "س"
+          ],
+          [
+            "t",
+            "ت"
+          ],
+          [
+            "v",
+            "ۏ"
+          ],
+          [
+            "w",
+            "و"
+          ],
+          [
+            "y",
+            "ي"
+          ],
+          [
+            "z",
+            "ز"
+          ]
+        ]
+      },
+      {
+        "title": "Huruf digraf",
+        "text": "Dua huruf Rumi yang bersebelahan boleh menghasilkan satu bunyi. Dalam singa, bunyi ng menggunakan satu huruf nga. Sebut si-nga perlahan-lahan. Jangan pecahkan ng kepada n dan g.",
+        "examples": [
+          [
+            "ng",
+            "ڠ"
+          ],
+          [
+            "ny",
+            "ڽ"
+          ],
+          [
+            "sy",
+            "ش"
+          ],
+          [
+            "kh",
+            "خ"
+          ],
+          [
+            "gh",
+            "غ"
+          ],
+          [
+            "singa",
+            "سيڠا"
+          ],
+          [
+            "nyanyi",
+            "ڽاڽي"
+          ],
+          [
+            "syarat",
+            "شرط"
+          ],
+          [
+            "khabar",
+            "خبر"
+          ]
+        ]
+      },
+      {
+        "title": "Padanan kata serapan Arab",
+        "text": "Kata yang dipinjam daripada bahasa Arab boleh mengekalkan huruf asal. Bunyi s dalam sabar menggunakan sad. Bunyi h dalam halal menggunakan ha pedas. Kenali ejaan setiap perkataan secara keseluruhan.",
+        "examples": [
+          [
+            "h",
+            "ح"
+          ],
+          [
+            "s",
+            "ص ث"
+          ],
+          [
+            "d",
+            "ض"
+          ],
+          [
+            "a",
+            "ع ى"
+          ],
+          [
+            "z",
+            "ذ ظ"
+          ],
+          [
+            "t",
+            "ط ة"
+          ],
+          [
+            "sabar",
+            "صبر"
+          ],
+          [
+            "halal",
+            "حلال"
+          ],
+          [
+            "ilmu",
+            "علم"
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Apakah padanan c dalam Jawi?",
+        "answer": 1,
+        "options": [
+          "ج",
+          "چ",
+          "ڤ"
+        ],
+        "why": "Ca mewakili bunyi c."
+      },
+      {
+        "q": "Digraf manakah terdapat dalam singa?",
+        "answer": 2,
+        "options": [
+          "ny",
+          "sy",
+          "ng"
+        ],
+        "why": "N dan g menghasilkan satu bunyi nga."
+      },
+      {
+        "q": "Pilih padanan untuk ny.",
+        "answer": 0,
+        "options": [
+          "ڽ",
+          "ڠ",
+          "ن"
+        ],
+        "why": "Nya bertitik tiga dan berbadan seperti nun apabila tunggal."
+      },
+      {
+        "q": "Vokal manakah menggunakan wau selepas b dalam bu?",
+        "answer": 1,
+        "options": [
+          "a",
+          "u",
+          "i"
+        ],
+        "why": "Gabungkan ba dengan wau untuk membentuk بو."
+      },
+      {
+        "q": "Pilih huruf pertama dalam halal.",
+        "answer": 2,
+        "options": [
+          "خ",
+          "ج",
+          "ح"
+        ],
+        "why": "Halal ialah kata serapan Arab yang bermula dengan ha pedas."
+      },
+      {
+        "q": "Apakah bunyi e dalam beca?",
+        "answer": 0,
+        "options": [
+          "e taling",
+          "e pepet",
+          "i"
+        ],
+        "why": "Bunyi e taling diwakili oleh ya selepas ba."
+      }
+    ],
+    "pairs": [
+      [
+        "b",
+        "ب"
+      ],
+      [
+        "c",
+        "چ"
+      ],
+      [
+        "d",
+        "د"
+      ],
+      [
+        "f",
+        "ف"
+      ],
+      [
+        "g",
+        "ݢ"
+      ],
+      [
+        "j",
+        "ج"
+      ],
+      [
+        "m",
+        "م"
+      ],
+      [
+        "n",
+        "ن"
+      ],
+      [
+        "p",
+        "ڤ"
+      ],
+      [
+        "ng",
+        "ڠ"
+      ],
+      [
+        "ny",
+        "ڽ"
+      ],
+      [
+        "sy",
+        "ش"
+      ],
+      [
+        "kh",
+        "خ"
+      ],
+      [
+        "gh",
+        "غ"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Sambung Huruf Jawi",
+    "jawi": "سامبوڠ حروف جاوي",
+    "sections": [
+      {
+        "title": "Lapan huruf yang memutuskan sambungan",
+        "text": "Apabila membaca dari kanan ke kiri, berhenti menyambung selepas huruf dalam senarai ini. Sebut tanda tolak untuk mengingatnya. Alif boleh menerima sambungan dari kanan tetapi tidak menyambung ke kiri. Hamzah tunggal berdiri sendiri.",
+        "examples": [
+          [
+            "Alif",
+            "ا"
+          ],
+          [
+            "Dal",
+            "د"
+          ],
+          [
+            "Zal",
+            "ذ"
+          ],
+          [
+            "Ra",
+            "ر"
+          ],
+          [
+            "Zai",
+            "ز"
+          ],
+          [
+            "Wau",
+            "و"
+          ],
+          [
+            "Va",
+            "ۏ"
+          ],
+          [
+            "Hamzah tunggal",
+            "ء"
+          ]
+        ]
+      },
+      {
+        "title": "Huruf yang boleh bersambung",
+        "text": "Tanda tambah bermaksud huruf boleh disambung kepada huruf berikutnya. Lihat bentuk tunggal, awal, tengah dan akhir mengikut urutan. Garis pendek menandakan tempat sambungan. Bentuk awal biasanya mengekalkan kepala huruf, seperti pada jim.",
+        "examples": [
+          [
+            "Ba",
+            "ب بـ ـبـ ـب"
+          ],
+          [
+            "Ta",
+            "ت تـ ـتـ ـت"
+          ],
+          [
+            "Sa",
+            "ث ثـ ـثـ ـث"
+          ],
+          [
+            "Jim",
+            "ج جـ ـجـ ـج"
+          ],
+          [
+            "Ca",
+            "چ چـ ـچـ ـچ"
+          ],
+          [
+            "Ha pedas",
+            "ح حـ ـحـ ـح"
+          ],
+          [
+            "Kha",
+            "خ خـ ـخـ ـخ"
+          ],
+          [
+            "Sin",
+            "س سـ ـسـ ـس"
+          ],
+          [
+            "Syin",
+            "ش شـ ـشـ ـش"
+          ],
+          [
+            "Sad",
+            "ص صـ ـصـ ـص"
+          ],
+          [
+            "Dad",
+            "ض ضـ ـضـ ـض"
+          ],
+          [
+            "Ta tebal",
+            "ط طـ ـطـ ـط"
+          ],
+          [
+            "Za",
+            "ظ ظـ ـظـ ـظ"
+          ],
+          [
+            "Ain",
+            "ع عـ ـعـ ـع"
+          ],
+          [
+            "Ghain",
+            "غ غـ ـغـ ـغ"
+          ],
+          [
+            "Nga",
+            "ڠ ڠـ ـڠـ ـڠ"
+          ],
+          [
+            "Fa",
+            "ف فـ ـفـ ـف"
+          ],
+          [
+            "Pa",
+            "ڤ ڤـ ـڤـ ـڤ"
+          ],
+          [
+            "Qaf",
+            "ق قـ ـقـ ـق"
+          ],
+          [
+            "Kaf",
+            "ک کـ ـکـ ـک"
+          ],
+          [
+            "Ga",
+            "ݢ ݢـ ـݢـ ـݢ"
+          ],
+          [
+            "Lam",
+            "ل لـ ـلـ ـل"
+          ],
+          [
+            "Mim",
+            "م مـ ـمـ ـم"
+          ],
+          [
+            "Nun",
+            "ن نـ ـنـ ـن"
+          ],
+          [
+            "Ha-bulat",
+            "ه هـ ـهـ ـه"
+          ],
+          [
+            "Ha bulat",
+            "ي يـ ـيـ ـي"
+          ],
+          [
+            "Nya",
+            "ڽ ڽـ ـڽـ ـڽ"
+          ]
+        ]
+      },
+      {
+        "title": "Enam bentuk istimewa",
+        "text": "Beri perhatian kepada ain, ghain, nga, ha bulat, ya dan nya. Badan huruf ini berubah mengikut kedudukan. Lihat lengkung ain di tengah dan perhatikan kedudukan titik nya apabila disambungkan.",
+        "examples": [
+          [
+            "Ain",
+            "عـ ـعـ ـع"
+          ],
+          [
+            "Ghain",
+            "غـ ـغـ ـغ"
+          ],
+          [
+            "Nga",
+            "ڠـ ـڠـ ـڠ"
+          ],
+          [
+            "Ha bulat",
+            "هـ ـهـ ـه"
+          ],
+          [
+            "Ya",
+            "يـ ـيـ ـي"
+          ],
+          [
+            "Nya",
+            "ڽـ ـڽـ ـڽ"
+          ]
+        ]
+      },
+      {
+        "title": "Konsep sambungan Jawi",
+        "text": "Tulis huruf pertama di kanan. Semak sama ada huruf itu boleh menyambung ke kiri. Jika boleh, sambung terus. Jika tidak, mulakan bentuk baharu dalam perkataan yang sama. Dalam baju, ba bersambung dengan alif. Selepas alif, jim bermula semula dan menyambung kepada wau.",
+        "examples": [
+          [
+            "baju, huruf tunggal",
+            "ب ا ج و"
+          ],
+          [
+            "baju",
+            "باجو"
+          ],
+          [
+            "buku, huruf tunggal",
+            "ب و ک و"
+          ],
+          [
+            "buku",
+            "بوکو"
+          ],
+          [
+            "gigi",
+            "ݢيݢي"
+          ],
+          [
+            "susu",
+            "سوسو"
+          ]
+        ]
+      },
+      {
+        "title": "Latihan sambung dan putus",
+        "text": "Lihat perbezaan ba dengan ra. Ba menyambung kepada alif, tetapi ra terpisah daripada alif. Seterusnya ganti alif dengan ya atau wau selepas ba. Sebut setiap bunyi sambil menulis.",
+        "examples": [
+          [
+            "ba",
+            "با"
+          ],
+          [
+            "bi",
+            "بي"
+          ],
+          [
+            "bu",
+            "بو"
+          ],
+          [
+            "ja",
+            "جا"
+          ],
+          [
+            "ji",
+            "جي"
+          ],
+          [
+            "ra",
+            "را"
+          ],
+          [
+            "da",
+            "دا"
+          ],
+          [
+            "ma",
+            "ما"
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Huruf manakah memutuskan sambungan ke kiri?",
+        "answer": 2,
+        "options": [
+          "ب",
+          "س",
+          "د"
+        ],
+        "why": "Dal tidak menyambung kepada huruf selepasnya."
+      },
+      {
+        "q": "Bentuk tengah bagi ba ialah …",
+        "answer": 0,
+        "options": [
+          "ـبـ",
+          "بـ",
+          "ـب"
+        ],
+        "why": "Bentuk tengah yang bersambung mempunyai garis di kedua-dua belah."
+      },
+      {
+        "q": "Apakah yang berlaku selepas alif dalam baju?",
+        "answer": 1,
+        "options": [
+          "Alif bersambung ke kiri",
+          "Jim bermula semula",
+          "Jim digugurkan"
+        ],
+        "why": "Alif tidak menyambung kepada jim."
+      },
+      {
+        "q": "Huruf manakah boleh menyambung kepada huruf berikutnya?",
+        "answer": 2,
+        "options": [
+          "ر",
+          "و",
+          "م"
+        ],
+        "why": "Mim boleh menyambung ke kiri."
+      },
+      {
+        "q": "Pilih bentuk awal bagi ain.",
+        "answer": 0,
+        "options": [
+          "عـ",
+          "ـعـ",
+          "ـع"
+        ],
+        "why": "Bentuk awal mempunyai sambungan ke kiri sahaja."
+      },
+      {
+        "q": "Gabungkan ba dan wau.",
+        "answer": 1,
+        "options": [
+          "وب",
+          "بو",
+          "با"
+        ],
+        "why": "Ba bermula di kanan dan bersambung dengan wau."
+      }
+    ],
+    "pairs": [
+      [
+        "ba",
+        "با"
+      ],
+      [
+        "bi",
+        "بي"
+      ],
+      [
+        "bu",
+        "بو"
+      ],
+      [
+        "ja",
+        "جا"
+      ],
+      [
+        "ji",
+        "جي"
+      ],
+      [
+        "ra",
+        "را"
+      ],
+      [
+        "da",
+        "دا"
+      ],
+      [
+        "ma",
+        "ما"
+      ],
+      [
+        "buku",
+        "بوکو"
+      ],
+      [
+        "baju",
+        "باجو"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Jawi Tradisi",
+    "jawi": "جاوي تراديسي",
+    "sections": [
+      {
+        "title": "Maksud Jawi tradisi",
+        "text": "Sesetengah perkataan mengekalkan ejaan lama. Dahulu tanda baris membantu pembaca membunyikan vokal. Dalam ejaan tradisi, ada bunyi vokal yang tidak ditulis dengan huruf vokal. Sebut a-da. Walaupun bunyi akhirnya a, ejaan ada berakhir dengan dal.",
+        "examples": [
+          [
+            "ada",
+            "اد"
+          ],
+          [
+            "apa",
+            "اڤ"
+          ],
+          [
+            "pada",
+            "ڤد"
+          ],
+          [
+            "kita",
+            "کيت"
+          ],
+          [
+            "manusia",
+            "ماءنسي"
+          ]
+        ]
+      },
+      {
+        "title": "Konsep dan cara mengingat",
+        "text": "Kenal perkataan ini sebagai satu bentuk lengkap. Sebut, lihat, tutup, tulis dan semak semula. Jangan tambah alif pada hujung kita. Cuba cari bahagian pada dalam kepada dan daripada.",
+        "examples": [
+          [
+            "daripada",
+            "درڤد"
+          ],
+          [
+            "tiada",
+            "تياد"
+          ],
+          [
+            "manusiawi",
+            "ماءنسياوي"
+          ],
+          [
+            "demikian",
+            "دمکين"
+          ],
+          [
+            "maka",
+            "مک"
+          ],
+          [
+            "dari",
+            "دري"
+          ],
+          [
+            "dia",
+            "دي"
+          ],
+          [
+            "lima",
+            "ليم"
+          ],
+          [
+            "syurga",
+            "شرݢ"
+          ],
+          [
+            "jika",
+            "جک"
+          ],
+          [
+            "ia",
+            "اي"
+          ],
+          [
+            "kepada",
+            "کڤد"
+          ],
+          [
+            "ini",
+            "اين"
+          ],
+          [
+            "dan",
+            "دان"
+          ],
+          [
+            "jikalau",
+            "جکالاو"
+          ],
+          [
+            "iaitu",
+            "ياءيت"
+          ],
+          [
+            "itu",
+            "ايت"
+          ]
+        ]
+      },
+      {
+        "title": "Baca dalam ayat",
+        "text": "Baca dahulu tanpa melihat tulisan Rumi. Cari perkataan ini, kita dan itu. Kemudian bina ayat sendiri dengan dua daripada perkataan itu.",
+        "examples": [
+          [
+            "Ini buku kita.",
+            "اين بوکو کيت."
+          ],
+          [
+            "Itu buku dia.",
+            "ايت بوکو دي."
+          ],
+          [
+            "Apa itu?",
+            "اڤ ايت؟"
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Pilih ejaan tradisi bagi kita.",
+        "answer": 0,
+        "options": [
+          "کيت",
+          "اين",
+          "اد"
+        ],
+        "why": "Kita berakhir dengan ta tanpa alif akhir."
+      },
+      {
+        "q": "Apakah bacaan اڤ?",
+        "answer": 1,
+        "options": [
+          "ada",
+          "apa",
+          "pada"
+        ],
+        "why": "Selepas alif terdapat pa."
+      },
+      {
+        "q": "Apakah huruf terakhir dalam اد?",
+        "answer": 2,
+        "options": [
+          "Alif",
+          "Ba",
+          "Dal"
+        ],
+        "why": "Ejaan tradisi ada berakhir dengan dal."
+      },
+      {
+        "q": "Kata manakah terkandung dalam daripada?",
+        "answer": 0,
+        "options": [
+          "pada",
+          "kita",
+          "itu"
+        ],
+        "why": "Lihat bahagian ڤد di hujung درڤد."
+      },
+      {
+        "q": "Pilih perkataan yang bermaksud ini.",
+        "answer": 1,
+        "options": [
+          "ايت",
+          "اين",
+          "اي"
+        ],
+        "why": "Ini berakhir dengan nun. Itu berakhir dengan ta."
+      },
+      {
+        "q": "Bagaimanakah kita mengingati ejaan tradisi?",
+        "answer": 2,
+        "options": [
+          "Tambah alif di hujung",
+          "Buang semua vokal",
+          "Hafal bentuk perkataan"
+        ],
+        "why": "Lihat bentuk lengkap perkataan dan cuba tulis semula."
+      }
+    ],
+    "pairs": [
+      [
+        "ada",
+        "اد"
+      ],
+      [
+        "apa",
+        "اڤ"
+      ],
+      [
+        "pada",
+        "ڤد"
+      ],
+      [
+        "kita",
+        "کيت"
+      ],
+      [
+        "maka",
+        "مک"
+      ],
+      [
+        "dia",
+        "دي"
+      ],
+      [
+        "ini",
+        "اين"
+      ],
+      [
+        "itu",
+        "ايت"
+      ],
+      [
+        "jika",
+        "جک"
+      ],
+      [
+        "kepada",
+        "کڤد"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Suku Kata Terbuka (KV)",
+    "jawi": "سوکو کات تربوک",
+    "sections": [
+      {
+        "title": "Konsep suku kata terbuka",
+        "text": "Suku kata terbuka berakhir dengan bunyi vokal. K bermaksud konsonan dan V bermaksud vokal. Sebut ja-ri sambil bertepuk dua kali. Dalam ja, j ialah konsonan dan a ialah vokal. Satu vokal sahaja juga boleh menjadi suku kata seperti a dalam api.",
+        "examples": [
+          [
+            "ja",
+            "جا"
+          ],
+          [
+            "ri",
+            "ري"
+          ],
+          [
+            "jari",
+            "جاري"
+          ],
+          [
+            "a",
+            "ا"
+          ],
+          [
+            "pi",
+            "ڤي"
+          ],
+          [
+            "api",
+            "اڤي"
+          ]
+        ]
+      },
+      {
+        "title": "Teknik Hari Hujan",
+        "text": "Bayangkan huruf turun seperti titisan hujan. Tulis j dan a, kemudian letakkan jim di bawah j dan alif di bawah a. Nomborkan jim sebagai 1 dan alif sebagai 2. Susun dari kanan ke kiri dan sambungkan. Untuk membaca Jawi, padankan huruf dari kanan dahulu, kemudian tulis Rumi dari kiri ke kanan.",
+        "examples": [
+          [
+            "j",
+            "ج"
+          ],
+          [
+            "a",
+            "ا"
+          ],
+          [
+            "ja",
+            "جا"
+          ],
+          [
+            "la-da",
+            "لادا"
+          ],
+          [
+            "ja-la",
+            "جالا"
+          ]
+        ]
+      },
+      {
+        "title": "Bunyi a dengan alif",
+        "text": "Padankan konsonan dengan alif. Dalam dara, baca dal dan alif sebagai da, kemudian ra dan alif sebagai ra. Dalam bala, baca ba dahulu di sebelah kanan. Cuba baca semua padanan ini.",
+        "examples": [
+          [
+            "ba",
+            "با"
+          ],
+          [
+            "ta",
+            "تا"
+          ],
+          [
+            "ja",
+            "جا"
+          ],
+          [
+            "ca",
+            "چا"
+          ],
+          [
+            "da",
+            "دا"
+          ],
+          [
+            "ra",
+            "را"
+          ],
+          [
+            "sa",
+            "سا"
+          ],
+          [
+            "sya",
+            "شا"
+          ],
+          [
+            "nga",
+            "ڠا"
+          ],
+          [
+            "fa",
+            "فا"
+          ],
+          [
+            "pa",
+            "ڤا"
+          ],
+          [
+            "ka",
+            "کا"
+          ],
+          [
+            "ga",
+            "ݢا"
+          ],
+          [
+            "la",
+            "لا"
+          ],
+          [
+            "ma",
+            "ما"
+          ],
+          [
+            "na",
+            "نا"
+          ],
+          [
+            "wa",
+            "وا"
+          ],
+          [
+            "va",
+            "ۏا"
+          ],
+          [
+            "ha",
+            "ها"
+          ],
+          [
+            "ya",
+            "يا"
+          ],
+          [
+            "nya",
+            "ڽا"
+          ]
+        ]
+      },
+      {
+        "title": "Mari baca bunyi a",
+        "text": "Baca dua suku kata berturut-turut. Perhatikan kedudukan alif selepas setiap konsonan. Cuba tulis lada dan jala tanpa melihat contoh. Di sini kita berlatih membunyikan kedua-dua suku kata penuh. Untuk ejaan perkataan sebenar, semak juga Hukum Ka / Ga dan KT 12 dalam bab seterusnya.",
+        "examples": [
+          [
+            "dara",
+            "دارا"
+          ],
+          [
+            "bala",
+            "بالا"
+          ],
+          [
+            "lada",
+            "لادا"
+          ],
+          [
+            "jala",
+            "جالا"
+          ],
+          [
+            "para",
+            "ڤارا"
+          ],
+          [
+            "lawa",
+            "لاوا"
+          ],
+          [
+            "sara",
+            "سارا"
+          ],
+          [
+            "mama",
+            "ماما"
+          ],
+          [
+            "cara",
+            "چارا"
+          ],
+          [
+            "gala",
+            "ݢالا"
+          ],
+          [
+            "dada",
+            "دادا"
+          ],
+          [
+            "sawa",
+            "ساوا"
+          ],
+          [
+            "lama",
+            "لاما"
+          ],
+          [
+            "tawa",
+            "تاوا"
+          ],
+          [
+            "lara",
+            "لارا"
+          ],
+          [
+            "kala",
+            "کالا"
+          ],
+          [
+            "bara",
+            "بارا"
+          ],
+          [
+            "gara",
+            "ݢارا"
+          ],
+          [
+            "hala",
+            "هالا"
+          ],
+          [
+            "Jawa",
+            "جاوا"
+          ],
+          [
+            "pa-pa",
+            "ڤاڤا"
+          ],
+          [
+            "nga-nga",
+            "ڠاڠا"
+          ],
+          [
+            "ka-ra",
+            "کارا"
+          ]
+        ]
+      },
+      {
+        "title": "Bunyi i dengan ya",
+        "text": "Padankan konsonan dengan ya. Untuk membaca lidi, kenal pasti lam dan ya, kemudian dal dan ya. Untuk menulis cili, susun ca, ya, lam dan ya dari kanan. Perhatikan bentuk ya di tengah dan di akhir.",
+        "examples": [
+          [
+            "bi",
+            "بي"
+          ],
+          [
+            "ti",
+            "تي"
+          ],
+          [
+            "ji",
+            "جي"
+          ],
+          [
+            "ci",
+            "چي"
+          ],
+          [
+            "di",
+            "دي"
+          ],
+          [
+            "ri",
+            "ري"
+          ],
+          [
+            "si",
+            "سي"
+          ],
+          [
+            "syi",
+            "شي"
+          ],
+          [
+            "ngi",
+            "ڠي"
+          ],
+          [
+            "fi",
+            "في"
+          ],
+          [
+            "pi",
+            "ڤي"
+          ],
+          [
+            "ki",
+            "کي"
+          ],
+          [
+            "gi",
+            "ݢي"
+          ],
+          [
+            "li",
+            "لي"
+          ],
+          [
+            "mi",
+            "مي"
+          ],
+          [
+            "ni",
+            "ني"
+          ],
+          [
+            "wi",
+            "وي"
+          ],
+          [
+            "vi",
+            "ۏي"
+          ],
+          [
+            "hi",
+            "هي"
+          ],
+          [
+            "yi",
+            "يي"
+          ],
+          [
+            "nyi",
+            "ڽي"
+          ]
+        ]
+      },
+      {
+        "title": "Mari baca bunyi a dan i",
+        "text": "Sebut suku kata pertama, berhenti seketika, kemudian sebut suku kata kedua. Baca semula dengan lancar. Cuba cari perkataan yang bermula dengan ka.",
+        "examples": [
+          [
+            "lidi",
+            "ليدي"
+          ],
+          [
+            "kiri",
+            "کيري"
+          ],
+          [
+            "cili",
+            "چيلي"
+          ],
+          [
+            "misi",
+            "ميسي"
+          ],
+          [
+            "kali",
+            "کالي"
+          ],
+          [
+            "kira",
+            "کيرا"
+          ],
+          [
+            "kaki",
+            "کاکي"
+          ],
+          [
+            "cari",
+            "چاري"
+          ],
+          [
+            "sini",
+            "سيني"
+          ],
+          [
+            "mati",
+            "ماتي"
+          ],
+          [
+            "hina",
+            "هينا"
+          ],
+          [
+            "pili",
+            "ڤيلي"
+          ],
+          [
+            "basi",
+            "باسي"
+          ],
+          [
+            "wira",
+            "ويرا"
+          ],
+          [
+            "lari",
+            "لاري"
+          ],
+          [
+            "gigi",
+            "ݢيݢي"
+          ],
+          [
+            "bina",
+            "بينا"
+          ],
+          [
+            "sapi",
+            "ساڤي"
+          ],
+          [
+            "Jawi",
+            "جاوي"
+          ],
+          [
+            "singa",
+            "سيڠا"
+          ],
+          [
+            "ri-a",
+            "ريا"
+          ],
+          [
+            "pi-ta",
+            "ڤيتا"
+          ]
+        ]
+      },
+      {
+        "title": "Bunyi u dengan wau",
+        "text": "Tambah wau selepas konsonan untuk bunyi u. Baca su-du dan gu-ru. Tulis susu dengan sin, wau, sin dan wau. Setiap wau memutuskan sambungan ke kiri.",
+        "examples": [
+          [
+            "bu",
+            "بو"
+          ],
+          [
+            "tu",
+            "تو"
+          ],
+          [
+            "ju",
+            "جو"
+          ],
+          [
+            "cu",
+            "چو"
+          ],
+          [
+            "du",
+            "دو"
+          ],
+          [
+            "ru",
+            "رو"
+          ],
+          [
+            "su",
+            "سو"
+          ],
+          [
+            "syu",
+            "شو"
+          ],
+          [
+            "ngu",
+            "ڠو"
+          ],
+          [
+            "fu",
+            "فو"
+          ],
+          [
+            "pu",
+            "ڤو"
+          ],
+          [
+            "ku",
+            "کو"
+          ],
+          [
+            "gu",
+            "ݢو"
+          ],
+          [
+            "lu",
+            "لو"
+          ],
+          [
+            "mu",
+            "مو"
+          ],
+          [
+            "nu",
+            "نو"
+          ],
+          [
+            "wu",
+            "وو"
+          ],
+          [
+            "vu",
+            "ۏو"
+          ],
+          [
+            "hu",
+            "هو"
+          ],
+          [
+            "yu",
+            "يو"
+          ],
+          [
+            "nyu",
+            "ڽو"
+          ]
+        ]
+      },
+      {
+        "title": "Mari baca bunyi a, i dan u",
+        "text": "Bandingkan ku dan ka, kemudian cuba baca kuda. Cari dua perkataan yang berbunyi ru pada awalnya.",
+        "examples": [
+          [
+            "sudu",
+            "سودو"
+          ],
+          [
+            "guru",
+            "ݢورو"
+          ],
+          [
+            "susu",
+            "سوسو"
+          ],
+          [
+            "juru",
+            "جورو"
+          ],
+          [
+            "kuli",
+            "کولي"
+          ],
+          [
+            "sudi",
+            "سودي"
+          ],
+          [
+            "paku",
+            "ڤاکو"
+          ],
+          [
+            "tipu",
+            "تيڤو"
+          ],
+          [
+            "curi",
+            "چوري"
+          ],
+          [
+            "gula",
+            "ݢولا"
+          ],
+          [
+            "kamu",
+            "کامو"
+          ],
+          [
+            "paru",
+            "ڤارو"
+          ],
+          [
+            "buta",
+            "بوتا"
+          ],
+          [
+            "lusa",
+            "لوسا"
+          ],
+          [
+            "tuli",
+            "تولي"
+          ],
+          [
+            "duda",
+            "دودا"
+          ],
+          [
+            "kuda",
+            "کودا"
+          ],
+          [
+            "rupa",
+            "روڤا"
+          ],
+          [
+            "kayu",
+            "کايو"
+          ],
+          [
+            "rusa",
+            "روسا"
+          ],
+          [
+            "nuri",
+            "نوري"
+          ],
+          [
+            "bunga",
+            "بوڠا"
+          ],
+          [
+            "si-na",
+            "سينا"
+          ],
+          [
+            "ku-ra",
+            "کورا"
+          ]
+        ]
+      },
+      {
+        "title": "Bunyi e pepet",
+        "text": "Sebut e seperti dalam enam atau emak. Dalam suku kata KV selepas konsonan, e pepet tidak memerlukan huruf vokal. Untuk membaca ک dalam kera, bunyikan ke. Untuk menulis peta, padankan p dengan pa, tinggalkan e pepet, kemudian tulis ta dan alif.",
+        "examples": [
+          [
+            "be",
+            "ب"
+          ],
+          [
+            "te",
+            "ت"
+          ],
+          [
+            "je",
+            "ج"
+          ],
+          [
+            "ce",
+            "چ"
+          ],
+          [
+            "de",
+            "د"
+          ],
+          [
+            "re",
+            "ر"
+          ],
+          [
+            "se",
+            "س"
+          ],
+          [
+            "sye",
+            "ش"
+          ],
+          [
+            "nge",
+            "ڠ"
+          ],
+          [
+            "fe",
+            "ف"
+          ],
+          [
+            "pe",
+            "ڤ"
+          ],
+          [
+            "ke",
+            "ک"
+          ],
+          [
+            "ge",
+            "ݢ"
+          ],
+          [
+            "le",
+            "ل"
+          ],
+          [
+            "me",
+            "م"
+          ],
+          [
+            "ne",
+            "ن"
+          ],
+          [
+            "we",
+            "و"
+          ],
+          [
+            "ve",
+            "ۏ"
+          ],
+          [
+            "he",
+            "ه"
+          ],
+          [
+            "ye",
+            "ي"
+          ],
+          [
+            "nye",
+            "ڽ"
+          ]
+        ]
+      },
+      {
+        "title": "Mari baca e pepet",
+        "text": "Cuba bunyikan e pepet selepas konsonan pertama. Periksa makna perkataan untuk memastikan bacaan sesuai.",
+        "examples": [
+          [
+            "kera",
+            "کرا"
+          ],
+          [
+            "peta",
+            "ڤتا"
+          ],
+          [
+            "seri",
+            "سري"
+          ],
+          [
+            "kena",
+            "کنا"
+          ],
+          [
+            "seni",
+            "سني"
+          ],
+          [
+            "tepi",
+            "تڤي"
+          ],
+          [
+            "ngeri",
+            "ڠري"
+          ],
+          [
+            "peti",
+            "ڤتي"
+          ],
+          [
+            "tebu",
+            "تبو"
+          ],
+          [
+            "beku",
+            "بکو"
+          ],
+          [
+            "besi",
+            "بسي"
+          ],
+          [
+            "beli",
+            "بلي"
+          ],
+          [
+            "seru",
+            "سرو"
+          ],
+          [
+            "ge-sa",
+            "ݢسا"
+          ],
+          [
+            "ge-li",
+            "ݢلي"
+          ],
+          [
+            "se-mi",
+            "سمي"
+          ],
+          [
+            "ge-ma",
+            "ݢما"
+          ],
+          [
+            "te-pu",
+            "تڤو"
+          ],
+          [
+            "de-ra",
+            "درا"
+          ],
+          [
+            "be-la",
+            "بلا"
+          ]
+        ]
+      },
+      {
+        "title": "Bunyi e taling",
+        "text": "Bunyikan e seperti dalam ekor atau esok. Selepas konsonan, e taling menggunakan ya seperti bunyi i. Cuba baca beca. Ba dan ya dibunyikan be, kemudian ca dan alif dibunyikan ca.",
+        "examples": [
+          [
+            "bé",
+            "بي"
+          ],
+          [
+            "té",
+            "تي"
+          ],
+          [
+            "jé",
+            "جي"
+          ],
+          [
+            "cé",
+            "چي"
+          ],
+          [
+            "dé",
+            "دي"
+          ],
+          [
+            "ré",
+            "ري"
+          ],
+          [
+            "sé",
+            "سي"
+          ],
+          [
+            "syé",
+            "شي"
+          ],
+          [
+            "ngé",
+            "ڠي"
+          ],
+          [
+            "fé",
+            "في"
+          ],
+          [
+            "pé",
+            "ڤي"
+          ],
+          [
+            "ké",
+            "کي"
+          ],
+          [
+            "gé",
+            "ݢي"
+          ],
+          [
+            "lé",
+            "لي"
+          ],
+          [
+            "mé",
+            "مي"
+          ],
+          [
+            "né",
+            "ني"
+          ],
+          [
+            "wé",
+            "وي"
+          ],
+          [
+            "vé",
+            "ۏي"
+          ],
+          [
+            "hé",
+            "هي"
+          ],
+          [
+            "yé",
+            "يي"
+          ],
+          [
+            "nyé",
+            "ڽي"
+          ],
+          [
+            "beca",
+            "بيچا"
+          ]
+        ]
+      },
+      {
+        "title": "Bunyi o",
+        "text": "Wau juga boleh membawa bunyi o. Sebut so-da. Sin dan wau dibaca so dalam soda tetapi su dalam sudu. Baca seluruh perkataan untuk memilih bunyi yang sesuai.",
+        "examples": [
+          [
+            "bo",
+            "بو"
+          ],
+          [
+            "to",
+            "تو"
+          ],
+          [
+            "jo",
+            "جو"
+          ],
+          [
+            "co",
+            "چو"
+          ],
+          [
+            "do",
+            "دو"
+          ],
+          [
+            "ro",
+            "رو"
+          ],
+          [
+            "so",
+            "سو"
+          ],
+          [
+            "syo",
+            "شو"
+          ],
+          [
+            "ngo",
+            "ڠو"
+          ],
+          [
+            "fo",
+            "فو"
+          ],
+          [
+            "po",
+            "ڤو"
+          ],
+          [
+            "ko",
+            "کو"
+          ],
+          [
+            "go",
+            "ݢو"
+          ],
+          [
+            "lo",
+            "لو"
+          ],
+          [
+            "mo",
+            "مو"
+          ],
+          [
+            "no",
+            "نو"
+          ],
+          [
+            "wo",
+            "وو"
+          ],
+          [
+            "vo",
+            "ۏو"
+          ],
+          [
+            "ho",
+            "هو"
+          ],
+          [
+            "yo",
+            "يو"
+          ],
+          [
+            "nyo",
+            "ڽو"
+          ],
+          [
+            "soda",
+            "سودا"
+          ]
+        ]
+      },
+      {
+        "title": "Baca dua suku kata terbuka (KVKV)",
+        "text": "Tepuk dua kali bagi setiap perkataan. Baca suku kata pertama di kanan dan sambung dengan suku kata kedua di kiri. Cuba nyatakan vokal bagi setiap suku kata.",
+        "examples": [
+          [
+            "bu-ku",
+            "بوکو"
+          ],
+          [
+            "bo-la",
+            "بولا"
+          ],
+          [
+            "ro-ti",
+            "روتي"
+          ],
+          [
+            "ku-da",
+            "کودا"
+          ],
+          [
+            "gu-ru",
+            "ݢورو"
+          ]
+        ]
+      },
+      {
+        "title": "Baca tiga suku kata terbuka (KVKVKV)",
+        "text": "Tepuk tiga kali pula. Sebut ke, la dan pa satu demi satu, kemudian sebut kelapa tanpa berhenti. Cari suku kata yang mempunyai e pepet.",
+        "examples": [
+          [
+            "ke-la-pa",
+            "کلاڤ"
+          ],
+          [
+            "ke-re-ta",
+            "کريتا"
+          ],
+          [
+            "ke-me-ja",
+            "کميجا"
+          ],
+          [
+            "pe-la-ngi",
+            "ڤلاڠي"
+          ]
+        ]
+      },
+      {
+        "title": "Petikan suku kata terbuka",
+        "text": "Baca cerita ini dua kali. Kali pertama, tepuk mengikut suku kata. Kali kedua, baca dengan lancar. Siapakah yang membeli susu?",
+        "examples": [
+          [
+            "Ibu beli susu.",
+            "ايبو بلي سوسو."
+          ],
+          [
+            "Siti suka susu.",
+            "سيتي سوک سوسو."
+          ],
+          [
+            "Siti juga suka roti.",
+            "سيتي جوݢ سوک روتي."
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Suku kata terbuka berakhir dengan bunyi apa?",
+        "answer": 1,
+        "options": [
+          "Konsonan",
+          "Vokal",
+          "Digraf ng"
+        ],
+        "why": "Ja berakhir dengan vokal a."
+      },
+      {
+        "q": "Huruf apakah yang ditambah selepas jim untuk membentuk ja?",
+        "answer": 2,
+        "options": [
+          "و",
+          "ي",
+          "ا"
+        ],
+        "why": "Jim dan alif membentuk جا."
+      },
+      {
+        "q": "Pilih ejaan cili.",
+        "answer": 0,
+        "options": [
+          "چيلي",
+          "کيري",
+          "ميسي"
+        ],
+        "why": "Ca, ya, lam dan ya membentuk cili."
+      },
+      {
+        "q": "Bagaimana kita menulis ke dalam kera?",
+        "answer": 1,
+        "options": [
+          "کي",
+          "ک",
+          "کو"
+        ],
+        "why": "E pepet selepas kaf tidak diwakili huruf vokal."
+      },
+      {
+        "q": "Apakah bacaan بيچا?",
+        "answer": 2,
+        "options": [
+          "peta",
+          "soda",
+          "beca"
+        ],
+        "why": "Ya di sini membawa bunyi e taling."
+      },
+      {
+        "q": "Berapakah suku kata dalam kelapa?",
+        "answer": 0,
+        "options": [
+          "3",
+          "2",
+          "4"
+        ],
+        "why": "Tepuk sekali untuk setiap bunyi ke-la-pa."
+      },
+      {
+        "q": "Pilih ejaan sudu.",
+        "answer": 1,
+        "options": [
+          "سوسو",
+          "سودو",
+          "سودا"
+        ],
+        "why": "Sin dan wau membentuk su, kemudian dal dan wau membentuk du."
+      }
+    ],
+    "pairs": [
+      [
+        "dara",
+        "دارا"
+      ],
+      [
+        "bala",
+        "بالا"
+      ],
+      [
+        "lada",
+        "لادا"
+      ],
+      [
+        "jala",
+        "جالا"
+      ],
+      [
+        "lidi",
+        "ليدي"
+      ],
+      [
+        "kiri",
+        "کيري"
+      ],
+      [
+        "cili",
+        "چيلي"
+      ],
+      [
+        "misi",
+        "ميسي"
+      ],
+      [
+        "sudu",
+        "سودو"
+      ],
+      [
+        "guru",
+        "ݢورو"
+      ],
+      [
+        "susu",
+        "سوسو"
+      ],
+      [
+        "juru",
+        "جورو"
+      ],
+      [
+        "beca",
+        "بيچا"
+      ],
+      [
+        "kera",
+        "کرا"
+      ],
+      [
+        "peta",
+        "ڤتا"
+      ],
+      [
+        "soda",
+        "سودا"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Suku Kata Tertutup (KVK)",
+    "jawi": "سوکو کات ترتوتوڤ",
+    "sections": [
+      {
+        "title": "Konsep suku kata tertutup",
+        "text": "Suku kata tertutup berakhir dengan konsonan. Pecahkan jam kepada j, a dan m. Polanya ialah konsonan, vokal, konsonan atau KVK. Dalam jang, digraf ng dikira sebagai satu bunyi konsonan walaupun ditulis dengan dua huruf Rumi.",
+        "examples": [
+          [
+            "jam",
+            "جم"
+          ],
+          [
+            "jang",
+            "جڠ"
+          ],
+          [
+            "pin",
+            "ڤين"
+          ],
+          [
+            "bot",
+            "بوت"
+          ]
+        ]
+      },
+      {
+        "title": "Teknik Hari Hujan",
+        "text": "Dalam banyak suku kata tertutup Melayu, a dan e pepet tidak ditulis di antara konsonan. Untuk jam, turunkan jim dan mim, nomborkan dan sambung dari kanan. Bunyi a masih disebut. Perhatikan pengecualian seperti kata satu suku kata yang bermula dengan wau serta kata yang perlu dibezakan ejaannya.",
+        "examples": [
+          [
+            "j",
+            "ج"
+          ],
+          [
+            "m",
+            "م"
+          ],
+          [
+            "jam",
+            "جم"
+          ],
+          [
+            "wang",
+            "واڠ"
+          ],
+          [
+            "wan",
+            "وان"
+          ]
+        ]
+      },
+      {
+        "title": "Jadual suku kata tertutup",
+        "text": "Baca bahagian yang ditunjukkan sebelum tanda kurung. Dalam kurungan ada contoh perkataan lengkap. Bandingkan kumpulan a dan e pepet dengan i dan e taling yang menggunakan ya, serta u dan o yang menggunakan wau.",
+        "examples": [
+          [
+            "jam (jam-bu)",
+            "جم"
+          ],
+          [
+            "tan (tan-da)",
+            "تن"
+          ],
+          [
+            "jang (pan-jang)",
+            "جڠ"
+          ],
+          [
+            "pin (pin-jam)",
+            "ڤين"
+          ],
+          [
+            "lis (tu-lis)",
+            "ليس"
+          ],
+          [
+            "cin (cin-ta)",
+            "چين"
+          ],
+          [
+            "juk (se-juk)",
+            "جوق"
+          ],
+          [
+            "pul (kum-pul)",
+            "ڤول"
+          ],
+          [
+            "lum (lum-ba)",
+            "لوم"
+          ],
+          [
+            "ker (ker-tas)",
+            "کر"
+          ],
+          [
+            "sen (le-sen)",
+            "سن"
+          ],
+          [
+            "gem (gem-pa)",
+            "ݢم"
+          ],
+          [
+            "rek (ce-rek)",
+            "ريق"
+          ],
+          [
+            "reng (le-reng)",
+            "ريڠ"
+          ],
+          [
+            "lem (lem-par)",
+            "ليم"
+          ],
+          [
+            "ros (bo-ros)",
+            "روس"
+          ],
+          [
+            "bot (ro-bot)",
+            "بوت"
+          ],
+          [
+            "song (ko-song)",
+            "سوڠ"
+          ]
+        ]
+      },
+      {
+        "title": "Cara membaca",
+        "text": "Baca dari kanan. Dalam tulis, ta dan wau membentuk tu. Lam, ya dan sin membentuk lis. Dalam jambu, jim dan mim membentuk jam walaupun tiada alif di tengah. Gunakan makna ayat untuk menyemak bunyi.",
+        "examples": [
+          [
+            "tu-lis",
+            "توليس"
+          ],
+          [
+            "jam-bu",
+            "جمبو"
+          ],
+          [
+            "pin-jam",
+            "ڤينجم"
+          ],
+          [
+            "pan-jang",
+            "ڤنجڠ"
+          ]
+        ]
+      },
+      {
+        "title": "Cara menulis",
+        "text": "Sebut se-juk. Tulis sin sahaja bagi se yang berbunyi e pepet. Tulis jim, wau dan qaf bagi juk. Sambung sin kepada jim dan jim kepada wau. Qaf berdiri selepas wau.",
+        "examples": [
+          [
+            "se",
+            "س"
+          ],
+          [
+            "juk",
+            "جوق"
+          ],
+          [
+            "sejuk",
+            "سجوق"
+          ],
+          [
+            "ker-tas",
+            "کرتس"
+          ]
+        ]
+      },
+      {
+        "title": "Petikan suku kata tertutup",
+        "text": "Baca cerita pendek ini. Cari suku kata jam dalam dua perkataan berbeza. Apakah yang ditulis oleh Ali?",
+        "examples": [
+          [
+            "Ali pinjam buku.",
+            "علي ڤينجم بوکو."
+          ],
+          [
+            "Ali tulis nama buah.",
+            "علي توليس نام بواه."
+          ],
+          [
+            "Itu jambu.",
+            "ايت جمبو."
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Yang manakah suku kata tertutup?",
+        "answer": 2,
+        "options": [
+          "ja",
+          "ji",
+          "jam"
+        ],
+        "why": "Jam berakhir dengan konsonan m."
+      },
+      {
+        "q": "Pilih suku kata akhir dalam panjang.",
+        "answer": 0,
+        "options": [
+          "جڠ",
+          "جم",
+          "تن"
+        ],
+        "why": "Ng diwakili satu huruf nga."
+      },
+      {
+        "q": "Mengapa jam ditulis جم?",
+        "answer": 1,
+        "options": [
+          "Jim dibuang",
+          "A di tengah digugurkan",
+          "Mim dibuang"
+        ],
+        "why": "Bunyi a masih disebut walaupun alif tidak ditulis."
+      },
+      {
+        "q": "Huruf vokal apakah yang terdapat dalam ڤين?",
+        "answer": 2,
+        "options": [
+          "Alif",
+          "Wau",
+          "Ya"
+        ],
+        "why": "Ya mewakili i dalam pin."
+      },
+      {
+        "q": "Pilih suku kata terakhir dalam robot.",
+        "answer": 0,
+        "options": [
+          "بوت",
+          "روس",
+          "سوڠ"
+        ],
+        "why": "Wau membawa bunyi o dalam bot."
+      },
+      {
+        "q": "Huruf akhir bagi sejuk ialah …",
+        "answer": 1,
+        "options": [
+          "Kaf",
+          "Qaf",
+          "Jim"
+        ],
+        "why": "K di akhir suku kata Melayu jati dipadankan dengan qaf."
+      }
+    ],
+    "pairs": [
+      [
+        "jam",
+        "جم"
+      ],
+      [
+        "tan",
+        "تن"
+      ],
+      [
+        "jang",
+        "جڠ"
+      ],
+      [
+        "pin",
+        "ڤين"
+      ],
+      [
+        "lis",
+        "ليس"
+      ],
+      [
+        "cin",
+        "چين"
+      ],
+      [
+        "juk",
+        "جوق"
+      ],
+      [
+        "pul",
+        "ڤول"
+      ],
+      [
+        "lum",
+        "لوم"
+      ],
+      [
+        "ker",
+        "کر"
+      ],
+      [
+        "sen",
+        "سن"
+      ],
+      [
+        "gem",
+        "ݢم"
+      ],
+      [
+        "rek",
+        "ريق"
+      ],
+      [
+        "reng",
+        "ريڠ"
+      ],
+      [
+        "lem",
+        "ليم"
+      ],
+      [
+        "ros",
+        "روس"
+      ],
+      [
+        "bot",
+        "بوت"
+      ],
+      [
+        "song",
+        "سوڠ"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Penggunaan Huruf K dan Hukum Ka / Ga",
+    "jawi": "ڤڠݢوناءن حروف ک دان حکوم کا / ݢا",
+    "sections": [
+      {
+        "title": "Penggunaan huruf k",
+        "text": "Dalam kata Melayu jati, lihat kedudukan k dalam setiap suku kata. Jika k memulakan suku kata, pilih kaf. Jika k menutup suku kata, pilih qaf. Cuba sebut ka-sut dan ro-sak.",
+        "examples": [
+          [
+            "kaf",
+            "ک"
+          ],
+          [
+            "qaf",
+            "ق"
+          ],
+          [
+            "kasut",
+            "کاسوت"
+          ],
+          [
+            "rosak",
+            "روسق"
+          ]
+        ]
+      },
+      {
+        "title": "Asal perkataan dan kedudukan k",
+        "text": "K dalam serapan bahasa Inggeris biasanya ditulis dengan kaf. Kata serapan Arab mengikut ejaan asal, sama ada kaf atau qaf. Untuk kata Melayu, pecahkan mengikut sebutan. Lak-sa berakhir dengan k pada suku kata pertama. Ma-kan bermula dengan k pada suku kata kedua. Dalam ka-kak ada dua kaf dan satu qaf.",
+        "examples": [
+          [
+            "lak-sa",
+            "لقسا"
+          ],
+          [
+            "ma-kan",
+            "ماکن"
+          ],
+          [
+            "ka-kak",
+            "کاکق"
+          ],
+          [
+            "blok",
+            "بلوک"
+          ],
+          [
+            "kitab",
+            "کتاب"
+          ],
+          [
+            "akal",
+            "عقل"
+          ]
+        ]
+      },
+      {
+        "title": "Hukum Ka / Ga",
+        "text": "Bagi kata Melayu jati yang berakhir dengan suku kata ka atau ga, alif terakhir biasanya digugurkan. Sebut su-ka, ti-ga dan mur-ka. Bunyi a di hujung masih ada walaupun huruf terakhir ialah kaf atau ga.",
+        "examples": [
+          [
+            "suka",
+            "سوک"
+          ],
+          [
+            "tiga",
+            "تيݢ"
+          ],
+          [
+            "murka",
+            "مورک"
+          ]
+        ]
+      },
+      {
+        "title": "Pengecualian Ka / Ga",
+        "text": "Semak sebelum menggugurkan alif. Perhatikan bunyi e pepet sebelumnya, nama khas, akronim, pengulangan kata, penambahan akhiran, homograf serta kata pinjaman bahasa Inggeris. Dalam leka dan tadika, alif akhir dikekalkan.",
+        "examples": [
+          [
+            "leka",
+            "لکا"
+          ],
+          [
+            "Yoga",
+            "يوݢا"
+          ],
+          [
+            "tadika",
+            "تاديکا"
+          ],
+          [
+            "mereka-reka",
+            "مريکا-ريکا"
+          ],
+          [
+            "jagalah",
+            "جاݢاله"
+          ],
+          [
+            "pika",
+            "ڤيکا"
+          ],
+          [
+            "pik",
+            "ڤيک"
+          ],
+          [
+            "boneka",
+            "بونيکا"
+          ]
+        ]
+      },
+      {
+        "title": "Petikan Hukum Ka / Ga",
+        "text": "Baca dan cari perkataan yang berakhir dengan kaf atau ga tanpa alif. Cari juga satu kata yang mengandungi kaf dan qaf.",
+        "examples": [
+          [
+            "Kakak suka laksa.",
+            "کاکق سوک لقسا."
+          ],
+          [
+            "Kakak makan tiga mangkuk laksa.",
+            "کاکق ماکن تيݢ مڠکوق لقسا."
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "K pada awal ka dalam kasut ialah …",
+        "answer": 0,
+        "options": [
+          "ک",
+          "ق",
+          "ݢ"
+        ],
+        "why": "Kaf memulakan suku kata ka."
+      },
+      {
+        "q": "Apakah huruf terakhir bagi rosak?",
+        "answer": 1,
+        "options": [
+          "ک",
+          "ق",
+          "س"
+        ],
+        "why": "K menutup suku kata sak."
+      },
+      {
+        "q": "Berapa huruf kaf dalam kakak?",
+        "answer": 2,
+        "options": [
+          "1",
+          "3",
+          "2"
+        ],
+        "why": "Ka dan kak bermula dengan kaf. K terakhir ialah qaf."
+      },
+      {
+        "q": "Pilih ejaan suka.",
+        "answer": 0,
+        "options": [
+          "سوک",
+          "تيݢ",
+          "مورک"
+        ],
+        "why": "Ka di hujung suka ditulis dengan kaf sahaja."
+      },
+      {
+        "q": "Huruf apakah yang menutup ejaan tiga?",
+        "answer": 1,
+        "options": [
+          "Alif",
+          "Ga",
+          "Ya"
+        ],
+        "why": "Alif akhir digugurkan mengikut Hukum Ga."
+      },
+      {
+        "q": "Yang manakah akronim yang mengekalkan alif akhir?",
+        "answer": 2,
+        "options": [
+          "suka",
+          "murka",
+          "tadika"
+        ],
+        "why": "Tadika ialah singkatan taman didikan kanak-kanak."
+      }
+    ],
+    "pairs": [
+      [
+        "kasut",
+        "کاسوت"
+      ],
+      [
+        "rosak",
+        "روسق"
+      ],
+      [
+        "laksa",
+        "لقسا"
+      ],
+      [
+        "makan",
+        "ماکن"
+      ],
+      [
+        "kakak",
+        "کاکق"
+      ],
+      [
+        "suka",
+        "سوک"
+      ],
+      [
+        "tiga",
+        "تيݢ"
+      ],
+      [
+        "murka",
+        "مورک"
+      ],
+      [
+        "leka",
+        "لکا"
+      ],
+      [
+        "tadika",
+        "تاديکا"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Hukum KT 12 dan KT 5",
+    "jawi": "حکوم کت ١٢ دان کت ٥",
+    "sections": [
+      {
+        "title": "Bandingkan KT 12 dan KT 5",
+        "text": "KT bermaksud konsonan terakhir. Perhatikan dua suku kata terbuka berturut-turut yang berbunyi a seperti ma-sa dan ca-ra dalam kata Melayu jati. Cari konsonan yang memulakan suku kata terakhir. Kumpulannya menentukan sama ada alif akhir perlu ditulis.",
+        "examples": [
+          [
+            "ma-sa",
+            "ماس"
+          ],
+          [
+            "ca-ra",
+            "چارا"
+          ]
+        ]
+      },
+      {
+        "title": "KT 12 tanpa alif akhir",
+        "text": "Ingat rentak ba, pa, ta, nya, sa, ya, ma, na, ka, ca, ja, ga. Jika konsonan akhir dalam kumpulan ini dan syarat dipenuhi, gugurkan alif terakhir. Dalam kaca, ca ialah anggota KT 12. Semak pengecualian seperti kata serapan, kata gabungan dan kata yang mendapat akhiran.",
+        "examples": [
+          [
+            "KT 12",
+            "ب ڤ ت ڽ س ي م ن ک چ ج ݢ"
+          ],
+          [
+            "masa",
+            "ماس"
+          ],
+          [
+            "kaca",
+            "کاچ"
+          ],
+          [
+            "bersama",
+            "برسام"
+          ],
+          [
+            "gerhana",
+            "ݢرهان"
+          ],
+          [
+            "fasa",
+            "فاسا"
+          ],
+          [
+            "matahari",
+            "ماتاهاري"
+          ],
+          [
+            "rasa → rasaan",
+            "راساءن"
+          ],
+          [
+            "mata",
+            "مات"
+          ]
+        ]
+      },
+      {
+        "title": "KT 5 atau Hukum Darlung",
+        "text": "Sebut dar-lung untuk mengingat dal, ra, lam, wau dan nga. Kekalkan alif terakhir apabila konsonan terakhir dalam kumpulan ini. Bandingkan akhir ra dalam cara dengan sa dalam masa.",
+        "examples": [
+          [
+            "KT 5",
+            "د ر ل و ڠ"
+          ],
+          [
+            "lada",
+            "لادا"
+          ],
+          [
+            "cara",
+            "چارا"
+          ],
+          [
+            "jala",
+            "جالا"
+          ],
+          [
+            "lawa",
+            "لاوا"
+          ],
+          [
+            "nganga",
+            "ڠاڠا"
+          ]
+        ]
+      },
+      {
+        "title": "Petikan KT 12 dan KT 5",
+        "text": "Baca ayat berikut. Cari kata yang berakhir dengan ca dan wa. Apakah perbezaan pada hujung kedua-dua ejaan itu?",
+        "examples": [
+          [
+            "Sara baca buku.",
+            "سارا باچ بوکو."
+          ],
+          [
+            "Buku itu lawa.",
+            "بوکو ايت لاوا."
+          ],
+          [
+            "Kita baca bersama.",
+            "کيت باچ برسام."
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Apakah maksud KT?",
+        "answer": 1,
+        "options": [
+          "Kata tunggal",
+          "Konsonan terakhir",
+          "Kata terbitan"
+        ],
+        "why": "Cari konsonan pada suku kata terakhir."
+      },
+      {
+        "q": "Huruf manakah dalam kumpulan Darlung?",
+        "answer": 2,
+        "options": [
+          "س",
+          "ت",
+          "ر"
+        ],
+        "why": "Dal, ra, lam, wau dan nga ialah KT 5."
+      },
+      {
+        "q": "Pilih perkataan KT 12.",
+        "answer": 0,
+        "options": [
+          "kaca",
+          "cara",
+          "lawa"
+        ],
+        "why": "Ca berada dalam KT 12. Ra dan wau berada dalam KT 5."
+      },
+      {
+        "q": "Apakah huruf terakhir dalam cara?",
+        "answer": 1,
+        "options": [
+          "Ra",
+          "Alif",
+          "Ca"
+        ],
+        "why": "Ra ialah anggota KT 5, jadi alif akhir dikekalkan."
+      },
+      {
+        "q": "Pilih ejaan masa.",
+        "answer": 2,
+        "options": [
+          "چارا",
+          "کاچ",
+          "ماس"
+        ],
+        "why": "Sin termasuk dalam KT 12, jadi tiada alif akhir."
+      },
+      {
+        "q": "Dalam bersama, konsonan terakhir ialah …",
+        "answer": 0,
+        "options": [
+          "Mim",
+          "Ba",
+          "Sin"
+        ],
+        "why": "Suku kata terakhir ialah ma. Mim tergolong dalam KT 12."
+      }
+    ],
+    "pairs": [
+      [
+        "masa",
+        "ماس"
+      ],
+      [
+        "kaca",
+        "کاچ"
+      ],
+      [
+        "bersama",
+        "برسام"
+      ],
+      [
+        "gerhana",
+        "ݢرهان"
+      ],
+      [
+        "cara",
+        "چارا"
+      ],
+      [
+        "lawa",
+        "لاوا"
+      ],
+      [
+        "mata",
+        "مات"
+      ],
+      [
+        "lada",
+        "لادا"
+      ],
+      [
+        "jala",
+        "جالا"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Huruf Vokal Awal Kata",
+    "jawi": "حروف ۏوکل اول کات",
+    "sections": [
+      {
+        "title": "Padanan vokal awal kata",
+        "text": "Sebut bunyi pertama sebelum melihat huruf seterusnya. Ada enam bunyi dan tiga cara menulisnya. A dan e pepet menggunakan alif. I dan e taling menggunakan alif dan ya. U dan o menggunakan alif dan wau.",
+        "examples": [
+          [
+            "a",
+            "ا"
+          ],
+          [
+            "e pepet seperti enam",
+            "ا"
+          ],
+          [
+            "i",
+            "اي"
+          ],
+          [
+            "e taling seperti ekor",
+            "اي"
+          ],
+          [
+            "u",
+            "او"
+          ],
+          [
+            "o",
+            "او"
+          ]
+        ]
+      },
+      {
+        "title": "Alif pada awal kata",
+        "text": "Dalam a-yam, a ialah suku kata pertama. Tulis alif sahaja, kemudian ya dan mim bagi yam. Dalam e-nam, bunyi e pepet pada awal perkataan memerlukan alif juga. Bandingkan dengan e pepet selepas konsonan dalam kera.",
+        "examples": [
+          [
+            "ayam",
+            "ايم"
+          ],
+          [
+            "enam",
+            "انم"
+          ],
+          [
+            "api",
+            "اڤي"
+          ],
+          [
+            "emak",
+            "امق"
+          ],
+          [
+            "kera",
+            "کرا"
+          ]
+        ]
+      },
+      {
+        "title": "Alif dan ya",
+        "text": "Sebut i-tik. Bunyi i yang pertama berdiri sendiri, maka tulis alif dan ya. Bunyi i dalam tik berada selepas ta, maka gunakan ya sahaja. Dalam e-kor, e taling di awal kata juga ditulis dengan alif dan ya.",
+        "examples": [
+          [
+            "itik",
+            "ايتيق"
+          ],
+          [
+            "ekor",
+            "ايکور"
+          ],
+          [
+            "ikan",
+            "ايکن"
+          ],
+          [
+            "ibu",
+            "ايبو"
+          ]
+        ]
+      },
+      {
+        "title": "Alif dan wau",
+        "text": "Tulis alif dan wau untuk bunyi pertama u-lar atau o-tak. Selepas itu padankan lar dengan lam dan ra, serta tak dengan ta dan qaf. A dalam suku kata tertutup ini tidak ditulis dengan alif.",
+        "examples": [
+          [
+            "ular",
+            "اولر"
+          ],
+          [
+            "otak",
+            "اوتق"
+          ],
+          [
+            "ubat",
+            "اوبت"
+          ],
+          [
+            "orang",
+            "اورڠ"
+          ]
+        ]
+      },
+      {
+        "title": "Petikan bunyi vokal awal",
+        "text": "Cari perkataan yang bermula dengan vokal. Sebut bunyi pertama setiap perkataan. Cuba kumpulkan perkataan yang bermula dengan pasangan huruf yang sama.",
+        "examples": [
+          [
+            "Ibu ada enam ekor ayam.",
+            "ايبو اد انم ايکور ايم."
+          ],
+          [
+            "Itu itik ibu.",
+            "ايت ايتيق ايبو."
+          ],
+          [
+            "Ular itu panjang.",
+            "اولر ايت ڤنجڠ."
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Apakah padanan e pepet pada awal enam?",
+        "answer": 2,
+        "options": [
+          "اي",
+          "او",
+          "ا"
+        ],
+        "why": "Enam bermula dengan alif sahaja."
+      },
+      {
+        "q": "Pilih ejaan itik.",
+        "answer": 0,
+        "options": [
+          "ايتيق",
+          "ايکور",
+          "ايم"
+        ],
+        "why": "Alif dan ya mewakili i awal, diikuti ta, ya dan qaf."
+      },
+      {
+        "q": "Kata manakah bermula dengan e taling?",
+        "answer": 1,
+        "options": [
+          "enam",
+          "ekor",
+          "emak"
+        ],
+        "why": "Ekor bermula dengan alif dan ya."
+      },
+      {
+        "q": "Pilih pasangan huruf awal bagi ular.",
+        "answer": 2,
+        "options": [
+          "اي",
+          "وا",
+          "او"
+        ],
+        "why": "U pada awal kata menggunakan alif dan wau."
+      },
+      {
+        "q": "Kata manakah sepadan dengan اوتق?",
+        "answer": 0,
+        "options": [
+          "otak",
+          "ular",
+          "ayam"
+        ],
+        "why": "Alif dan wau untuk o disusuli ta dan qaf."
+      },
+      {
+        "q": "Apakah persamaan ayam dan enam?",
+        "answer": 1,
+        "options": [
+          "Kedua-duanya berakhir dengan qaf",
+          "Bermula dengan alif sahaja",
+          "Bermula dengan wau"
+        ],
+        "why": "A dan e pepet berkongsi padanan awal yang sama."
+      }
+    ],
+    "pairs": [
+      [
+        "ayam",
+        "ايم"
+      ],
+      [
+        "enam",
+        "انم"
+      ],
+      [
+        "itik",
+        "ايتيق"
+      ],
+      [
+        "ekor",
+        "ايکور"
+      ],
+      [
+        "ular",
+        "اولر"
+      ],
+      [
+        "otak",
+        "اوتق"
+      ],
+      [
+        "ikan",
+        "ايکن"
+      ],
+      [
+        "api",
+        "اڤي"
+      ],
+      [
+        "ibu",
+        "ايبو"
+      ],
+      [
+        "ubat",
+        "اوبت"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Pertembungan Huruf Vokal",
+    "jawi": "ڤرتمبوڠن حروف ۏوکل",
+    "sections": [
+      {
+        "title": "Diftong",
+        "text": "Dua bunyi vokal mengalir dalam satu suku kata. Sebut ke-dai dengan dua tepukan. Bunyi ai tidak dipecahkan. Diftong dalam bahasa Melayu ialah ai, au dan oi. Cuba pula pu-lau dan ka-loi.",
+        "examples": [
+          [
+            "ai",
+            "اي"
+          ],
+          [
+            "au",
+            "او"
+          ],
+          [
+            "oi",
+            "وي"
+          ],
+          [
+            "kedai",
+            "کداي"
+          ],
+          [
+            "pulau",
+            "ڤولاو"
+          ],
+          [
+            "kaloi",
+            "کالوي"
+          ]
+        ]
+      },
+      {
+        "title": "Konsep diftong dan kedudukan awal",
+        "text": "Dalam pola KVV, padankan konsonan diikuti dua huruf vokal. Bagi dai, tulis dal, alif dan ya. Apabila au atau ai hadir di awal kata seperti aura dan aising, selitkan hamzah setara selepas alif. Automatik ialah kata serapan Inggeris, jadi k akhirnya menggunakan kaf.",
+        "examples": [
+          [
+            "dai",
+            "داي"
+          ],
+          [
+            "lau",
+            "لاو"
+          ],
+          [
+            "loi",
+            "لوي"
+          ],
+          [
+            "aura",
+            "اءورا"
+          ],
+          [
+            "aising",
+            "اءيسيڠ"
+          ],
+          [
+            "automatik",
+            "اءوتوماتيک"
+          ]
+        ]
+      },
+      {
+        "title": "Vokal berganding",
+        "text": "Dua vokal bersebelahan disebut dalam dua suku kata yang berlainan. Sebut ba-ik dan la-ut dengan dua tepukan. Dalam pola KVVK, dua vokal terletak antara konsonan pertama dan konsonan terakhir. Bandingkan ai dalam ba-ik dengan ai dalam ke-dai.",
+        "examples": [
+          [
+            "ba-ik",
+            "باءيق"
+          ],
+          [
+            "la-ut",
+            "لاءوت"
+          ],
+          [
+            "bu-ah",
+            "بواه"
+          ],
+          [
+            "ti-up",
+            "تيوڤ"
+          ],
+          [
+            "bu-ih",
+            "بوءيه"
+          ]
+        ]
+      },
+      {
+        "title": "Formula hamzah",
+        "text": "Kenal pasti kedua-dua vokal mengikut urutannya. Dalam pola yang dipelajari ini, au, ai dan ui yang dibaca berasingan menggunakan hamzah setara. Pasangan ua, ia dan iu tidak memerlukannya. Jangan gunakan formula ini pada diftong di hujung kata.",
+        "examples": [
+          [
+            "au",
+            "اءو"
+          ],
+          [
+            "ai",
+            "اءي"
+          ],
+          [
+            "ui",
+            "وءي"
+          ],
+          [
+            "ua",
+            "وا"
+          ],
+          [
+            "ia",
+            "يا"
+          ],
+          [
+            "iu",
+            "يو"
+          ]
+        ]
+      },
+      {
+        "title": "Langkah menulis vokal berganding",
+        "text": "Sebut la-ut. Tulis lam dan alif, letakkan hamzah setara, kemudian wau dan ta. Untuk bu-ah, tulis ba, wau, alif dan ha tanpa hamzah. Semak urutan vokal sekali lagi selepas menyambungkan huruf.",
+        "examples": [
+          [
+            "laut, satu demi satu",
+            "ل ا ء و ت"
+          ],
+          [
+            "laut",
+            "لاءوت"
+          ],
+          [
+            "buah, satu demi satu",
+            "ب و ا ه"
+          ],
+          [
+            "buah",
+            "بواه"
+          ]
+        ]
+      },
+      {
+        "title": "Baca diftong dan vokal berganding",
+        "text": "Baca ayat ini sambil bertepuk mengikut suku kata. Cari satu diftong au dan satu pasangan vokal a-u yang disebut berasingan. Perhatikan bahawa huruf Rumi yang sama boleh mewakili bunyi yang berlainan.",
+        "examples": [
+          [
+            "Pulau itu jauh dari laut.",
+            "ڤولاو ايت جاءوه دري لاءوت."
+          ],
+          [
+            "Ibu beli buah.",
+            "ايبو بلي بواه."
+          ],
+          [
+            "Tiup buih itu.",
+            "تيوڤ بوءيه ايت."
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Apakah diftong dalam kaloi?",
+        "answer": 0,
+        "options": [
+          "oi",
+          "au",
+          "ai"
+        ],
+        "why": "Bunyi oi dalam loi disebut sekali."
+      },
+      {
+        "q": "Pilih kata yang berakhir dengan diftong.",
+        "answer": 1,
+        "options": [
+          "laut",
+          "pulau",
+          "buah"
+        ],
+        "why": "Au dalam pu-lau kekal dalam satu suku kata."
+      },
+      {
+        "q": "Pilih ejaan baik.",
+        "answer": 2,
+        "options": [
+          "بواه",
+          "بوءيه",
+          "باءيق"
+        ],
+        "why": "Dalam ba-ik ada hamzah antara alif dan ya."
+      },
+      {
+        "q": "Pasangan vokal manakah menggunakan hamzah dalam buih?",
+        "answer": 0,
+        "options": [
+          "ui",
+          "iu",
+          "ua"
+        ],
+        "why": "Bu-ih mempunyai dua vokal yang dibunyikan berasingan."
+      },
+      {
+        "q": "Mengapa tiup tidak menggunakan hamzah?",
+        "answer": 1,
+        "options": [
+          "Pasangannya ui",
+          "Pasangannya iu",
+          "Tiup bermula dengan vokal"
+        ],
+        "why": "Iu dalam ti-up ditulis dengan ya dan wau."
+      },
+      {
+        "q": "Di manakah hamzah dalam aura?",
+        "answer": 2,
+        "options": [
+          "Selepas ra",
+          "Sebelum alif pertama",
+          "Antara alif dan wau"
+        ],
+        "why": "Au di awal perkataan ini menggunakan hamzah setara."
+      }
+    ],
+    "pairs": [
+      [
+        "kedai",
+        "کداي"
+      ],
+      [
+        "pulau",
+        "ڤولاو"
+      ],
+      [
+        "kaloi",
+        "کالوي"
+      ],
+      [
+        "aura",
+        "اءورا"
+      ],
+      [
+        "aising",
+        "اءيسيڠ"
+      ],
+      [
+        "automatik",
+        "اءوتوماتيک"
+      ],
+      [
+        "baik",
+        "باءيق"
+      ],
+      [
+        "laut",
+        "لاءوت"
+      ],
+      [
+        "buah",
+        "بواه"
+      ],
+      [
+        "tiup",
+        "تيوڤ"
+      ],
+      [
+        "buih",
+        "بوءيه"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Perkataan Berimbuhan",
+    "jawi": "ڤرکاتاءن برايمبوهن",
+    "sections": [
+      {
+        "title": "Maksud kata berimbuhan",
+        "text": "Imbuhan ditambah pada kata dasar untuk mengubah makna atau tugasnya dalam ayat. Lihat kedudukan bahagian tambahan. Awalan hadir di depan, akhiran di belakang dan apitan di kedua-dua belah. Bandingkan jalan, berjalan dan perjalanan.",
+        "examples": [
+          [
+            "jalan",
+            "جالن"
+          ],
+          [
+            "berjalan",
+            "برجالن"
+          ],
+          [
+            "jalanan",
+            "جالنن"
+          ],
+          [
+            "perjalanan",
+            "ڤرجالنن"
+          ]
+        ]
+      },
+      {
+        "title": "Imbuhan awalan",
+        "text": "Kenali ber-, ter-, me-, men-, mem-, meng-, pe-, pen-, pem- dan peng-. Pecahkan perkataan mengikut suku kata. Tinggalkan e pepet selepas konsonan dan a dalam suku kata tertutup yang berkenaan. Padankan huruf lain dan sambungkan. Dalam ber-su-kan, tulis ba dan ra, sin dan wau, kemudian kaf dan nun.",
+        "examples": [
+          [
+            "bersukan",
+            "برسوکن"
+          ],
+          [
+            "terjumpa",
+            "ترجومڤا"
+          ],
+          [
+            "memasak",
+            "مماسق"
+          ],
+          [
+            "mengemas",
+            "مڠمس"
+          ],
+          [
+            "pembaca",
+            "ڤمباچ"
+          ],
+          [
+            "penggabung",
+            "ڤڠݢابوڠ"
+          ],
+          [
+            "menyampai",
+            "مڽمڤاي"
+          ]
+        ]
+      },
+      {
+        "title": "Perubahan bunyi pada awal kata dasar",
+        "text": "Apabila menerima awalan meN-, sesetengah kata dasar kehilangan huruf pertama. Dalam contoh ini, p berubah menjadi m, t menjadi n, s menjadi ny dan k menjadi ng. Perhatikan bahawa digraf ny atau ng memerlukan satu huruf Jawi sahaja.",
+        "examples": [
+          [
+            "padam → memadam",
+            "ممادم"
+          ],
+          [
+            "tanam → menanam",
+            "منانم"
+          ],
+          [
+            "sapu → menyapu",
+            "مڽاڤو"
+          ],
+          [
+            "kasih → mengasihi",
+            "مڠاسيهي"
+          ]
+        ]
+      },
+      {
+        "title": "Semak ejaan awalan",
+        "text": "Dalam memasak, k pada akhir sak menggunakan qaf. Dalam mengemas, kedua-dua bunyi e pepet tidak ditulis dengan huruf vokal. Dalam pembaca, suku kata ca mengikut KT 12. Dalam menyampai, bunyi pai ialah diftong dan mengekalkan kedua-dua huruf vokal.",
+        "examples": [
+          [
+            "me-ma-sak",
+            "مماسق"
+          ],
+          [
+            "me-nge-mas",
+            "مڠمس"
+          ],
+          [
+            "pem-ba-ca",
+            "ڤمباچ"
+          ],
+          [
+            "me-nyam-pai",
+            "مڽمڤاي"
+          ]
+        ]
+      },
+      {
+        "title": "Hukum Hamzah Sekedi",
+        "text": "Ingat se-, ke- dan di-. Jika bentuk ini bertemu kata yang bermula dengan vokal, letakkan hamzah di atas alif. Tulis sin, kaf atau dal di hadapannya. Dalam seorang, orang bermula dengan alif dan wau. Dalam diikat, ikat bermula dengan alif dan ya. Dalam Rumi, kata sendi ke dalam ke arah ditulis terpisah.",
+        "examples": [
+          [
+            "seorang",
+            "سأورڠ"
+          ],
+          [
+            "ke arah",
+            "کأره"
+          ],
+          [
+            "diikat",
+            "دأيکت"
+          ]
+        ]
+      },
+      {
+        "title": "Petikan imbuhan awalan",
+        "text": "Cari tiga perbuatan. Sebut kata dasarnya dahulu, kemudian baca semula dengan awalan. Apakah perbezaan antara sapu dan menyapu?",
+        "examples": [
+          [
+            "Ibu memasak nasi.",
+            "ايبو مماسق ناسي."
+          ],
+          [
+            "Ali menyapu lantai.",
+            "علي مڽاڤو لنتاي."
+          ],
+          [
+            "Kakak mengemas bilik.",
+            "کاکق مڠمس بيليق."
+          ]
+        ]
+      },
+      {
+        "title": "Imbuhan akhiran -an",
+        "text": "Cari huruf akhir kata dasar. Selepas a, gunakan hamzah setara dan nun. Selepas u atau o, gunakan alif dan nun. Bagi contoh lain seperti makan, tambah nun. Dalam makanan, kedua-dua nun perlu ditulis kerana satu milik kata dasar dan satu lagi milik akhiran.",
+        "examples": [
+          [
+            "selepas a",
+            "ءن"
+          ],
+          [
+            "selepas u atau o",
+            "ان"
+          ],
+          [
+            "selepas n",
+            "ن"
+          ],
+          [
+            "paksa → paksaan",
+            "ڤقساءن"
+          ],
+          [
+            "hijau → hijauan",
+            "هيجاوان"
+          ],
+          [
+            "makan → makanan",
+            "ماکنن"
+          ]
+        ]
+      },
+      {
+        "title": "Imbuhan akhiran -i",
+        "text": "Selepas kata dasar berakhir dengan a, u atau o, tulis hamzah setara dan ya bagi akhiran -i. Selepas huruf lain seperti k dalam jejak, tambahkan ya sahaja. Qaf dalam jejak dikekalkan.",
+        "examples": [
+          [
+            "selepas a, u atau o",
+            "ءي"
+          ],
+          [
+            "selepas k",
+            "ي"
+          ],
+          [
+            "serta → sertai",
+            "سرتاءي"
+          ],
+          [
+            "jejak → jejaki",
+            "ججقي"
+          ]
+        ]
+      },
+      {
+        "title": "Akhiran -kan, -nya dan -wan",
+        "text": "Sambungkan akhiran mengikut bentuk huruf terakhir kata dasar. Akhiran -kan menggunakan kaf dan nun, -nya menggunakan satu huruf nya, manakala -wan menggunakan wau dan nun. Ingat bahawa wau tidak menyambung ke kiri.",
+        "examples": [
+          [
+            "kan",
+            "کن"
+          ],
+          [
+            "nya",
+            "ڽ"
+          ],
+          [
+            "wan",
+            "ون"
+          ],
+          [
+            "luaskan",
+            "لواسکن"
+          ],
+          [
+            "rumahnya",
+            "رومهڽ"
+          ],
+          [
+            "sasterawan",
+            "سستراون"
+          ]
+        ]
+      },
+      {
+        "title": "Petikan imbuhan akhiran",
+        "text": "Cari kata dasar bagi makanan dan rumahnya. Baca lagi dan sebut hanya bunyi akhiran bagi kedua-dua kata itu.",
+        "examples": [
+          [
+            "Ini makanan Ali.",
+            "اين ماکنن علي."
+          ],
+          [
+            "Itu rumahnya.",
+            "ايت رومهڽ."
+          ],
+          [
+            "Sertai kami!",
+            "سرتاءي کامي!"
+          ]
+        ]
+      },
+      {
+        "title": "Imbuhan apitan",
+        "text": "Kata dasar berada di antara awalan dengan akhiran. Tulis jalan dalam Jawi dahulu, kemudian letakkan per- di kanan dan -an di kiri. Semak bentuk sambungan dan kaedah akhiran. Cuba ulangi dengan pelajar dan ladang.",
+        "examples": [
+          [
+            "jalan",
+            "جالن"
+          ],
+          [
+            "perjalanan",
+            "ڤرجالنن"
+          ],
+          [
+            "pelajar",
+            "ڤلاجر"
+          ],
+          [
+            "mempelajari",
+            "ممڤلاجري"
+          ],
+          [
+            "ladang",
+            "لادڠ"
+          ],
+          [
+            "peladangan",
+            "ڤلادڠن"
+          ]
+        ]
+      },
+      {
+        "title": "Petikan imbuhan apitan",
+        "text": "Baca kedua-dua ayat. Cari perkataan yang mempunyai imbuhan pada kedua-dua belah kata dasar. Cuba bina satu lagi ayat dengan perkataan perjalanan.",
+        "examples": [
+          [
+            "Perjalanan itu jauh.",
+            "ڤرجالنن ايت جاءوه."
+          ],
+          [
+            "Kami mempelajari Jawi.",
+            "کامي ممڤلاجري جاوي."
+          ]
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Apakah kata dasar bagi bersukan?",
+        "answer": 1,
+        "options": [
+          "bukan",
+          "sukan",
+          "ber"
+        ],
+        "why": "Awalan ber- hadir sebelum sukan."
+      },
+      {
+        "q": "Apakah bentuk sapu selepas menerima awalan meN-?",
+        "answer": 2,
+        "options": [
+          "mensapu",
+          "mengapu",
+          "menyapu"
+        ],
+        "why": "Dalam contoh ini, s berubah menjadi ny."
+      },
+      {
+        "q": "Di manakah hamzah dalam seorang?",
+        "answer": 0,
+        "options": [
+          "Di atas alif",
+          "Di bawah sin",
+          "Selepas nga"
+        ],
+        "why": "Awalan se- bertemu orang yang bermula dengan vokal."
+      },
+      {
+        "q": "Pilih ejaan makanan.",
+        "answer": 1,
+        "options": [
+          "ماکن",
+          "ماکنن",
+          "مماسق"
+        ],
+        "why": "Tambah satu nun selepas nun pada akhir makan."
+      },
+      {
+        "q": "Apakah akhiran dalam rumahnya?",
+        "answer": 2,
+        "options": [
+          "کن",
+          "ون",
+          "ڽ"
+        ],
+        "why": "Akhiran -nya diwakili satu huruf nya."
+      },
+      {
+        "q": "Pilih perkataan yang berapitan.",
+        "answer": 0,
+        "options": [
+          "perjalanan",
+          "bersukan",
+          "makanan"
+        ],
+        "why": "Per- dan -an mengapit kata dasar jalan."
+      },
+      {
+        "q": "Pilih akhiran -i untuk kata dasar serta.",
+        "answer": 1,
+        "options": [
+          "ءن",
+          "ءي",
+          "ان"
+        ],
+        "why": "Kata dasar berakhir dengan a, jadi tambah hamzah dan ya."
+      }
+    ],
+    "pairs": [
+      [
+        "bersukan",
+        "برسوکن"
+      ],
+      [
+        "terjumpa",
+        "ترجومڤا"
+      ],
+      [
+        "memasak",
+        "مماسق"
+      ],
+      [
+        "mengemas",
+        "مڠمس"
+      ],
+      [
+        "pembaca",
+        "ڤمباچ"
+      ],
+      [
+        "penggabung",
+        "ڤڠݢابوڠ"
+      ],
+      [
+        "menyampai",
+        "مڽمڤاي"
+      ],
+      [
+        "seorang",
+        "سأورڠ"
+      ],
+      [
+        "diikat",
+        "دأيکت"
+      ],
+      [
+        "paksaan",
+        "ڤقساءن"
+      ],
+      [
+        "makanan",
+        "ماکنن"
+      ],
+      [
+        "sertai",
+        "سرتاءي"
+      ],
+      [
+        "jejaki",
+        "ججقي"
+      ],
+      [
+        "luaskan",
+        "لواسکن"
+      ],
+      [
+        "rumahnya",
+        "رومهڽ"
+      ],
+      [
+        "sasterawan",
+        "سستراون"
+      ],
+      [
+        "perjalanan",
+        "ڤرجالنن"
+      ],
+      [
+        "mempelajari",
+        "ممڤلاجري"
+      ],
+      [
+        "peladangan",
+        "ڤلادڠن"
+      ]
+    ]
+  }
+]
