@@ -265,6 +265,7 @@ export function Welcome({ enter, ready, google, account, note, go, naming, step,
           <button className="link" onClick={() => go("panduan")}>
             Lihat cara guna dahulu
           </button>
+          <a className="fine privasi" href="/privasi">Dasar privasi</a>
           {status}
         </section>
       </div>

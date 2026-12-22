@@ -6,7 +6,7 @@ const files = fs
       fs.statSync("dist/" + f).isFile() &&
       !f.endsWith(".pdf") &&
       !f.endsWith(".woff") &&
-      !["_headers", "_redirects", "netlify.toml", "BACA-SAYA.txt", "robots.txt", "sitemap.xml", "404.html"].includes(f) && // tidak perlu disimpan; 404 membatalkan pemasangan
+      !["_headers", "_redirects", "netlify.toml", "BACA-SAYA.txt", "robots.txt", "sitemap.xml", "404.html", "privasi.html"].includes(f) && // tidak perlu disimpan; 404 membatalkan pemasangan
       f !== "sw.js" &&
       !f.startsWith("g/"), // arked disimpan apabila dimainkan, bukan semasa pemasangan
   )
@@ -15,7 +15,7 @@ const files = fs
 const book = ["awal", "akhir"].flatMap((f) => JSON.parse(fs.readFileSync("src/" + f + ".json")));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const site = "https://jawiz.netlify.app";
-const pages = ["/", "/bab", "/permainan", "/lembaran", "/video", "/panduan", ...["belajar", "akaun", "pasang", "soalan"].map((x) => "/panduan/" + x), ...book.map((b) => "/bab/" + b.id + "-" + slug(b.title))];
+const pages = ["/", "/bab", "/permainan", "/lembaran", "/video", "/panduan", "/privasi", ...["belajar", "akaun", "pasang", "soalan"].map((x) => "/panduan/" + x), ...book.map((b) => "/bab/" + b.id + "-" + slug(b.title))];
 fs.writeFileSync(
   "dist/sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + pages.map((p) => "<url><loc>" + site + p + "</loc></url>").join("") + "</urlset>\n",
@@ -35,6 +35,7 @@ self.onfetch=e=>{
  if(u.origin!==location.origin||req.method!=='GET'||u.pathname.startsWith('/.netlify'))return
  if(u.pathname.startsWith('/g/')){ // arked: kunci tanpa ?bab, boleh dimain semula di luar talian
  e.respondWith(caches.match(u.pathname,{ignoreVary:true}).then(hit=>hit||fetch(req).then(res=>keep(u.pathname,res))));return}
+ if(u.pathname.startsWith('/privasi'))return // halaman statik, bukan sebahagian aplikasi
  if(req.mode==='navigate'&&!u.pathname.endsWith('.pdf')){if(!u.search)e.respondWith(fresh(req,'/index.html'));return}
  if(u.search)return
  if(u.pathname==='/config.js'){e.respondWith(fresh(req,'/config.js'));return}

@@ -279,6 +279,13 @@ nav button {
 .pilih .fine {
   margin: -2px 0 6px;
 }
+.welcome .privasi {
+  display: block;
+  width: fit-content;
+  margin: 6px auto 0;
+  padding: 10px 14px;
+  color: #6b5b8a;
+}
 .google {
   gap: 12px;
   width: 100%;
