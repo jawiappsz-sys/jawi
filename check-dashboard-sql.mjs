@@ -31,12 +31,12 @@ const baca = [["jawiz_dash_ringkasan", 14], ["jawiz_dash_peserta"], ["jawiz_dash
 const tulis = [["jawiz_dash_tambah_cikgu", "x@example.com"], ["jawiz_dash_buang_cikgu", "x@example.com"], ["jawiz_dash_padam_peserta", id(4)]];
 await db.query("insert into jawiz_dalaman.cikgu(emel) values('palsu@example.com')"); // e-mel belum disahkan
 for (const [f, ...a] of [...baca, ...tulis]) {
-  await assert.rejects(call(0, f, ...a), /permission denied for function/);
+  await assert.rejects(call(0, f, ...a), /permission denied for function|Akses cikgu/);
   for (const n of [2, 3, 5]) await assert.rejects(call(n, f, ...a), /Akses cikgu/);
 }
 await assert.rejects(as(0, "select jawiz_dash_saya()"), /permission denied/);
 assert.deepEqual(await call(3, "jawiz_dash_saya"), { cikgu: false });
-for (const t of ["cikgu", "log_masuk", "log_cikgu", "orang"]) await assert.rejects(as(1, "select * from jawiz_dalaman." + t), /permission denied/);
+for (const t of ["cikgu", "log_masuk", "log_cikgu", "orang", "tetapan"]) await assert.rejects(as(1, "select * from jawiz_dalaman." + t), /permission denied/);
 console.log("1. Pelawat dan peserta biasa ditolak di semua laporan");
 
 assert.deepEqual(await call(1, "jawiz_dash_saya"), { cikgu: true, utama: true, emel: "utama@example.com" }); await call(1, "jawiz_dash_saya");
@@ -64,4 +64,13 @@ assert.deepEqual((await call(1, "jawiz_dash_cikgu")).catatan.map((x) => x.tindak
 console.log("3. Cikgu utama, cikgu biasa dan catatan tindakan");
 await db.exec("alter table jawiz_dalaman.log_masuk rename to rosak"); await db.query("insert into auth.sessions(user_id) values($1)", [id(3)]);
 console.log("4. Log masuk tetap berjaya walaupun catatan gagal");
+
+// Suis dashboard terbuka: lima laporan baca sahaja, selebihnya kekal tertutup
+await db.exec("update jawiz_dalaman.tetapan set terbuka=true"); for (const f of ["supabase-dashboard.sql", "supabase.sql"]) await db.exec(fs.readFileSync(f, "utf8"));
+for (const n of [0, 3]) for (const [f, ...a] of baca.slice(0, 5)) assert(await call(n, f, ...a), f);
+for (const [f, ...a] of [...baca.slice(5), ...tulis]) { await assert.rejects(call(0, f, ...a), /permission denied for function/); await assert.rejects(call(3, f, ...a), /Akses cikgu/); }
+for (const t of ["public.jawiz_peserta", "public.jawiz_progress", "public.jawiz_sejarah", "jawiz_dalaman.orang", "jawiz_dalaman.tetapan"]) await assert.rejects(as(0, "select * from " + t), /permission denied/);
+await assert.rejects(as(0, "update jawiz_dalaman.tetapan set terbuka=true"), /permission denied/);
+await db.exec("update jawiz_dalaman.tetapan set terbuka=false"); for (const [f, ...a] of baca.slice(0, 5)) await assert.rejects(call(0, f, ...a), /Akses cikgu/);
+console.log("5. Suis terbuka: pelawat hanya membaca laporan; suis mati menutup semula");
 process.exit(0);

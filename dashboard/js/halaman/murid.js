@@ -44,7 +44,7 @@ export default {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob(["\ufeff" + baris.map((b) => b.map(sel).join(",")).join("\r\n")], { type: "text/csv" }));
         a.download = (ctx.contoh ? "contoh-" : "") + "murid-jawiz.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e3);
-        ctx.api("catat_eksport").catch(() => {}); pesan(l.length + " murid dimuat turun");
+        pesan(l.length + " murid dimuat turun");
       }
     });
   },

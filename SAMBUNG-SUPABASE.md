@@ -35,10 +35,9 @@ Supabase → **SQL Editor**:
 ## Dashboard cikgu
 
 1. Jalankan supabase-dashboard.sql selepas supabase.sql.
-2. Tambah cikgu utama pertama: `insert into jawiz_dalaman.cikgu(emel, utama) values ('emel-cikgu', true) on conflict (emel) do update set utama = true;`
-3. Tambah alamat dashboard dalam **Redirect URLs** dan Authorized JavaScript origins di Google.
+2. Buka laporan tanpa log masuk: `update jawiz_dalaman.tetapan set terbuka = true;` Tutup semula: `set terbuka = false`.
 
-Cikgu lain ditambah dari halaman Cikgu dalam dashboard. Cikgu biasa hanya melihat laporan. Cikgu utama juga boleh menambah atau membuang cikgu dan memadam murid.
+Apabila terbuka, sesiapa yang mempunyai pautan boleh membaca nama, e-mel dan kemajuan murid. Dashboard hanya membaca. Padam murid dibuat di **Authentication → Users** dalam Supabase. Log masuk Google hanya untuk aplikasi murid.
 
 ## Alamat laman berubah?
 

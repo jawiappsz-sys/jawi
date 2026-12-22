@@ -1,4 +1,4 @@
-/* Rangka: kepala, menu sisi (komputer), menu bawah (telefon), pintu masuk */
+/* Rangka: kepala, menu sisi (komputer), menu bawah (telefon) */
 .langkau { position: fixed; top: -80px; left: 12px; z-index: 50; padding: 12px 18px; border-radius: 14px; background: #fff; }
 .langkau:focus { top: 12px; }
 header { display: flex; align-items: center; gap: 14px; width: min(94%, 1680px); margin: auto; padding: 14px 0; }
@@ -22,13 +22,7 @@ nav a[aria-current] { background: linear-gradient(#d3ff78, #a9e83a); color: #264
   nav a { flex: none; display: flex; gap: 12px; padding: 13px 15px; font-size: 17px; }
   nav a:hover:not([aria-current]) { background: #ffffff14; color: #fff; }
 }
-.tunggu, .pintu { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; color: #fff; }
-.pintu { grid-template-columns: min(92vw, 430px); padding: 90px 0 30px; }
-.pintu .panel { width: 100%; display: grid; justify-items: center; gap: 14px; padding: 0 26px 26px; text-align: center; }
-.pintu .maskot { margin: -74px 0 -8px; }
-.pintu h1 { color: var(--tua); text-shadow: none; font-size: 28px; }
-.pintu p { color: var(--lembut); overflow-wrap: anywhere; }
-.pintu .belum { padding: 13px 16px; border-radius: 16px; background: #fff1bd; color: #6b4205; }
+.tunggu { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; color: #fff; }
 #pesan { position: fixed; z-index: 60; left: 50%; bottom: 108px; translate: -50% 30px; max-width: 92vw; padding: 13px 20px; border-radius: 18px; background: #1d0748; border: 2px solid #8f63e8; color: #fff; text-align: center; opacity: 0; pointer-events: none; transition: .2s; overflow-wrap: anywhere; }
 #pesan.ada { opacity: 1; translate: -50% 0; }
 .rangka-muat { display: grid; gap: 18px; }

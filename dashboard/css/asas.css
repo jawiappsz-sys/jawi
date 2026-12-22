@@ -27,12 +27,11 @@ button, a { -webkit-appearance: none; appearance: none; border: 0; background: n
 button:disabled { opacity: .55; cursor: default; }
 :focus-visible { outline: 3px solid #ffb800; outline-offset: 3px; }
 main:focus { outline: none; }
-.hijau, .lembut, .bahaya, .google { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 9px 20px; border-radius: 18px; font-weight: 900; }
+.hijau, .lembut, .bahaya { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 9px 20px; border-radius: 18px; font-weight: 900; }
 .hijau { background: linear-gradient(#d3ff78, #a9e83a); color: #264703; font: 600 18px var(--tajuk); box-shadow: 0 5px #67ac15, inset 0 3px #e4ff9a; }
 .lembut { background: #f0eaff; color: #5320b8; box-shadow: 0 3px #d5c5f7; }
 .bahaya { background: #ffe6df; color: #a12f1c; box-shadow: 0 3px #f3c3b7; }
-.google { width: 100%; min-height: 56px; font-size: 18px; background: #fff; color: #1f1f1f; border: 2px solid #cbb8ee; box-shadow: 0 5px #dccdf8; }
 .lebar { width: 100%; }
-:is(.hijau, .lembut, .bahaya, .google, .bulat):enabled:active { transform: translateY(3px); box-shadow: none; }
+:is(.hijau, .lembut, .bahaya, .bulat):enabled:active { transform: translateY(3px); box-shadow: none; }
 @media (hover: hover) { button:enabled:hover { filter: brightness(1.05); } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

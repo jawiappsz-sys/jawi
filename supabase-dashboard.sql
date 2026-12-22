@@ -1,5 +1,7 @@
 -- JawiZ: akses dan laporan untuk dashboard cikgu. Jalankan selepas supabase.sql. Selamat dijalankan berulang kali.
--- Hanya e-mel dalam jawiz_dalaman.cikgu boleh membaca laporan. Cikgu utama juga boleh menambah cikgu dan memadam peserta.
+-- Laporan boleh dibaca tanpa log masuk hanya apabila suis ini dihidupkan (asalnya mati):
+--   update jawiz_dalaman.tetapan set terbuka=true;    -- tutup semula: set terbuka=false
+-- Apabila suis mati, hanya e-mel dalam jawiz_dalaman.cikgu boleh membaca laporan. Cikgu utama juga boleh menambah cikgu dan memadam peserta.
 -- Cikgu pertama ditambah sekali melalui SQL Editor:
 --   insert into jawiz_dalaman.cikgu(emel,utama) values('nama@contoh.com',true);
 
@@ -73,12 +75,22 @@ begin
  return jsonb_build_object('cikgu',true,'utama',v.utama,'emel',v.emel);
 end $$;
 
+-- SUIS DASHBOARD TERBUKA: untuk lima laporan baca sahaja. Tambah cikgu dan padam murid tetap perlu cikgu utama.
+create table if not exists jawiz_dalaman.tetapan (satu boolean primary key default true check (satu), terbuka boolean not null default false);
+insert into jawiz_dalaman.tetapan default values on conflict do nothing;
+alter table jawiz_dalaman.tetapan enable row level security;
+create or replace function jawiz_dalaman.semak_baca() returns void
+language plpgsql stable security definer set search_path='' as $$
+begin
+ if not coalesce((select terbuka from jawiz_dalaman.tetapan),false) then perform jawiz_dalaman.semak(); end if;
+end $$;
+
 -- RINGKASAN: murid sahaja, hari mengikut waktu Malaysia -------------------
 create or replace function public.jawiz_dash_ringkasan(p_hari int default 14) returns jsonb
 language plpgsql stable security definer set search_path='' as $$
 declare z text := 'Asia/Kuala_Lumpur'; h date := (now() at time zone 'Asia/Kuala_Lumpur')::date; n int := least(greatest(coalesce(p_hari,14),7),90); mula timestamptz; r jsonb;
 begin
- perform jawiz_dalaman.semak();
+ perform jawiz_dalaman.semak_baca();
  mula := (h-n+1)::timestamp at time zone z;
  with m as (select * from jawiz_dalaman.orang where not cikgu),
  s as (select x.* from public.jawiz_sejarah x join m on m.id=x.owner where x.masa>=mula),
@@ -103,7 +115,7 @@ end $$;
 create or replace function public.jawiz_dash_peserta() returns jsonb
 language plpgsql stable security definer set search_path='' as $$
 begin
- perform jawiz_dalaman.semak();
+ perform jawiz_dalaman.semak_baca();
  return (with g as (select owner, count(*) filter (where activity ~ '^baca[0-9]') topik, coalesce(sum(jawiz_dalaman.nombor(value,'stars',3)),0)::int bintang,
    count(*) filter (where activity ~ '^kuiz[0-9]' and jawiz_dalaman.nombor(value,'stars',3)=3) pelekat from public.jawiz_progress group by 1),
   s as (select owner, count(*) filter (where jenis='main') main, count(*) filter (where jenis='kuiz') kuiz,
@@ -118,7 +130,7 @@ end $$;
 create or replace function public.jawiz_dash_seorang(p_id uuid) returns jsonb
 language plpgsql stable security definer set search_path='' as $$
 begin
- perform jawiz_dalaman.semak();
+ perform jawiz_dalaman.semak_baca();
  return (select jsonb_build_object('id',o.id,'nama',o.nama,'watak',o.watak,'emel',o.emel,'cikgu',o.cikgu,'daftar',o.daftar,'aktif',o.aktif,
   'kemajuan',(select coalesce(jsonb_object_agg(activity,value),'{}'::jsonb) from public.jawiz_progress where owner=o.id),
   'sejarah',(select coalesce(jsonb_agg(to_jsonb(x)-'owner'),'[]'::jsonb) from (select * from public.jawiz_sejarah where owner=o.id order by masa desc,id desc limit 60) x),
@@ -130,7 +142,7 @@ end $$;
 create or replace function public.jawiz_dash_aktiviti(p_cikgu boolean default false, p_jenis text default null, p_bab int default null, p_masa timestamptz default null, p_id bigint default null) returns jsonb
 language plpgsql stable security definer set search_path='' as $$
 begin
- perform jawiz_dalaman.semak();
+ perform jawiz_dalaman.semak_baca();
  return (select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (
   select s.id,s.owner,o.nama,o.watak,s.jenis,s.bab,s.topik,s.aktiviti,s.betul,s.jumlah,s.bintang,s.cubaan,s.masa
   from public.jawiz_sejarah s join jawiz_dalaman.orang o on o.id=s.owner
@@ -141,7 +153,7 @@ end $$;
 create or replace function public.jawiz_dash_masuk(p_id bigint default null) returns jsonb
 language plpgsql stable security definer set search_path='' as $$
 begin
- perform jawiz_dalaman.semak();
+ perform jawiz_dalaman.semak_baca();
  return (select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (
   select l.id,l.owner,o.nama,o.watak,o.emel,o.cikgu,l.peranti,l.masa from jawiz_dalaman.log_masuk l join jawiz_dalaman.orang o on o.id=l.owner
   where p_id is null or l.id<p_id order by l.id desc limit 50) x);
@@ -192,5 +204,8 @@ do $$ declare f regprocedure; begin
   execute format('grant execute on function %s to authenticated',f);
  end loop;
 end $$;
+-- Lima laporan baca boleh dipanggil tanpa akaun; semak_baca() menolak apabila suis mati
+grant execute on function public.jawiz_dash_ringkasan(int), public.jawiz_dash_peserta(), public.jawiz_dash_seorang(uuid),
+ public.jawiz_dash_aktiviti(boolean,text,int,timestamptz,bigint), public.jawiz_dash_masuk(bigint) to anon;
 revoke all on all tables in schema jawiz_dalaman from public, anon, authenticated;
 revoke execute on all functions in schema jawiz_dalaman from public, anon, authenticated;

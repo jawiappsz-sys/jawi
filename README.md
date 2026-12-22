@@ -19,7 +19,7 @@ Ikut SAMBUNG-SUPABASE.md. Tiada mod ibu bapa, guru atau kod kelas. Butang Google
 
 ## Dashboard cikgu
 
-Folder dashboard/ ialah laman berasingan (jawiz-dashboard.netlify.app) tanpa langkah binaan. Hanya folder itu diterbitkan ke laman tersebut. js/app.js: log masuk, menu dan laluan. js/halaman/: satu fail bagi setiap halaman. js/api.js: panggilan Supabase. js/contoh.js: data rekaan untuk mod contoh (/contoh). css/pc.css: susunan jadual pada PC. Semua laporan datang daripada fungsi jawiz_dash_* dalam supabase-dashboard.sql, yang menolak sesiapa yang bukan cikgu berdaftar. Selepas mengubah bab atau public/config.js, jalankan npm run dashboard. Pratonton: npm run serve:dashboard. Ujian: npm run test:dashboard semasa pratonton berjalan.
+Folder dashboard/ ialah laman berasingan (jawiz-dashboard.netlify.app) tanpa langkah binaan. Hanya folder itu diterbitkan ke laman tersebut. Tiada log masuk; akses dikawal oleh suis jawiz_dalaman.tetapan. js/app.js: menu dan laluan. js/halaman/: satu fail bagi setiap halaman. js/api.js: panggilan Supabase. js/contoh.js: data rekaan untuk mod contoh (/contoh). css/pc.css: susunan jadual pada PC. Semua laporan datang daripada fungsi jawiz_dash_* dalam supabase-dashboard.sql, yang menolak pelawat apabila suis mati. Selepas mengubah bab atau public/config.js, jalankan npm run dashboard. Pratonton: npm run serve:dashboard. Ujian: npm run test:dashboard semasa pratonton berjalan.
 
 ## Ujian
 

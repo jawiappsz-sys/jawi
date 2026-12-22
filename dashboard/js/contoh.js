@@ -38,9 +38,6 @@ nama.forEach((n) => tambah(n, false, n.toLowerCase() + "@example.com"));
 tambah("Cikgu Ila", true, "cikgu.ila@example.com"); orang.at(-1).watak = 1; tambah("Cikgu Amir", true, "cikgu.amir@example.com");
 sejarah = sejarah.sort((a, b) => a.masa - b.masa).map((x, i) => ({ ...x, id: i + 1, masa: iso(x.masa) })).reverse();
 masuk = masuk.sort((a, b) => a.masa - b.masa).map((x, i) => ({ ...x, id: i + 1, masa: iso(x.masa) })).reverse();
-let senaraiCikgu = [{ emel: "cikgu.ila@example.com", utama: true, ditambah: iso(kini - 34 * HARI) }, { emel: "cikgu.amir@example.com", utama: false, ditambah: iso(kini - 20 * HARI) }];
-let catatan = [["cikgu.ila@example.com", "buka", null, 4], ["cikgu.amir@example.com", "eksport", null, 190], ["cikgu.amir@example.com", "buka", null, 192], ["cikgu.ila@example.com", "buka", null, 1500], ["cikgu.ila@example.com", "tambah_cikgu", "cikgu.amir@example.com", 28800]].map(([emel, tindakan, butiran, m]) => ({ id: ++no, emel, tindakan, butiran, masa: iso(kini - m * 6e4) }));
-const catat = (tindakan, butiran) => catatan.unshift({ id: ++no, emel: "cikgu.ila@example.com", tindakan, butiran, masa: iso(Date.now()) });
 const siapa = (id) => orang.find((o) => o.id === id);
 const purata = (l) => { const q = l.filter((x) => x.jenis === "kuiz"); return q.length ? Math.round((100 * q.reduce((n, x) => n + x.betul, 0)) / q.reduce((n, x) => n + x.jumlah, 0)) : null; };
 const kira = (l, j) => l.filter((x) => x.jenis === j).length;
@@ -56,10 +53,5 @@ const fungsi = {
   seorang: ({ p_id }) => { const o = siapa(p_id); return o ? { ...o, sejarah: sejarah.filter((x) => x.owner === p_id).slice(0, 60), masuk: masuk.filter((x) => x.owner === p_id).slice(0, 20) } : null; },
   aktiviti: ({ p_cikgu = false, p_jenis, p_bab, p_id }) => sejarah.filter((x) => siapa(x.owner)?.cikgu === p_cikgu && (!p_jenis || x.jenis === p_jenis) && (!p_bab || x.bab === p_bab) && (!p_id || x.id < p_id)).slice(0, 50).map((x) => ({ ...x, nama: siapa(x.owner).nama, watak: siapa(x.owner).watak })),
   masuk: ({ p_id } = {}) => masuk.filter((x) => siapa(x.owner) && (!p_id || x.id < p_id)).slice(0, 50).map((x) => { const { nama, watak, emel, cikgu } = siapa(x.owner); return { ...x, nama, watak, emel, cikgu }; }),
-  cikgu: () => ({ senarai: senaraiCikgu.map((c) => { const o = orang.find((x) => x.emel === c.emel); return { ...c, nama: o?.nama, watak: o?.watak, id: o?.id, buka_akhir: catatan.find((x) => x.emel === c.emel && x.tindakan === "buka")?.masa || null }; }), catatan }),
-  tambah_cikgu: ({ p_emel }) => { senaraiCikgu.push({ emel: p_emel.toLowerCase(), utama: false, ditambah: iso(Date.now()) }); catat("tambah_cikgu", p_emel.toLowerCase()); },
-  buang_cikgu: ({ p_emel }) => { senaraiCikgu = senaraiCikgu.filter((c) => c.utama || c.emel !== p_emel); catat("buang_cikgu", p_emel); },
-  padam_peserta: ({ p_id }) => { catat("padam_peserta", siapa(p_id).nama); orang = orang.filter((o) => o.id !== p_id); },
-  catat_eksport: () => catat("eksport"),
 };
 export const jawab = async (nama, args) => structuredClone(fungsi[nama](args) ?? null);

@@ -49,12 +49,3 @@ export function pesan(t) {
   clearTimeout(undur);
   undur = setTimeout(() => (el.className = ""), 3600);
 }
-// Kotak pengesahan. Memulangkan true jika disahkan.
-export function sahkan(tajuk, ayat, butang) {
-  const d = document.createElement("dialog");
-  d.className = "kotak";
-  d.innerHTML = html`<img src="/gambar/pose2.webp" width="96" alt=""><h2>${tajuk}</h2><p>${ayat}</p><form method="dialog"><button class="bahaya lebar" value="ya">${butang}</button><button class="lembut lebar" value="" autofocus>Batal</button></form>`;
-  document.body.append(d);
-  d.showModal();
-  return new Promise((ok) => d.addEventListener("close", () => (d.remove(), ok(d.returnValue === "ya"))));
-}

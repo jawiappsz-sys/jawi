@@ -26,9 +26,4 @@ export const barisAktiviti = (x, orang = true) => {
     <div class="hujung">${x.jumlah ? html`<b>${x.betul}/${x.jumlah}</b>` : ""}${x.bintang != null ? bintang(x.bintang) : ""}</div></li>`;
 };
 export const senaraiHari = (list, baris, luas) => ikutHari(list).map(([h, isi]) => html`<h3 class="hari">${h}</h3><ul class="senarai ${luas ? "luas" : ""}">${isi.map(baris)}</ul>`);
-const tindakan = { buka: ["mata", "Membuka dashboard"], eksport: ["turun", "Memuat turun senarai murid"], tambah_cikgu: ["tambah", "Menambah cikgu"], buang_cikgu: ["buang", "Membuang akses cikgu"], padam_peserta: ["buang", "Memadam peserta"] };
-export const barisCatatan = (x) => {
-  const [ik, t] = tindakan[x.tindakan] || ["aktiviti", x.tindakan];
-  return html`<li class="baris"><span class="bulat jenis">${ikon(ik)}</span><div class="isi"><b class="nama">${x.emel}</b><span>${t}${x.butiran ? html`: <b>${x.butiran}</b>` : ""}</span><small>${jam(x.masa)}</small></div></li>`;
-};
 export const pilihan = (nama, senarai, kini) => html`<div class="cip" role="group" aria-label="${nama}">${senarai.map(([k, t]) => html`<button data-${nama}="${k}" aria-pressed="${String(k) === String(kini)}">${t}</button>`)}</div>`;

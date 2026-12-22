@@ -1,4 +1,4 @@
-/* Panel, kad angka, senarai, jadual murid dan borang */
+/* Panel, kad angka, senarai, dan jadual murid */
 .panel { padding: 20px; border-radius: 28px; background: #fff; box-shadow: 0 7px #cbafff, 0 0 40px #9b5bff59; }
 .panel > h2, .kepala { margin-bottom: 14px; }
 .kepala, .atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
@@ -71,9 +71,6 @@ a.nama { text-decoration: underline; text-decoration-color: #cbb8ee; text-underl
 .bab-grid li { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; background: #f7f3ff; } .bab-grid div { flex: 1; min-width: 0; display: grid; gap: 3px; } .bab-grid small, .bab-senarai small { color: #7043b7; } .bab-grid span:not(.bar) { font-size: 13.5px; color: var(--lembut); } .bab-grid .bar { background: #e2d5fa; } .bab-grid strong { font: 600 18px var(--tajuk); } .belum:is(li) img { filter: grayscale(1); opacity: .5; }
 .bab-senarai li { display: grid; grid-template-columns: 54px repeat(4, 1fr); gap: 8px 12px; align-items: center; padding: 14px 0; border-top: 2px solid #f1eafd; } .bab-senarai li:first-child { border: 0; padding-top: 0; } .bab-senarai .siapa { grid-column: 2 / -1; } .bab-senarai .n { grid-row: 2; } .bab-senarai .n:nth-of-type(1) { grid-column: 1 / 3; } .purata { grid-column: 1 / -1; display: grid; gap: 5px; } .purata span:first-child { color: var(--lembut); font-size: 14.5px; } .purata b { color: var(--tua); }
 @media (min-width: 900px) { .bab-senarai li { grid-template-columns: 54px minmax(0, 2fr) repeat(4, 62px) minmax(150px, 1fr); } .bab-senarai :is(.siapa, .n, .n:nth-of-type(1), .purata) { grid-column: auto; grid-row: auto; } }
-.borang { display: grid; gap: 14px; } .borang label { display: grid; gap: 6px; font-weight: 900; } .borang input { min-height: 52px; padding: 10px 16px; border: 2px solid var(--garis); border-radius: 17px; background: #f7f3ff; }
-.kecil { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #ffe6df; color: #a12f1c; }
-.kotak { width: min(92vw, 400px); padding: 24px; border: 0; border-radius: 28px; text-align: center; color: var(--tua); box-shadow: 0 8px #cbafff; } .kotak::backdrop { background: #12023bcc; } .kotak p { margin: 10px 0 18px; color: var(--lembut); overflow-wrap: anywhere; } .kotak form { display: grid; gap: 11px; }
 .pc { display: none !important; }
 .kepala-jadual button { min-height: 40px; border-radius: 12px; font-size: 14px; font-weight: 800; } .kepala-jadual button:nth-of-type(-n+2) { justify-self: start; padding: 0 10px; margin-left: -10px; } .kepala-jadual button:hover { background: #f0eaff; } .kepala-jadual button[aria-pressed="true"] { color: var(--ungu); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .tarikh { font-size: 14.5px; color: var(--lembut); white-space: nowrap; }
