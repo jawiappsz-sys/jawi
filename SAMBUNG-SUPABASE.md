@@ -32,6 +32,14 @@ Supabase → **SQL Editor**:
 - `select * from jawiz_dalaman.laporan_peserta;` senarai peserta, e-mel, bintang, pelekat dan purata kuiz
 - `select * from jawiz_dalaman.laporan_bab;` bab yang paling banyak dimain dan purata kuiznya
 
+## Dashboard cikgu
+
+1. Jalankan supabase-dashboard.sql selepas supabase.sql.
+2. Tambah cikgu utama pertama: `insert into jawiz_dalaman.cikgu(emel, utama) values ('emel-cikgu', true) on conflict (emel) do update set utama = true;`
+3. Tambah alamat dashboard dalam **Redirect URLs** dan Authorized JavaScript origins di Google.
+
+Cikgu lain ditambah dari halaman Cikgu dalam dashboard. Cikgu biasa hanya melihat laporan. Cikgu utama juga boleh menambah atau membuang cikgu dan memadam murid.
+
 ## Alamat laman berubah?
 
 Kemas kini **Authentication → URL Configuration** (Site URL dan Redirect URLs) serta Authorized JavaScript origins di Google.

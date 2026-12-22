@@ -9,6 +9,9 @@
     "build": "node arked.mjs && vite build && node sw.mjs",
     "test:sql": "node check-sql.mjs",
     "test:akaun": "node check-akaun.mjs",
+    "test:dashboard": "node check-dashboard-sql.mjs && node check-dashboard.mjs",
+    "dashboard": "node dashboard-data.mjs",
+    "serve:dashboard": "node layan.mjs dashboard 4615",
     "serve": "node layan.mjs dist 4612",
     "gambar": "node gambar-panduan.mjs"
   },

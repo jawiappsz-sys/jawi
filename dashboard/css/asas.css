@@ -1,0 +1,38 @@
+/* Asas: huruf, warna dan latar galaksi yang sama dengan aplikasi JawiZ */
+@font-face { font-family: Fredoka; font-weight: 600; font-display: swap; src: url(/fon/fredoka-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Fredoka; font-weight: 700; font-display: swap; src: url(/fon/fredoka-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 200 1000; font-display: swap; src: url(/fon/nunito-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "Noto Naskh Arabic"; font-weight: 600; font-display: swap; src: url(/fon/noto-naskh-arabic-arabic-600-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+:root {
+  --ungu: #682add; --tua: #321958; --lembut: #64547c; --limau: #c3fa56; --garis: #e6dbfb;
+  --baca: #7a3ff0; --main: #e07a12; --kuiz: #0e93b5;
+  --tajuk: Fredoka, "Noto Naskh Arabic", sans-serif;
+  font-family: Nunito, "Noto Naskh Arabic", sans-serif; font-weight: 700; color: var(--tua);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; min-height: 100dvh; background: #2b0b66; line-height: 1.4; }
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { background: radial-gradient(ellipse 80% 40% at 12% 4%, #8a3dff8c, transparent 70%), radial-gradient(ellipse 70% 38% at 96% 46%, #c03bd866, transparent 70%), radial-gradient(ellipse 90% 40% at 20% 98%, #2f6bff5c, transparent 70%), linear-gradient(#3a1186, #270a5e 55%, #1e0850); }
+body::after { opacity: .6; background-image: radial-gradient(1.6px 1.6px at 22px 34px, #fff, transparent), radial-gradient(1.2px 1.2px at 118px 92px, #ffe9a8, transparent), radial-gradient(2px 2px at 186px 28px, #d9c2ff, transparent), radial-gradient(1.8px 1.8px at 204px 196px, #c3fa56, transparent); background-size: 230px 230px; }
+h1, h2, h3 { font-family: var(--tajuk); font-weight: 600; line-height: 1.12; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: clamp(27px, 4vw, 36px); color: #fff; text-shadow: 0 3px 14px #14023f99; }
+h2 { font-size: 23px; }
+p { margin: 0; }
+i, em { font-style: normal; }
+small { font-weight: 800; }
+ul { list-style: none; margin: 0; padding: 0; }
+img, svg { flex-shrink: 0; }
+button, input, select { font: inherit; color: inherit; }
+button, a { -webkit-appearance: none; appearance: none; border: 0; background: none; padding: 0; color: inherit; text-decoration: none; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #ffb800; outline-offset: 3px; }
+main:focus { outline: none; }
+.hijau, .lembut, .bahaya, .google { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 9px 20px; border-radius: 18px; font-weight: 900; }
+.hijau { background: linear-gradient(#d3ff78, #a9e83a); color: #264703; font: 600 18px var(--tajuk); box-shadow: 0 5px #67ac15, inset 0 3px #e4ff9a; }
+.lembut { background: #f0eaff; color: #5320b8; box-shadow: 0 3px #d5c5f7; }
+.bahaya { background: #ffe6df; color: #a12f1c; box-shadow: 0 3px #f3c3b7; }
+.google { width: 100%; min-height: 56px; font-size: 18px; background: #fff; color: #1f1f1f; border: 2px solid #cbb8ee; box-shadow: 0 5px #dccdf8; }
+.lebar { width: 100%; }
+:is(.hijau, .lembut, .bahaya, .google, .bulat):enabled:active { transform: translateY(3px); box-shadow: none; }
+@media (hover: hover) { button:enabled:hover { filter: brightness(1.05); } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

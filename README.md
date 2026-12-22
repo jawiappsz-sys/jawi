@@ -17,6 +17,10 @@ PWA React + Vite dalam Bahasa Melayu. Gunakan Node 22.12+ dan npm ci, kemudian n
 
 Ikut SAMBUNG-SUPABASE.md. Tiada mod ibu bapa, guru atau kod kelas. Butang Google muncul sendiri apabila Google dihidupkan dalam Supabase; sebelum itu aplikasi berjalan dalam mod tetamu. supabase.sql ialah pangkalan data penuh dan selamat dijalankan semula.
 
+## Dashboard cikgu
+
+Folder dashboard/ ialah laman berasingan (jawiz-dashboard.netlify.app) tanpa langkah binaan. Hanya folder itu diterbitkan ke laman tersebut. js/app.js: log masuk, menu dan laluan. js/halaman/: satu fail bagi setiap halaman. js/api.js: panggilan Supabase. js/contoh.js: data rekaan untuk mod contoh (/contoh). css/pc.css: susunan jadual pada PC. Semua laporan datang daripada fungsi jawiz_dash_* dalam supabase-dashboard.sql, yang menolak sesiapa yang bukan cikgu berdaftar. Selepas mengubah bab atau public/config.js, jalankan npm run dashboard. Pratonton: npm run serve:dashboard. Ujian: npm run test:dashboard semasa pratonton berjalan.
+
 ## Ujian
 
 npm run build, npm run serve, kemudian npm test, npm run test:sql (dasar RLS dalam Postgres setempat) dan npm run test:akaun (log masuk Google, luar talian, dua peranti dan padam akaun dengan API tiruan). npm test menjalankan 16 bahagian serentak. Satu bahagian: node check.mjs kembali. Selepas rupa berubah, jalankan npm run gambar untuk menjana semula gambar panduan, kemudian bina sekali lagi.

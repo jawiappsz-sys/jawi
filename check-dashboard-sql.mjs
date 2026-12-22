@@ -1,0 +1,67 @@
+// Menguji akses dan laporan dashboard dalam Postgres setempat.
+import { PGlite } from "@electric-sql/pglite";
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const db = new PGlite();
+await db.exec(`create role anon; create role authenticated; create schema auth; create schema storage;
+create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz default now(), last_sign_in_at timestamptz);
+create table auth.sessions(id uuid primary key default gen_random_uuid(), user_id uuid references auth.users(id) on delete cascade, user_agent text);
+create table storage.buckets(id text primary key,name text,public boolean,allowed_mime_types text[]);
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.sub',true),'')::uuid $$;
+grant usage on schema auth, public to anon, authenticated;
+alter default privileges in schema public grant execute on functions to anon, authenticated;`);
+for (const f of ["supabase.sql", "supabase-dashboard.sql", "supabase-dashboard.sql", "supabase.sql"]) await db.exec(fs.readFileSync(f, "utf8"));
+const id = (n) => `00000000-0000-0000-0000-00000000000${n}`;
+await db.exec("insert into jawiz_dalaman.cikgu(emel,utama) values('utama@example.com',true)");
+for (const [n, e] of [[1, "Utama@example.com"], [2, "biasa@example.com"], [3, "aina@example.com"], [4, "danish@example.com"]]) await db.query("insert into auth.users(id,email) values($1,$2)", [id(n), e]);
+await db.query("insert into auth.users values($1,'palsu@example.com',null)", [id(5)]);
+const as = async (n, q, a = []) => {
+  await db.query("select set_config('request.sub',$1,false)", [n ? id(n) : ""]);
+  await db.exec("set role " + (n ? "authenticated" : "anon"));
+  try { return (await db.query(q, a)).rows; } finally { await db.exec("reset role"); }
+};
+const call = async (n, f, ...a) => (await as(n, `select ${f}(${a.map((_, i) => "$" + (i + 1))}) r`, a))[0].r;
+const put = (n, k, v) => as(n, "insert into jawiz_progress(owner,activity,value) values($1,$2,$3) on conflict(owner,activity) do update set value=excluded.value", [id(n), k, JSON.stringify(v)]);
+const ua = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36";
+for (const n of [1, 3, 3, 4]) await db.query("insert into auth.sessions(user_id,user_agent) values($1,$2)", [id(n), ua]);
+await put(3, "profile", { name: "Aina", watak: 1 }); await put(3, "baca2-0", true); await put(3, "kuiz2", { mode: "kuiz", hits: 3, total: 6, stars: 1, tries: 1, date: Date.now() });
+await put(4, "bola-jawi22", { mode: "bola-jawi", hits: 9, total: 9, stars: 3, tries: 1, date: Date.now() }); await put(1, "baca1-0", true);
+
+const baca = [["jawiz_dash_ringkasan", 14], ["jawiz_dash_peserta"], ["jawiz_dash_seorang", id(3)], ["jawiz_dash_aktiviti", false], ["jawiz_dash_masuk", null], ["jawiz_dash_cikgu"], ["jawiz_dash_catat_eksport"]];
+const tulis = [["jawiz_dash_tambah_cikgu", "x@example.com"], ["jawiz_dash_buang_cikgu", "x@example.com"], ["jawiz_dash_padam_peserta", id(4)]];
+await db.query("insert into jawiz_dalaman.cikgu(emel) values('palsu@example.com')"); // e-mel belum disahkan
+for (const [f, ...a] of [...baca, ...tulis]) {
+  await assert.rejects(call(0, f, ...a), /permission denied for function/);
+  for (const n of [2, 3, 5]) await assert.rejects(call(n, f, ...a), /Akses cikgu/);
+}
+await assert.rejects(as(0, "select jawiz_dash_saya()"), /permission denied/);
+assert.deepEqual(await call(3, "jawiz_dash_saya"), { cikgu: false });
+for (const t of ["cikgu", "log_masuk", "log_cikgu", "orang"]) await assert.rejects(as(1, "select * from jawiz_dalaman." + t), /permission denied/);
+console.log("1. Pelawat dan peserta biasa ditolak di semua laporan");
+
+assert.deepEqual(await call(1, "jawiz_dash_saya"), { cikgu: true, utama: true, emel: "utama@example.com" }); await call(1, "jawiz_dash_saya");
+await db.exec("delete from jawiz_dalaman.cikgu where emel='palsu@example.com'");
+const r = await call(1, "jawiz_dash_ringkasan", 7);
+assert.deepEqual([r.murid, r.aktif_hari, r.masuk_hari, r.baca, r.main, r.kuiz, r.purata, r.siri.length, r.bab.length], [4, 4, 3, 1, 1, 1, 50, 7, 22]);
+assert.deepEqual([r.siri.at(-1).murid, r.bab[1].purata, r.bab[21].main], [2, 50, 1]);
+const list = await call(1, "jawiz_dash_peserta"), aina = list.find((x) => x.nama === "Aina");
+assert.equal(list.length, 5); assert.deepEqual([aina.topik, aina.bintang, aina.kuiz, aina.purata, aina.masuk], [1, 1, 1, 50, 2]);
+assert.equal(list.filter((x) => x.cikgu).length, 1);
+const satu = await call(1, "jawiz_dash_seorang", id(3)); assert.equal(satu.sejarah.length, 2); assert.equal(satu.masuk[0].peranti, "Android · Chrome"); assert.equal(satu.kemajuan.kuiz2.hits, 3);
+const akt = await call(1, "jawiz_dash_aktiviti", false); assert.equal(akt.length, 3); assert.equal((await call(1, "jawiz_dash_aktiviti", true)).length, 1);
+assert.equal((await call(1, "jawiz_dash_aktiviti", false, "kuiz", 2)).length, 1); assert.equal((await call(1, "jawiz_dash_aktiviti", false, null, null, akt[0].masa, akt[0].id)).length, 2);
+assert.equal((await call(1, "jawiz_dash_masuk", null)).length, 4);
+console.log("2. Angka laporan betul");
+
+await call(1, "jawiz_dash_tambah_cikgu", " Biasa@Example.com "); await assert.rejects(call(1, "jawiz_dash_tambah_cikgu", "bukan emel"), /check constraint/);
+assert.equal((await call(2, "jawiz_dash_saya")).utama, false); await call(2, "jawiz_dash_peserta");
+for (const [f, ...a] of tulis) await assert.rejects(call(2, f, ...a), /Akses cikgu/);
+await call(1, "jawiz_dash_buang_cikgu", "utama@example.com"); assert.equal((await call(1, "jawiz_dash_saya")).cikgu, true);
+await assert.rejects(call(1, "jawiz_dash_padam_peserta", id(1)), /tidak ditemui/);
+await call(1, "jawiz_dash_padam_peserta", id(4)); assert.equal((await call(1, "jawiz_dash_peserta")).length, 4);
+await call(1, "jawiz_dash_buang_cikgu", "biasa@example.com"); await assert.rejects(call(2, "jawiz_dash_peserta"), /Akses cikgu/);
+assert.deepEqual((await call(1, "jawiz_dash_cikgu")).catatan.map((x) => x.tindakan), ["buang_cikgu", "padam_peserta", "tambah_cikgu", "buka"].flatMap((x) => (x === "tambah_cikgu" ? ["buka", x] : [x])));
+console.log("3. Cikgu utama, cikgu biasa dan catatan tindakan");
+await db.exec("alter table jawiz_dalaman.log_masuk rename to rosak"); await db.query("insert into auth.sessions(user_id) values($1)", [id(3)]);
+console.log("4. Log masuk tetap berjaya walaupun catatan gagal");
+process.exit(0);
