@@ -121,7 +121,7 @@
       mus.next += spb; mus.step++;
     }
   }
-  function musicStart() { if (!ac || G.muted || mus.timer) return; mus.next = ac.currentTime + 0.08; mus.timer = setInterval(musTick, 50); }
+  function musicStart() { if (JAWI.muzikLuar || !ac || G.muted || mus.timer) return; mus.next = ac.currentTime + 0.08; mus.timer = setInterval(musTick, 50); }
   function musicStop() { if (mus.timer) { clearInterval(mus.timer); mus.timer = null; } }
 
   /* ---------- alat tinta ---------- */

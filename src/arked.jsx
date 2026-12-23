@@ -1,8 +1,9 @@
 // Kad game bab dan pemain bingkai penuh
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Star } from "lucide-react";
+import { ArrowLeft, Music2, Star } from "lucide-react";
 import { gameBab, arkedNames } from "./arked";
 import { useJaga } from "./jaga";
+import { henti, mainMuzik, muzikHidup, redup, sentuh, tukarMuzik } from "./muzik";
 const Bintang = ({ n = 0 }) => (
   <span className="mini" role="img" aria-label={n + " daripada 3 bintang"}>
     {[1, 2, 3].map((i) => (
@@ -48,6 +49,7 @@ export function ArkedMain({ slug, c, data, finish, back }) {
   const frame = useRef(),
     [playing, play] = useState(false),
     [ready, setReady] = useState(false),
+    [muzik, setMuzik] = useState(muzikHidup),
     now = useRef();
   now.current = finish;
   useJaga(playing);
@@ -56,14 +58,28 @@ export function ArkedMain({ slug, c, data, finish, back }) {
     document.documentElement.classList.add("main-penuh");
     return () => document.documentElement.classList.remove("main-penuh");
   }, []);
+  // Lagu game ini: mula apabila dibuka, berhenti apabila keluar
+  useEffect(() => {
+    mainMuzik(slug);
+    const acara = ["pointerdown", "pointerup", "keydown"];
+    acara.forEach((n) => window.addEventListener(n, sentuh, true));
+    return () => {
+      acara.forEach((n) => window.removeEventListener(n, sentuh, true));
+      henti();
+    };
+  }, [slug]);
   useEffect(() => {
     const hear = (e) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
       const m = e.data;
       if (m?.sumber !== "arked-jawi") return;
-      if (m.jenis === "mula") play(true);
+      if (m.jenis === "mula") {
+        play(true);
+        redup(false);
+      }
       if (m.jenis === "tamat") {
         play(false);
+        redup(true);
         const total = Math.max(0, Math.min(999, +m.jumlah || 0));
         // Tiada soalan dijawab: tiada rekod
         if (total)
@@ -90,7 +106,22 @@ export function ArkedMain({ slug, c, data, finish, back }) {
           {arkedNames[slug]}
           <small>Bab {c.id}</small>
         </b>
-        <Bintang n={data[slug + c.id]?.stars} />
+        <div className="arkedkanan">
+          <Bintang n={data[slug + c.id]?.stars} />
+          <button
+            className={"muzik" + (muzik ? "" : " mati")}
+            aria-pressed={muzik}
+            aria-label={muzik ? "Matikan muzik" : "Hidupkan muzik"}
+            onClick={() => {
+              tukarMuzik(!muzik);
+              setMuzik(!muzik);
+              frame.current?.focus();
+            }}
+          >
+            <Music2 aria-hidden="true" />
+            <span aria-hidden="true">Muzik {muzik ? "hidup" : "mati"}</span>
+          </button>
+        </div>
       </div>
       <div className="arkedskrin">
         {!ready && <p role="status">Memuatkan permainan…</p>}
@@ -101,6 +132,9 @@ export function ArkedMain({ slug, c, data, finish, back }) {
           allow="fullscreen; autoplay; gyroscope; accelerometer"
           onLoad={() => {
             setReady(true);
+            // Sentuhan pertama dalam game juga membuka bunyi pada iPhone
+            const w = frame.current?.contentWindow;
+            ["pointerdown", "pointerup", "keydown"].forEach((n) => w?.addEventListener(n, sentuh, true));
             frame.current?.focus();
           }}
         />

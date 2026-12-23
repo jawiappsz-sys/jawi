@@ -54,6 +54,7 @@ const faq = [
   ["Sudah belajar tanpa akaun. Hilangkah jika log masuk?", "Tidak. Kemajuan pada peranti itu dipindahkan ke akaun Google yang pertama masuk."],
   ["Google tidak membenarkan log masuk.", "Buka JawiZ dalam Chrome atau Safari. Google menyekat log masuk daripada pelayar dalam aplikasi seperti Instagram dan Facebook."],
   ["Kenapa butang “Dengar” tiada?", "Butang itu muncul jika peranti mempunyai suara Bahasa Melayu atau Bahasa Indonesia. Suara boleh ditambah dalam tetapan bahasa peranti."],
+  ["Bagaimana mematikan muzik game?", "Tekan butang not muzik di bahagian atas game. JawiZ mengingati pilihan kamu untuk semua game."],
   ["Tiada bunyi langsung.", "Semak ikon pembesar suara di bahagian atas JawiZ, kemudian kelantangan peranti."],
   ["Bolehkah guna tanpa Internet?", "Boleh, selepas JawiZ dibuka sekali dengan Internet sehingga selesai dimuat. PDF perlu dibuka sekali dahulu. Video memerlukan Internet."],
   ["Bagaimana mendapat pelekat?", "Jawab semua soalan kuiz bab dengan tepat pada cubaan pertama. Kuiz boleh diulang seberapa banyak kali."],

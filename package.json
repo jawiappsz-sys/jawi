@@ -7,6 +7,7 @@
     "test": "node check.mjs",
     "dev": "vite",
     "build": "node arked.mjs && vite build && node sw.mjs",
+    "test:muzik": "node check-muzik.mjs",
     "test:sql": "node check-sql.mjs",
     "test:akaun": "node check-akaun.mjs",
     "test:dashboard": "node check-dashboard-sql.mjs && node check-dashboard.mjs",

@@ -2,6 +2,9 @@
 (function () {
   'use strict';
   var LAGU = [392, 440, 523, 587, 659, 587, 523, 440, 392, 523, 659, 784, 659, 587, 523, 440], WARNA = ['#ff4f8b', '#ffb938', '#3ed0c0'], S = {};
+  /* satu ketukan 0.42 saat, sama dengan lagu latar. detik() ikut lagu yang sedang berbunyi, atau jam game jika muzik mati */
+  function lagu() { try { return parent !== window && parent.JAWIZ_MUZIK ? parent.JAWIZ_MUZIK.saat() : null; } catch (e) { return null; } }
+  function detik(g) { var t = lagu(); return t == null ? g.t : t; }
   function lebar(g) { return Math.min(g.W - 16, 540); }
   function lx(g, l) { var a = lebar(g); return g.W / 2 - a / 2 + a * (l + 0.5) / 3; }
   function garis(g) { return g.H - 118 * g.u; }
@@ -24,13 +27,13 @@
     tekan: function (g, x) { var a = lebar(g), l = Math.floor((x - (g.W / 2 - a / 2)) / a * 3); if (l >= 0 && l < 3) ketik(g, l); },
     kekunci: function (g, k) { var l = { ArrowLeft: 0, ArrowDown: 1, ArrowUp: 1, ArrowRight: 2, 1: 0, 2: 1, 3: 2 }[k]; if (l != null) ketik(g, l); },
     langkah: function (g, dt) {
-      S.tekan = S.tekan.map(function (t) { return Math.max(0, t - dt); }); if (S.lampu > 0) S.lampu -= dt; var k = Math.floor(g.t / 0.42); if (k !== S.ketuk) { S.ketuk = k; dentum(g, k); }
+      S.tekan = S.tekan.map(function (t) { return Math.max(0, t - dt); }); if (S.lampu > 0) S.lampu -= dt; var k = Math.floor(detik(g) / 0.42); if (k !== S.ketuk) { S.ketuk = k; if (lagu() == null) dentum(g, k); }
       if (g.keadaan !== 'main') return; var v = (g.H - g.atas) / (4.3 - Math.min(1.3, g.ke * 0.12)) * (S.rehat ? 1.25 : 1); S.not.forEach(function (n) { if (n.kena) { n.kena -= dt; } else if (!n.mati) n.y += v * dt; });
       if (g.kunci) return; var y = garis(g); if (S.rehat) { S.not.forEach(function (n) { if (n.y > y + 90 * g.u) n.mati = true; }); if (S.not.every(function (n) { return n.mati; })) { S.rehat = false; g.lanjut(); } }
       else if (S.not.length && S.not[0].y > y + 70 * g.u && !S.not[0].mati) { S.not.forEach(function (n) { n.mati = true; }); g.kunci = true; g.salah(g.W / 2, y); g.nanti(1.7, function () { hiasan(g); }); }
     },
     lukis: function (g, c) {
-      var W = g.W, H = g.H, u = g.u, i, main = g.keadaan === 'main', a = lebar(g), x0 = W / 2 - a / 2, y = garis(g), rentak = Math.abs(Math.sin(g.t / 0.42 * Math.PI / 2)); c.fillStyle = '#1d0b33'; c.fillRect(0, 0, W, H);
+      var W = g.W, H = g.H, u = g.u, i, main = g.keadaan === 'main', a = lebar(g), x0 = W / 2 - a / 2, y = garis(g), rentak = Math.abs(Math.cos(detik(g) / 0.42 * Math.PI / 2)); c.fillStyle = '#1d0b33'; c.fillRect(0, 0, W, H);
       for (i = 0; i < 4; i++) { var sx = W * (i + 0.5) / 4, ar = Math.sin(g.t * 0.7 + i * 1.5) * W * 0.22; c.fillStyle = [WARNA[0], WARNA[1], WARNA[2], '#9b7bff'][i] + (S.lampu > 0 ? '4d' : '26'); c.beginPath(); c.moveTo(sx - 8, 0); c.lineTo(sx + 8, 0); c.lineTo(sx + ar + 90 * u, H); c.lineTo(sx + ar - 90 * u, H); c.fill(); }
       var lantai = main ? H - 60 * u : H * (W < 760 ? 0.5 : 0.8); if (!main) { c.fillStyle = '#6b3a2a'; c.fillRect(0, lantai, W, H); c.fillStyle = '#8a4d36'; for (i = 0; i < 9; i++) c.fillRect(i * W / 8, lantai, 3, H); c.fillStyle = '#c98a4b'; c.fillRect(0, lantai, W, 7 * u); }
       if (main) { for (i = 0; i < 3; i++) { c.fillStyle = S.tekan[i] > 0 ? WARNA[i] + '55' : i % 2 ? '#ffffff12' : '#ffffff1c'; c.fillRect(x0 + a * i / 3 + 3, g.atas + 8, a / 3 - 6, H); } }

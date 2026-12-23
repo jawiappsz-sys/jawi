@@ -307,7 +307,9 @@ function App() {
     const roll = () => stick(window.scrollY > (matchMedia("(min-width:1000px)").matches ? 24 : 64));
     window.addEventListener("scroll", roll, { passive: true });
     window.addEventListener("popstate", change);
+    const bunyi = () => mute(localStorage.mute === "1");
     window.addEventListener("jawiz-pesan", tell);
+    window.addEventListener("jawiz-bunyi", bunyi);
     window.addEventListener("online", online);
     const fresh = () => setUpdate(true);
     window.addEventListener("jawiz-baharu", fresh);
@@ -359,6 +361,7 @@ function App() {
       window.removeEventListener("scroll", roll);
       window.removeEventListener("popstate", change);
       window.removeEventListener("jawiz-pesan", tell);
+      window.removeEventListener("jawiz-bunyi", bunyi);
       window.removeEventListener("online", online);
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("jawiz-baharu", fresh);

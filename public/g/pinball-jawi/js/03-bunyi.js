@@ -78,7 +78,7 @@ export const Bunyi = {
       case 'antarBola': nada(1800, t, 0.03, 'sine', 0.08); break;
     }
   },
-  musikMulai(m = 'lari') { if (!siap()) return; mode = m; if (musik) return; langkah = 0; waktuNext = ac.currentTime + 0.05; musik = setInterval(jadwal, 25); },
+  musikMulai(m = 'lari') { if (window.JAWI?.muzikLuar || !siap()) return; mode = m; if (musik) return; langkah = 0; waktuNext = ac.currentTime + 0.05; musik = setInterval(jadwal, 25); },
   musikMode(m) { mode = m; },
   musikIntensitas(v) { intensitas = v; },
   musikStop() { if (musik) clearInterval(musik); musik = null; }

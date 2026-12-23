@@ -95,5 +95,7 @@
     c.restore();
   }
   var fon = document.fonts ? Promise.all(['700 30px Jawi'].map(function (f) { return document.fonts.load(f, 'اچڠڤݢڽۏ'); }).concat(['700 20px Geist', '700 20px "Source Serif 4"', '700 20px Caveat', '700 20px "IBM Plex Mono"'].map(function (f) { return document.fonts.load(f, 'Aa'); }))).catch(function () {}) : Promise.resolve();
-  window.JAWI = { bab: bab, namaBab: bab ? 'Bab ' + bab + ' · ' + B.bab[bab - 1] : 'Campuran', semua: semua, kolam: kolam, soal: soal, acak: acak, html: html, tanya: tanya, tanyaTeks: tanyaTeks, tulis: tulis, arab: function (s) { return ARAB.test(s); }, mula: mula, jawab: jawab, tamat: tamat, rekod: function () { return R; }, rimau: rimau, fon: fon };
+  window.JAWI = { bab: bab, namaBab: bab ? 'Bab ' + bab + ' · ' + B.bab[bab - 1] : 'Campuran', semua: semua, kolam: kolam, soal: soal, acak: acak, html: html, tanya: tanya, tanyaTeks: tanyaTeks, tulis: tulis, arab: function (s) { return ARAB.test(s); }, mula: mula, jawab: jawab, tamat: tamat, rekod: function () { return R; },
+    /* muzik latar dimainkan oleh JawiZ (src/muzik.js); muzik sintesis dalam game hanya jika game dibuka sendirian */
+    muzikLuar: parent !== window, rimau: rimau, fon: fon };
 })();

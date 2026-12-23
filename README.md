@@ -21,6 +21,10 @@ Ikut SAMBUNG-SUPABASE.md. Tiada mod ibu bapa, guru atau kod kelas. Butang Google
 
 Folder dashboard/ ialah laman berasingan (jawiz-dashboard.netlify.app) tanpa langkah binaan. Hanya folder itu diterbitkan ke laman tersebut. Tiada log masuk; akses dikawal oleh suis jawiz_dalaman.tetapan. js/app.js: menu dan laluan. js/halaman/: satu fail bagi setiap halaman. js/api.js: panggilan Supabase. js/contoh.js: data rekaan untuk mod contoh (/contoh). css/pc.css: susunan jadual pada PC. Semua laporan datang daripada fungsi jawiz_dash_* dalam supabase-dashboard.sql, yang menolak pelawat apabila suis mati. Selepas mengubah bab atau public/config.js, jalankan npm run dashboard. Pratonton: npm run serve:dashboard. Ujian: npm run test:dashboard semasa pratonton berjalan.
 
+## Muzik game
+
+Setiap game bab ada satu lagu di public/g/_muzik/<slug>.m4a: 13 gubahan asal (muzik/gubahan.py) dan 9 remix lagu milik pemilik (muzik/remix.py, lagu asal tidak disimpan di sini). src/muzik.js memainkan lagu, src/arked.jsx memaparkan suis Muzik dan src/muzik.json menyimpan panjang gelung. Pilihan disimpan dalam localStorage "muzik". Untuk menukar lagu: python3 muzik/gubahan.py <folder> <slug>, kemudian zsh muzik/kemas.sh <folder yang mengandungi semua 22 WAV>. Perlukan numpy, ffmpeg dan afconvert (macOS). Irama Dewan mesti kekal 0.42 saat setiap ketukan. Ujian: npm run test:muzik semasa npm run serve berjalan.
+
 ## Ujian
 
 npm run build, npm run serve, kemudian npm test, npm run test:sql (dasar RLS dalam Postgres setempat) dan npm run test:akaun (log masuk Google, luar talian, dua peranti dan padam akaun dengan API tiruan). npm test menjalankan 16 bahagian serentak. Satu bahagian: node check.mjs kembali. Selepas rupa berubah, jalankan npm run gambar untuk menjana semula gambar panduan, kemudian bina sekali lagi.

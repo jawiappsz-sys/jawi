@@ -70,7 +70,7 @@ export const Bunyi = {
       case 'zona': [64, 67, 71, 76].forEach((n, i) => nada(midi(n), t + i * 0.1, 0.3, 'triangle', 0.12)); break;
     }
   },
-  musikMulai(m = 'lari') { if (!siap()) return; mode = m; if (musik) return; langkah = 0; waktuNext = ac.currentTime + 0.05; musik = setInterval(jadwal, 25); },
+  musikMulai(m = 'lari') { if (window.JAWI?.muzikLuar || !siap()) return; mode = m; if (musik) return; langkah = 0; waktuNext = ac.currentTime + 0.05; musik = setInterval(jadwal, 25); },
   musikMode(m) { mode = m; },
   musikIntensitas(v) { intensitas = v; },
   musikStop() { if (musik) clearInterval(musik); musik = null; }

@@ -149,8 +149,54 @@
   color: #e6d6ff;
   font-weight: 700;
 }
-.arkedbar .mini {
+.arkedkanan {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* suis muzik: penuh warna apabila hidup, bergaris palang apabila mati */
+.arkedbar .muzik {
+  position: relative;
+  min-width: 44px;
+  justify-content: center;
+  padding: 0 12px;
+  background: #ffcf33;
+  color: #3a1470;
+}
+.arkedbar .muzik svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.arkedbar .muzik.mati {
+  background: #ffffff24;
+  color: #e6d6ff;
+}
+.arkedbar .muzik.mati::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 24px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 2px 0 #2c0c69;
+  transform: rotate(-45deg);
+}
+@media (max-width: 640px) {
+  .arkedbar .muzik span {
+    display: none;
+  }
+  .arkedbar .muzik.mati::after {
+    left: 10px;
+  }
+}
+@media (max-width: 420px) {
+  .arkedbar .mini {
+    display: none;
+  }
 }
 .arkedskrin {
   position: relative;
