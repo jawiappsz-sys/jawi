@@ -4,6 +4,7 @@ Foto Smart Jawi yang dibekalkan merangkumi bahan Bab 1 hingga 21. Tambahan Bab 1
 
 ## Rujukan tambahan bagi Bab 12 hingga 22
 
+- **Lembaran kerja.** Ejaan dalam print/kamus.txt disemak dengan [kamus e-Munsyi](https://emunsyijawi.sistemguru.my/) yang merujuk Daftar Kata Bahasa Melayu Rumi-Sebutan-Jawi DBP dan Munsyi Dewan. Sumber setiap perkataan tercatat di sebelahnya.
 - **Bab 12 dan 14.** [Dewan Bahasa, Januari 2021, halaman 25](https://eseminar.dbp.gov.my/majalah/2021/db012021/files/basic-html/page25.html) membincangkan kata tiga suku kata, Darlung dan A-Ha. [Siri Belajar Jawi MAIS, 1/2020, halaman 14](https://mais.gov.my/wp-content/uploads/2020/03/Final-EDISI-MAIS-Bil.1.2020-1.pdf#page=14) membandingkan paha, maha dan usaha. [Hukum Ejaan Jawi, Hukum 5](https://anyflip.com/vexyf/qycm/basic) memberi contoh ha di awal kata.
 - **Bab 13.** [Dewan Bahasa, Januari 2026, Wacana Jawi](https://jendeladbp.my/app/uploads/woocommerce_uploads/2025/12/DEWAN-BAHASA-JANUARI-2026-JendelaDBP-ejmzal.pdf#page=48) memberi contoh tewas. [E-Buku Kaedah Jawi, halaman 42](https://anyflip.com/wxper/pzwo/basic) menerangkan penggunaan alif selepas wau bagi pola e-wa dan i-wa.
 - **Bab 15.** [Majlis Ugama Islam dan Adat Resam Melayu Pahang, Modul Siri 11](https://ejawimakmur.my/muat_turun/Modul-Siri-11.pdf) membandingkan homograf hakiki dan bentuk yang dibezakan dengan alif.

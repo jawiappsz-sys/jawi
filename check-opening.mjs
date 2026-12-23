@@ -13,6 +13,7 @@ for (const [width,height] of [[360,780],[320,568],[740,360]]){
  if(width===360){await p.clock.runFor(650);await p.screenshot({path:'qa/pembuka.png'})}
  await p.clock.resume()
  await p.waitForSelector('.readers')
+ await p.getByRole('button',{name:'Cuba tanpa akaun'}).click()
  await p.fill('input','Aina')
  await p.locator('.avatars button').nth(2).click()
  await p.waitForSelector('.readers[src="/pose0.webp"]')

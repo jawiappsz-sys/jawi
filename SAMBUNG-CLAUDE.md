@@ -18,7 +18,7 @@ Versi asas ialah revisi Claude dengan aset produksi index-CTGtN1UX.js. Kekalkan 
 
 - Lihat qa/baru.png dan qa/welcome-new.png. Gambar 3D baharu bernombor 65 hingga 112. Imej asal dalam art/baru. Jalankan node baru.mjs selepas skrip aset lama jika perlu menjana semula. Logo asal ialah logo.jpeg. Avatar 0 dan 3 menggunakan lelaki.webp, avatar lain mengekalkan hero.webp. Kedua-dua pembaca ada dalam bersama.webp.
 - 13 topik ditambah di hujung bab supaya indeks lama kekal. Semak 127 topik dalam src/awal.json dan src/akhir.json. Lihat visualStories di src/illustrations.js dan src/montaj.jsx untuk kad Remotion. Bab 22 tidak mempunyai foto halaman baharu.
-- PDF A4 dalam public/pdf. Untuk ubah soalan lihat print/README.md. Kekalkan latihan dan skema berasingan. Uji dengan node check-cards.mjs dan node verify-art.mjs semasa pelayan pratonton berjalan pada port 4612.
+- PDF A4 dalam public/pdf (210 halaman, 22 bab, dijana oleh print/buat.mjs). Untuk ubah soalan lihat print/README.md. Kekalkan latihan dan skema berasingan. Uji dengan node check-cards.mjs dan node verify-art.mjs semasa pelayan pratonton berjalan pada port 4612.
 - Untuk terbitan manual, gunakan folder Netlify dalam pakej. Selepas perubahan kod, bina dan gunakan dist terkini. Jangan terbitkan sumber, bahan rujukan atau folder uikit yang mengandungi tangkapan versi terdahulu.
 
 ## Mula di sini

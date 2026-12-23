@@ -1,0 +1,111 @@
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; margin: 0 }
+body { font: 800 17px Rumi; color: #111; -webkit-print-color-adjust: exact }
+.hal { width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: #fff }
+.j { font-family: Jawi; font-weight: 600; direction: rtl; unicode-bidi: isolate; font-size: 1.5em; line-height: 1.5; white-space: nowrap }
+.jwb { font-weight: 700; color: #111 }
+.jwb .j, .jwb { color: #222 }
+i { font-style: normal } em { font-style: normal }
+u { text-decoration-thickness: 2px; text-underline-offset: 3px }
+
+/* bingkai */
+.bingkai { position: absolute; inset: 7mm 7mm 14mm; border: 2.4mm solid #8b8b8b; border-radius: 7mm; }
+.bingkai::after { content: ""; position: absolute; inset: 1mm; border: .3mm solid #b9b9b9; border-radius: 4.6mm }
+.tanda { position: absolute; inset: 0; width: 100%; height: 100% }
+.tajuk { position: absolute; top: 12.5mm; left: 13mm; right: 13mm; height: 17mm; background: #cfcfcf; border-radius: 5mm 5mm 5mm 5mm; display: flex; align-items: center; justify-content: center }
+.tajuk .j { font-size: 32px; font-weight: 700 }
+.tajuk .pen { position: absolute; left: 1mm; top: -5mm; width: 25mm; height: 25mm }
+.tajuk small { position: absolute; right: 5mm; font: 800 13px Rumi; color: #444 }
+.arah { position: absolute; top: 31.5mm; left: 15mm; right: 15mm; display: flex; justify-content: space-between; align-items: center; flex-direction: row-reverse; height: 11mm }
+.arah .j { font-size: 24px; font-weight: 600 }
+.arah span { font: 700 13px/1.25 Rumi; color: #555; max-width: 74mm }
+.isi { position: absolute; top: 44mm; left: 15mm; right: 15mm; bottom: 22mm; display: flex; flex-direction: column; gap: 4mm }
+.kaki { position: absolute; bottom: 5.2mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; align-items: center; font: 700 12px Rumi; color: #444 }
+.kaki .nama { display: flex; gap: 2mm; align-items: end } .kaki .nama s { border-bottom: .3mm solid #888; width: 48mm; height: 4mm; text-decoration: none } .kaki .nama s.t { width: 24mm }
+
+/* nota dan contoh */
+.nota { background: #ededed; border-radius: 3mm; padding: 2.2mm 4mm; font: 700 14.5px/1.55 Rumi; flex: none }
+.nota .j { font-size: 1.45em; line-height: 1; font-weight: 700 }
+.contoh { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; flex: none }
+.contoh > div { display: grid; grid-template-columns: 34mm 1fr; gap: 3mm; align-items: center }
+.contoh p { font: 700 13.5px/1.4 Rumi; padding-left: 7mm; position: relative }
+.contoh p::before { content: ""; position: absolute; left: -2mm; top: 50%; width: 7mm; height: 3mm; transform: translateY(-50%); background: linear-gradient(#111, #111) 0 50% / 5.4mm .4mm no-repeat, conic-gradient(from 235deg at 100% 50%, #111 70deg, transparent 0) 100% 50% / 2.2mm 2.4mm no-repeat }
+.contoh .kad { height: 21mm }
+
+/* kotak */
+.grid { flex: 1; display: grid; grid-template-columns: repeat(var(--kol), 1fr); gap: 4mm 5mm; grid-auto-rows: minmax(0, 37mm); align-content: space-evenly; min-height: 0 }
+.kad { border: .45mm solid #111; display: flex; flex-direction: column; min-height: 0; min-width: 0 }
+.kad .atas { background: #d3d3d3; border-bottom: .45mm solid #111; flex: 0 0 42%; display: flex; align-items: center; justify-content: center; font-size: 22px; text-align: center; line-height: 1.1; min-height: 0 }
+.kad .bawah { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 21px; min-height: 0 }
+.baca .atas { font-size: 24px; flex-basis: 52% } .baca .j { line-height: 1.2 }
+.putus .kad { border-style: dashed } .putus .atas { border-bottom-style: dashed }
+.rapat { gap: 3.5mm 4mm; grid-auto-rows: minmax(0, 25mm) }
+.bank { display: grid; grid-template-columns: repeat(var(--kol, 5), 1fr); gap: 2mm; border: .45mm solid #111; border-radius: 4mm; padding: 3mm 4mm; background: #f3f3f3; flex: none }
+.bank div { text-align: center; font-size: 18px; line-height: 1.4 } .bank .j { line-height: 1.45 } .bank.rumi { padding: 4mm } .bank.rumi div { font-size: 17px; line-height: 1.7 }
+
+/* jadual */
+.jadual { flex: 1; display: grid; grid-auto-rows: minmax(0, 28mm); min-height: 0; border: .45mm solid #111; border-bottom: 0; align-self: stretch; max-height: calc(var(--baris) * 28mm + .45mm) }
+.jadual:has(> .kepala) { grid-template-rows: auto; max-height: calc(var(--baris) * 28mm + 11.5mm) }
+.jadual > div { display: grid; grid-template-columns: var(--lebar); border-bottom: .45mm solid #111; min-height: 0 }
+.jadual > div > div { border-right: .35mm solid #111; display: flex; align-items: center; justify-content: center; text-align: center; min-width: 0; min-height: 0; gap: 2mm; font-size: 20px; padding: 0 1mm }
+.jadual > div > div:last-child { border-right: 0 }
+.jadual > .kepala > div { background: #d3d3d3; font-size: 15px; padding: 1.5mm; min-height: 11mm } .kepala .j { line-height: 1 }
+.jadual .j { line-height: 1.25 }
+.rtl, .rtl > div { direction: rtl } .rtl > div > div { border-right: 0; border-left: .35mm solid #111 } .rtl > div > div:last-child { border-left: 0 } .rtl em { padding: 0 1mm } .rtl b, .rtl .jwb { direction: ltr }
+.tekap .j { font-size: 36px } .tekap .tk { color: #bdbdbd } .tekap b { font-size: 17px }
+.tekap .baris > div:first-child { background: #ececec }
+.sama .j { font-size: 33px } .sama .bulat { padding: 0 1mm; min-width: 12mm; min-height: 12mm; border-radius: 50% } .sama .baris > div:first-child { background: #d3d3d3 }
+.pilih .baris > div:first-child { justify-content: flex-start; padding-left: 3mm; text-align: left; background: #ececec } .pilih .j { font-size: 29px } .pilih .soal .j { font-size: 27px }
+.pilih i, .isian i, .petikan i { flex: none; font: 800 14px/7mm Rumi; width: 7mm; border-radius: 50%; background: #fff; border: .35mm solid #111; text-align: center }
+.panjang .soal { font-size: 17px } .panjang .baris > div { font-size: 18px }
+.bergambar img { height: 88%; max-width: 24mm; object-fit: contain } .bergambar .baris > div:first-child { background: #fff }
+.bulat { border: .7mm solid #111; border-radius: 6mm; padding: 0 3.5mm; min-width: 11mm; min-height: 9mm; display: inline-flex; align-items: center; justify-content: center }
+.ptk { display: flex; direction: rtl; gap: 1.6mm; align-items: center; justify-content: center }
+.ptk span { min-width: 11mm; height: 11.5mm; border: .4mm solid #111; border-radius: 2mm; display: flex; align-items: center; justify-content: center; background: #fff } .ptk span.jwb { border: 0; min-width: 0; height: auto; background: none }
+.ptk .j { line-height: 1.1; font-size: 28px } .tmb { gap: 1mm } .tmb span { background: #ececec; min-width: 9.5mm } .tmb span.lebar { min-width: 15mm; padding: 0 1.5mm } .ptk em { font-size: 15px } .ptk.rapat { gap: .8mm } .ptk.rapat span { min-width: 8.2mm } .ptk.rapat span.lebar { min-width: 9.5mm; padding: 0 .8mm }
+.isih { flex: 1; display: grid; grid-template-columns: repeat(var(--kol), 1fr); gap: 5mm; min-height: 0; max-height: 175mm }
+.lajur { border: .45mm solid #111; display: flex; flex-direction: column } .lajur .atas { background: #d3d3d3; border-bottom: .45mm solid #111; min-height: 14mm; padding: 1mm 2mm; display: flex; flex-wrap: wrap; gap: 0 1.5mm; align-items: center; justify-content: center; text-align: center; font-size: 16px } .lajur .atas .j { line-height: 1.1 }
+.grs { flex: 1; border-bottom: .3mm dashed #999; margin: 0 4mm; display: flex; align-items: end; justify-content: center; min-height: 0; padding-bottom: .6mm } .grs:last-child { border: 0; align-items: center } .grs .j { line-height: 1.2 }
+
+/* padan */
+.padan { flex: 1; display: grid; grid-template-columns: 1fr .75fr 1fr; min-height: 0; max-height: calc(var(--n) * 23mm) }
+.padan > div { display: grid; grid-template-rows: repeat(var(--n), 1fr) } .padan > div > div { display: flex; align-items: center; gap: 3mm }
+.padan span { flex: 1; border: .45mm solid #111; height: 74%; display: flex; align-items: center; justify-content: center; font-size: 19px; text-align: center; line-height: 1.15 } .kiri span { background: #d3d3d3 } .padan .j { line-height: 1.2 }
+.padan b { width: 3.4mm; height: 3.4mm; border: .5mm solid #111; border-radius: 50%; background: #fff; flex: none }
+.padan svg { width: 100%; height: 100%; overflow: visible } .padan line { stroke: #222; stroke-width: 1.6px; vector-effect: non-scaling-stroke }
+.maksud { grid-template-columns: .75fr .5fr 1.5fr } .maksud .kanan span { font-size: 15.5px; padding: 0 2mm }
+
+/* ayat */
+.ayat { flex: 1; display: grid; gap: 4.5mm; min-height: 0; grid-auto-rows: minmax(0, 33mm) } .br { border: .45mm solid #111; display: flex; flex-direction: column; min-height: 0 }
+.br .atas { background: #d3d3d3; border-bottom: .45mm solid #111; padding: 0 5mm; flex: 0 0 38%; display: flex; align-items: center; font-size: 21px } .br .atas.kanan { direction: rtl; flex-basis: 46%; font-size: 19px } .atas.kanan .j { line-height: 1.1 }
+.br .bawah { flex: 1; display: flex; align-items: center; justify-content: flex-end; padding: 0 6mm; font-size: 20px; min-height: 0 } .br .atas.kanan + .bawah { justify-content: flex-start }
+.isian .br { border-radius: 3mm; border-width: .4mm } .isian .r { display: flex; gap: 3mm; align-items: center; padding: 1.6mm 4mm; background: #e6e6e6; border-radius: 2.6mm 2.6mm 0 0; font-size: 16.5px } .isian .jw { font: 600 27px/1.2 Jawi; padding: 0 6mm; flex: 1; display: flex; align-items: center; gap: 2.5mm }
+.isian .lubang { border-bottom: .5mm dashed #111; min-width: 36mm; height: 10mm; text-align: center; display: inline-block; line-height: 10mm }
+
+/* gambar */
+.gambar { gap: 5mm; grid-auto-rows: minmax(0, 72mm); align-content: stretch } .gbr { border-radius: 3mm; overflow: hidden } .gbr img { flex: 1; min-height: 0; object-fit: contain; padding: 2mm } .gbr .atas { flex: 0 0 9mm; border-top: .45mm solid #111; font-size: 16px } .gbr .bawah { flex: 0 0 18mm; font-size: 21px }
+.kira { border-radius: 3mm } .kira .ramai { flex: 1; min-height: 0; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 1mm 2mm; padding: 1mm 4mm } .kira .ramai img { height: 15mm }
+.dua { display: grid; grid-template-columns: 1fr 1.6fr; border-top: .45mm solid #111; height: 15mm } .dua div { position: relative; display: flex; align-items: center; justify-content: center; font-size: 19px; min-height: 0 } .dua .j { line-height: 1.1 } .dua div + div { border-left: .35mm solid #111 } .dua small { position: absolute; top: .6mm; left: 1.6mm; font: 700 10.5px Rumi; color: #555 }
+.sebaris { flex-direction: row; align-items: center; justify-content: space-evenly; font-size: 22px; border-radius: 3mm; padding: 0 3mm } .sebaris .lubang { width: 22mm; height: 14mm; border: .4mm dashed #111; border-radius: 2mm; display: flex; align-items: center; justify-content: center } .kira2 { grid-auto-rows: minmax(0, 24mm) }
+
+/* turutan dan cari kata */
+.turut { gap: 2.6mm 4mm; direction: rtl; grid-auto-rows: minmax(0, 27mm) } .kecil .bawah { font-size: 21px } .kecil .atas { flex: 0 0 7mm; border: 0; border-top: .4mm solid #111; font-size: 13px; direction: ltr } .kecil .j { line-height: 1.1 }
+.papan { display: grid; grid-template-columns: repeat(9, 1fr); direction: rtl; border: .6mm solid #111; width: 164mm; height: 164mm; margin: auto; flex: none } .papan div { border: .2mm solid #777; display: flex; align-items: center; justify-content: center; min-height: 0 } .papan .j { font-size: 28px; line-height: 1 } .papan .kena { background: #c9c9c9 }
+
+/* petikan */
+.petikan { flex: 1; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 3mm; min-height: 0 } .petikan section { display: flex; flex-direction: column; min-height: 0 }
+.cerita { display: flex; gap: 4mm; align-items: flex-start; flex: none; height: 30mm } .cerita p { flex: 1; font-size: 19px; line-height: 1.6; padding-top: .3mm } .cerita img { width: 46mm; height: 30mm; object-fit: contain } .cerita i { margin-top: 1mm }
+.titik { flex: 1 1 0; border-bottom: .7mm dashed #555; display: flex; justify-content: flex-end; align-items: end; padding: 0 2mm .6mm; font-size: 18px; min-height: 0 } .titik .j { line-height: 1.02; display: block }
+
+/* kulit */
+.kulit { background: #e4e4e4 } .kulit > svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.kulit .tengah { position: absolute; left: 22mm; right: 22mm; top: 58mm; text-align: center }
+.kulit h1 { font: 400 118px/1 Besar; letter-spacing: 1px; color: #3b3b3b } .kulit h2 { font: 600 39px/1.2 Serif; color: #333; margin: 7mm 0 7mm; text-wrap: balance }
+.pita { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 118mm; padding: 3mm 14mm; color: #fff; background: #8d8d8d; clip-path: polygon(0 0, 2% 12%, 0 25%, 2% 37%, 0 50%, 2% 62%, 0 75%, 2% 88%, 0 100%, 100% 100%, 98% 88%, 100% 75%, 98% 62%, 100% 50%, 98% 37%, 100% 25%, 98% 12%, 100% 0) }
+.pita .j { font-size: 35px; font-weight: 700; line-height: 1.45; white-space: normal }
+.kulit .murid { position: absolute; left: 56mm; bottom: 43mm; width: 98mm; background: #fff; border-radius: 3mm; padding: 5mm 7mm; box-shadow: 0 0 0 .3mm #aaa; font: 800 15px Rumi } .murid div { display: flex; gap: 3mm; align-items: end; height: 11mm } .murid s { flex: 1; border-bottom: .5mm dashed #555; text-decoration: none; height: 6mm }
+.kulit .cap { position: absolute; bottom: 31mm; left: 0; right: 0; text-align: center; font: 800 14px Rumi; color: #444 }
+
+/* skema: dua halaman sekeping */
+.dua-hal { width: 297mm; height: 210mm; position: relative; overflow: hidden; break-after: page } .dua-hal { display: flex; align-items: flex-start } .dua-hal .hal { zoom: .707; flex: none; break-after: auto; break-inside: avoid }
+.cop { position: absolute; top: 2.2mm; left: 0; right: 0; text-align: center; font: 800 13px Rumi; letter-spacing: 1px; color: #333 }

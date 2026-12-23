@@ -1,0 +1,20 @@
+// Lukisan alat tulis untuk kulit bab dan tajuk halaman (SVG asal JawiZ)
+const pensel = (x, y, r, s = 1, t = "#6f6f6f") => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0h62l0 4.2h-62z" fill="${t}"/><path d="M0 4.2h62v4.2h-62z" fill="#a9a9a9"/><path d="M0 8.4h62v4h-62z" fill="${t}"/><path d="M62 0l16 6.2-16 6.2z" fill="#f4f4f4"/><path d="M73 4.3l5 1.9-5 1.9z" fill="#333"/><path d="M-9 0h7v12.4h-7a3 3 0 0 1-3-3v-6.4a3 3 0 0 1 3-3z" fill="#c9c9c9"/><path d="M-2 0h3v12.4h-3z" fill="#8c8c8c"/></g>`;
+const klip = (x, y, r, s = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="none" stroke="#7b7b7b" stroke-width="1.5" stroke-linecap="round"><path d="M4 9V21a4 4 0 0 0 8 0V6a6 6 0 0 0-12 0V22a8 8 0 0 0 16 0V8"/></g>`;
+const kertas = (id, d, x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="${d}" fill="#c4c4c4" transform="translate(1.6 1.8)"/><path d="${d}" fill="#fff"/><g clip-path="url(#ptk${id})"><path d="M0 9H80M0 18H80M0 27H80M0 36H80M0 45H80M0 54H80M9 0V64M18 0V64M27 0V64M36 0V64M45 0V64M54 0V64M63 0V64M72 0V64" fill="none" stroke="#c4c4c4" stroke-width=".45"/></g></g>`;
+const corak = (id, d) => `<clipPath id="ptk${id}"><path d="${d}"/></clipPath>`;
+const asah = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 2l22-2v17l-22-2z" fill="#777"/><path d="M4 4.5l14-1.2v10.4l-14-1.2z" fill="#a8a8a8"/><path d="M6 5l10 3.5-10 3.4z" fill="#e6e6e6"/><circle cx="12" cy="8.5" r="1.5" fill="#555"/></g>`;
+const getah = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect width="33" height="17" rx="2.6" fill="#8a8a8a"/><rect x="11" width="22" height="17" rx="2.6" fill="#5f5f5f"/><rect x="15" y="4.4" width="13" height="8" rx="1.4" fill="none" stroke="#a5a5a5" stroke-width=".8"/></g>`;
+export const kulit = (n) => {
+  const b = n % 2, d = "M0 0L74 0L73 11L75 24L72 35L74 49L70 60L60 58L49 61L37 58L24 61L12 58L0 60Z";
+  return `<svg viewBox="0 0 210 297"><defs>${corak(n + "a", d)}${corak(n + "b", d)}</defs>
+<g fill="none" stroke="#9c9c9c" stroke-width=".7" stroke-dasharray="4.5 3.5"><path d="M-5 52C40 40 60 72 118 44S196 20 220 34"/><path d="M-5 226C50 246 84 208 132 226S190 262 215 214"/></g>
+${kertas(n + "a", d, b ? -16 : 158, b ? 214 : -14, b ? -9 : 14)}${kertas(n + "b", d, b ? 158 : -18, b ? -16 : 236, b ? 13 : -10)}
+${pensel(b ? 14 : 132, b ? 262 : 270, b ? -38 : -28, 0.95)}${pensel(b ? 140 : 18, b ? 284 : 26, b ? -24 : 24, 0.72, "#585858")}
+${klip(b ? 26 : 184, b ? 208 : 58, b ? 58 : 24)}${klip(b ? 180 : 22, b ? 176 : 196, b ? -30 : 38, 1.05)}${klip(b ? 14 : 100, b ? 12 : 10, 70, 0.9)}
+${asah(b ? 176 : 12, b ? 60 : 262, b ? 28 : -18)}${getah(b ? 52 : 168, b ? 18 : 216, b ? -28 : 32)}
+<g fill="#a7a7a7"><circle cx="40" cy="60" r="1.2"/><circle cx="186" cy="150" r="1.2"/><circle cx="18" cy="168" r="1"/><circle cx="118" cy="24" r="1"/></g></svg>`;
+};
+export const pen = `<svg class="pen" viewBox="0 0 100 100"><g transform="rotate(-42 50 50)"><path d="M8 38h52l24 9c4 1.500 4 4.500 0 6l-24 9H8a7 7 0 0 1-7-7V45a7 7 0 0 1 7-7z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M8 38h26v24H8a7 7 0 0 1-7-7V45a7 7 0 0 1 7-7z" fill="#5d5d5d"/><path d="M34 38h26v24H34z" fill="#9b9b9b"/><path d="M34 38h26v8H34z" fill="#c2c2c2"/><path d="M60 38l22 8.300v7.400L60 62z" fill="#777"/><path d="M82 46.300l6 2.200a1.600 1.600 0 0 1 0 3l-6 2.200z" fill="#222"/><path d="M8 33h30a3 3 0 0 1 3 3v4H12a4 4 0 0 1-4-4z" fill="#3f3f3f"/><path d="M8 38h52l24 9c4 1.500 4 4.500 0 6l-24 9H8a7 7 0 0 1-7-7V45a7 7 0 0 1 7-7z" fill="none" stroke="#2b2b2b" stroke-width="1.800"/></g></svg>`;
+const salib = (x, y) => `<path d="M${x - 0.9} ${y - 0.9}l1.8 1.800m0-1.800l-1.800 1.800" stroke="#9a9a9a" stroke-width=".35"/>`;
+export const tanda = `<svg class="tanda" viewBox="0 0 210 297">${[[3.5, 40], [3.5, 150], [3.5, 245], [206.5, 70], [206.5, 190], [60, 3.5], [160, 3.5]].map((a) => salib(...a)).join("")}<g fill="#9a9a9a">${[[3.5, 95], [3.5, 200], [206.5, 125], [206.5, 240], [110, 3.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".6"/>`).join("")}</g></svg>`;

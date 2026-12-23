@@ -28,7 +28,7 @@ const guides = {
       ["nota", "Baca topik", "Lihat kad bergerak dan ketik kad contoh untuk membesarkannya. Sudah faham? Ketik “Faham, seterusnya”.", "Baca topik pertama", ["nota", 1, 0]],
       ["main", "Main satu permainan", "Pilih game khas bab itu, atau Cari Planet, Padan Bintang, Susun Huruf dan Tekap Jawi. Satu permainan sudah cukup.", "Pilih permainan", ["main", 1]],
       ["kuiz", "Jawab kuiz", "Tersilap? Kamu boleh cuba sekali lagi. Semua tepat pada cubaan pertama membuka pelekat bab.", "Jawab kuiz Bab 1", ["kuiz", 1]],
-      ["pdf", "Latih tulisan tangan", "Setiap bab ada latihan A4 dan skema jawapan. Cetak, tulis dan semak sendiri.", "Buka Koleksi Bundle", ["pdf"]],
+      ["pdf", "Latih tulisan tangan", "Setiap bab ada 9 atau 10 halaman latihan A4 dan skema jawapan. Cetak, tulis dan semak sendiri.", "Buka Koleksi Bundle", ["pdf"]],
     ],
     after: ["Mahu patah balik?", "Butang putih di atas sentiasa menyebut ke mana ia membawa kamu, contohnya “Kembali ke Bab 1”."],
   },

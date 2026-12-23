@@ -24,6 +24,7 @@ import {
   played,
   today,
 } from "./progress";
+import lembaran from "./lembaran.json";
 export const menu = [
   ["edu", "Edu Games", "Belajar 22 bab & kuiz"],
   ["fun", "Fun Games", "22 game, satu setiap bab"],
@@ -155,7 +156,7 @@ export function Home({ profile, data, go, openLesson }) {
 const intro = {
   edu: [scene(24), "22 bab Jawi", "Baca, main, kemudian jawab kuiz."],
   fun: [scene(20), "Main sambil belajar", "Setiap bab ada game sendiri. Pilih dan terus bermain."],
-  pdf: [scene(1), "Cetak & tulis", "A4 hitam putih. Pilih satu bab atau cetak semuanya."],
+  pdf: [scene(1), "Cetak & tulis", "A4 hitam putih. Pilih satu bab atau cetak semua 22 bab."],
   video: [
     scene(19),
     "Video pengajaran",
@@ -189,8 +190,8 @@ export function List({ p, go, data, videos }) {
       {p === "pdf" && (
         <div className="sheetlinks"><a className="lime wide" href="/pdf/latihan.pdf" download="JawiZ-Latihan.pdf">
           <Download />
-          Cetak latihan · 22 bab
-        </a><a href="/pdf/skema.pdf" download="JawiZ-Skema.pdf">Skema jawapan</a><a href="/pdf/semua.pdf" download="JawiZ.pdf">Latihan + skema</a></div>
+          Cetak semua · {Object.values(lembaran).reduce((a, x) => a + x, 0)} halaman
+        </a><a href="/pdf/skema.pdf" download="JawiZ-Skema.pdf">Skema jawapan · 22 bab</a></div>
       )}
       <label className="search">
         <Search />
@@ -226,7 +227,7 @@ export function List({ p, go, data, videos }) {
             read = readCount(data, b),
             meta =
               p === "pdf"
-                ? "PDF · latihan & jawapan"
+                ? lembaran[n] + " halaman"
                 : p === "video"
                   ? vid
                     ? vid + " video"

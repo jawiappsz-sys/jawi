@@ -1,9 +1,23 @@
 # Lembaran kerja JawiZ
 
-Jalankan `npm ci` dan `node make.cjs` dari folder ini dengan Google Chrome dipasang. Fail PDF dijana dalam ../public/pdf. latihan.pdf hanya mengandungi latihan dan skema.pdf hanya mengandungi jawapan. Gunakan kertas A4 potret, skala 100%. Cetak halaman 1 hingga 22 dalam semua.pdf untuk murid dan halaman 23 hingga 44 untuk pembimbing. Setiap latihan bernilai 11 markah.
+22 bab, 9 atau 10 halaman setiap bab termasuk kulit, 210 halaman semuanya. A4 potret, hitam putih, skala 100%.
 
-Dalam data.txt setiap bab mengandungi tujuh baris mengikut turutan tajuk, tujuh pasangan Rumi dan Jawi, tiga soalan aneka pilihan, cabaran dan nota pembimbing. Susunan pilihan jawapan betul tersimpan sebagai nombor bermula daripada 1 dalam pemboleh ubah ans dalam make.cjs.
+## Jana semula
 
-Rujukan utama ialah foto halaman Smart Jawi yang dibekalkan. Foto baharu meliputi Bab 12 hingga 21. Bab 22 berdasarkan isi kandungan. Soalan dan nota baharu disusun mengikut tajuk tersebut. Semakan tambahan menggunakan [PRPM](https://prpm.dbp.gov.my/), [Modul Homograf MUIP](https://ejawimakmur.my/muat_turun/Modul-Siri-11.pdf#page=2), [Siri Belajar Jawi MAIS](https://mais.gov.my/wp-content/uploads/2020/03/Final-EDISI-MAIS-Bil.1.2020-1.pdf#page=14) dan [Citra Budaya JKKN](https://portal.jkkn.gov.my/images/penerbitan_jkkn/citra_budaya/10_Citra_Budaya_JKKN_Bil_3_2015_compressed.pdf#page=29).
+Dari folder ini, dengan Google Chrome dipasang:
 
-Rujukan format termasuk contoh [latihan Jawi Tahun 1](https://ecentral.my/wp-content/uploads/2025/03/pdfcoffee.com_soalan-jawi-tahun-1-4-pdf-free.pdf#page=10) dan foto lembaran hitam putih kiriman pengguna.
+    npm ci
+    node buat.mjs                  # semua bab ke ../public/pdf
+    node buat.mjs 7 8              # bab tertentu sahaja
+    node buat.mjs --ujian /tmp/x   # ke folder lain untuk semakan
+
+Hasil: `<bab>.pdf` (lembaran), `skema-<bab>.pdf` (jawapan, dua halaman sekeping), `latihan.pdf` dan `skema.pdf` (22 bab). Skrip melaporkan teks yang terkeluar daripada kotak dan bab yang bukan 5 hingga 10 halaman.
+
+## Fail
+
+- `isi/a.mjs` hingga `isi/d.mjs`: soalan setiap bab, ditulis dalam Rumi. `j` ialah jenis halaman, `t` tajuk, `a` arahan.
+- `kamus.txt`: satu ejaan Jawi bagi setiap perkataan, dengan sumbernya. Betulkan ejaan di sini sahaja dan semua halaman serta skema ikut berubah. Perkataan yang tiada dalam kamus menghentikan skrip.
+- `jenis.mjs`: susun atur setiap jenis halaman. `hias.mjs`: kulit bab. `gaya.css`: rupa.
+- `garisan.mjs`: menukar ilustrasi `public/montaj` kepada lukisan garisan dalam `pic`.
+
+Beberapa ejaan mengikut aplikasi atau buku dan berbeza daripada kamus DBP; ia ditanda JawiZ dalam `kamus.txt`. Mintalah guru Jawi menyemaknya sebelum digunakan secara rasmi.

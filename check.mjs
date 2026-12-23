@@ -27,7 +27,9 @@ if (part === "data") {
     assert.equal(b.id, i + 1);
     for (const j of [0, 1]) assert.equal(new Set(b.pairs.map((a) => a[j])).size, b.pairs.length);
     for (const q of b.quiz) { assert(q.why && q.options[q.answer]); assert.equal(new Set(q.options).size, 3); }
-    assert(fs.readFileSync("dist/pdf/" + b.id + ".pdf").toString("ascii", 0, 4) === "%PDF");
+    for (const f of [b.id, "skema-" + b.id]) assert(fs.readFileSync("dist/pdf/" + f + ".pdf").toString("ascii", 0, 4) === "%PDF");
+    const helai = fs.readFileSync("dist/pdf/" + b.id + ".pdf", "latin1").match(/\/Type \/Page\b/g).length;
+    assert(helai >= 5 && helai <= 10 && helai === JSON.parse(fs.readFileSync("src/lembaran.json"))[b.id], "halaman lembaran bab " + b.id);
     sum += b.sections.length;
   }
   console.log(sum, "topik"); process.exit(0);

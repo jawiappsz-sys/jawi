@@ -1245,3 +1245,5 @@ header{padding:9px 0 13px}
 .sheetlinks .lime{flex-basis:100%}
 img[src^="/montaj/obj6"],img[src^="/montaj/obj7"],img[src="/montaj/obj80.webp"]{border-radius:18%}
 @media(max-width:345px){header .line{gap:4px}.kid span{max-width:35px}}
+
+.keylink{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;color:white;font-weight:800;text-decoration:underline;text-underline-offset:4px}

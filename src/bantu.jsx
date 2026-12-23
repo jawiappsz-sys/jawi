@@ -13,8 +13,8 @@ export const tips = {
     "Jika perkataannya belum biasa, baca topik bab itu dahulu.",
   ]],
   pdf: ["Cetak lembaran", "belajar", [
-    "Ketik satu bab untuk membuka latihan dan jawapannya dalam tab baharu.",
-    "“Cetak latihan” memuat turun 22 bab sekali gus. Skema jawapan ialah fail berasingan.",
+    "Ketik satu bab untuk membuka lembaran kerjanya dalam tab baharu. Setiap bab ada 9 atau 10 halaman.",
+    "“Cetak semua” memuat turun 22 bab sekali gus. Skema jawapan ialah fail berasingan, dan skema satu bab ada di halaman bab itu.",
     "Cetak pada kertas A4. Hitam putih sudah memadai.",
   ]],
   video: ["Video Jawi", "belajar", [

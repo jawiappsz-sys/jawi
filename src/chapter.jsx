@@ -198,6 +198,9 @@ function Path({ c, go, openLesson, data }) {
           </span>
         </button>
       </div>
+      <a className="keylink" href={"/pdf/skema-" + id + ".pdf"} target="_blank" rel="noreferrer">
+        Skema jawapan lembaran Bab {id}
+      </a>
     </>
   );
 }
