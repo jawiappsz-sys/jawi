@@ -3,6 +3,7 @@ import fs from "fs";
 import { chromium } from "playwright";
 import { jenis, j, kaya } from "./jenis.mjs";
 import { ayat, rawak, J } from "./kata.mjs";
+import { kurus } from "./kurus.mjs";
 import { kulit, pen, tanda } from "./hias.mjs";
 
 const arg = process.argv.slice(2), ujian = arg.includes("--ujian") ? arg[arg.indexOf("--ujian") + 1] : "", pilih = arg.filter((x) => /^\d+$/.test(x)).map(Number);
@@ -55,7 +56,7 @@ async function cetak(nama, badan, tajuk, datar) {
     return [...new Set(o)];
   });
   if (lebih.length) { salah += lebih.length; console.log(nama, lebih.slice(0, 12).join(" ; ")); }
-  await p.pdf({ path: (ujian || "../public/pdf") + "/" + nama + ".pdf", preferCSSPageSize: true, printBackground: true });
+  fs.writeFileSync((ujian || "../public/pdf") + "/" + nama + ".pdf", kurus(await p.pdf({ preferCSSPageSize: true, printBackground: true })));
   await p.close();
 }
 const kerja = [];

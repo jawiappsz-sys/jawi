@@ -194,7 +194,7 @@ if (part.startsWith("lebar")) {
 }
 if (part.startsWith("game-")) {
   // Fun Games: 22 bab, 22 game berbeza; hanya mesej daripada bingkai game itu disimpan
-  await seed(); await p.goto(base + "/permainan"); assert.equal(await p.locator(".arkedkad").count(), 22); assert(!(await p.locator("main").innerText()).includes("Arked"));
+  await seed(); await p.goto(base + "/permainan"); await p.locator(".arkedkad").first().waitFor(); assert.equal(await p.locator(".arkedkad").count(), 22); assert(!(await p.locator("main").innerText()).includes("Arked"));
   assert.equal(await p.locator(".arkedkad h3").allInnerTexts().then((a) => a.join("|")), book.map((b) => b.title).join("|"));
   const semua = new Set(), k = +part.split("-")[1];
   for (let i = k * 8; i < Math.min(22, k * 8 + 8); i++) {

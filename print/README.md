@@ -18,6 +18,7 @@ Hasil: `<bab>.pdf` (lembaran), `skema-<bab>.pdf` (jawapan, dua halaman sekeping)
 - `isi/a.mjs` hingga `isi/d.mjs`: soalan setiap bab, ditulis dalam Rumi. `j` ialah jenis halaman, `t` tajuk, `a` arahan.
 - `kamus.txt`: satu ejaan Jawi bagi setiap perkataan, dengan sumbernya. Betulkan ejaan di sini sahaja dan semua halaman serta skema ikut berubah. Perkataan yang tiada dalam kamus menghentikan skrip.
 - `jenis.mjs`: susun atur setiap jenis halaman. `hias.mjs`: kulit bab. `gaya.css`: rupa.
+- `kurus.mjs`: mengecilkan PDF tanpa mengubah rupa. Pakej laman perlu kekal sekitar 30 MB kerana muat naik 34 MB ditolak Netlify.
 - `garisan.mjs`: menukar ilustrasi `public/montaj` kepada lukisan garisan dalam `pic`.
 
 Beberapa ejaan mengikut aplikasi atau buku dan berbeza daripada kamus DBP; ia ditanda JawiZ dalam `kamus.txt`. Mintalah guru Jawi menyemaknya sebelum digunakan secara rasmi.
