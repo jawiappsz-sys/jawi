@@ -1,6 +1,6 @@
 # JawiZ
 
-PWA React + Vite dalam Bahasa Melayu. Gunakan Node 22.12+ dan npm ci, kemudian npm run dev. Bina dengan npm run build. Hanya dist diterbitkan. Gunakan npm run serve (meniru _redirects Netlify) dan jalankan npm test di terminal kedua dengan Chrome dipasang. Ujian menggunakan konteks pelayar sementara.
+PWA React + Vite dalam Bahasa Melayu. Gunakan Node 22.12+ dan npm ci, kemudian npm run dev. Bina dengan npm run build. Hanya dist diterbitkan. Push ke `main` menerbitkan sendiri ke Cloudflare Pages dan GitHub Pages (lihat SAMBUNG-CLAUDE.md, "Laman aplikasi dan cara terbit"). Gunakan npm run serve (meniru _redirects Netlify) dan jalankan npm test di terminal kedua dengan Chrome dipasang. Ujian menggunakan konteks pelayar sementara.
 
 ## Peta projek untuk Claude
 

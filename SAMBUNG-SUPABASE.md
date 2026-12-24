@@ -8,7 +8,7 @@ Pangkalan data, alamat laman dan `public/config.js` sudah disediakan. Tinggal me
 2. **Google Auth Platform → Get started**: nama aplikasi JawiZ, e-mel sokongan, pilih **External**.
 3. **Audience → Publish app**, supaya semua orang boleh masuk dan bukan penguji sahaja.
 4. **Clients → Create client → Web application**
-   - Authorized JavaScript origins: `https://jawiz.netlify.app`
+   - Authorized JavaScript origins: `https://jawizteacherila.netlify.app` dan `https://jawi-7zt.pages.dev`
    - Authorized redirect URIs: `https://malnzuyyhsarhwtbozqd.supabase.co/auth/v1/callback`
 5. Supabase → **Authentication → Sign In / Providers → Google**: hidupkan, tampal Client ID dan Client Secret, **Save**.
 
@@ -41,7 +41,7 @@ Apabila terbuka, sesiapa yang mempunyai pautan boleh membaca nama, e-mel dan kem
 
 ## Alamat laman berubah?
 
-Kemas kini **Authentication → URL Configuration** (Site URL dan Redirect URLs) serta Authorized JavaScript origins di Google.
+Kemas kini **Authentication → URL Configuration** (Site URL dan Redirect URLs) serta Authorized JavaScript origins di Google. Redirect URLs semasa termasuk `https://jawi-7zt.pages.dev/**`. Apabila domain sendiri dipasang, tambah `https://domain/**` di sini dahulu; jika tidak, log masuk kembali ke Site URL.
 
 ## Dashboard langsung
 
