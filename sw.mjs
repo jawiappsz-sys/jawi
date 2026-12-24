@@ -37,7 +37,7 @@ self.onfetch=e=>{
  if(u.pathname.startsWith('/g/')){ // arked: kunci tanpa ?bab, boleh dimain semula di luar talian
  e.respondWith(caches.match(u.pathname,{ignoreVary:true}).then(hit=>hit||fetch(req).then(res=>keep(u.pathname,res))));return}
  if(u.pathname.startsWith('/video/'))return // video pengajaran: terus ke rangkaian
- if(u.pathname.startsWith('/privasi'))return // halaman statik, bukan sebahagian aplikasi
+ if(u.pathname.startsWith('/privasi')||u.pathname.startsWith('/info'))return // halaman statik dan landing page, bukan sebahagian aplikasi
  if(req.mode==='navigate'&&!u.pathname.endsWith('.pdf')){if(!u.search)e.respondWith(fresh(req,'/index.html'));return}
  if(u.search)return
  if(u.pathname==='/config.js'){e.respondWith(fresh(req,'/config.js'));return}
