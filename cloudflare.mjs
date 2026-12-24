@@ -2,6 +2,7 @@
 // akan menindih semua fail. Jadi hanya halaman aplikasi ditulis semula; alamat lain mendapat 404.html secara automatik.
 //   Aplikasi:  npm run build:cloudflare            folder dist
 //   Dashboard: node cloudflare.mjs dashboard       folder dist-dashboard
+//   Landing page: node cloudflare.mjs landing       folder dist-landing
 import fs from "node:fs";
 const alamat = "https://jawi-7zt.pages.dev"; // tukar di sini apabila domain sendiri dipasang
 const tulis = (ke, halaman) => {
@@ -13,6 +14,10 @@ if (process.argv[2] === "dashboard") {
   fs.rmSync("dist-dashboard", { recursive: true, force: true });
   fs.cpSync("dashboard", "dist-dashboard", { recursive: true });
   tulis("dist-dashboard", ["murid", "murid/*", "aktiviti", "log-masuk", "bab", "contoh", "cikgu"]); // cikgu: alamat lama, kembali ke Utama
+} else if (process.argv[2] === "landing") {
+  fs.rmSync("dist-landing", { recursive: true, force: true });
+  fs.cpSync("landing", "dist-landing", { recursive: true });
+  console.log("dist-landing sedia untuk Cloudflare Pages");
 } else {
   for (const f of ["index.html", "sitemap.xml", "robots.txt"]) fs.writeFileSync("dist/" + f, fs.readFileSync("dist/" + f, "utf8").replaceAll("https://jawiz.netlify.app", alamat));
   tulis("dist", ["bab", "bab/*", "permainan", "lembaran", "video", "hasil", "profil", "panduan", "panduan/*", "guru", "ibu-bapa", "masuk"]);
