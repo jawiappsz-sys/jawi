@@ -1,8 +1,19 @@
-// Sediakan dist untuk Cloudflare Pages.  Perintah binaan di Cloudflare: npm run build:cloudflare   Folder: dist
-// Cloudflare tidak menerima peraturan 404 Netlify, dan "/* /index.html 200" akan menindih semua fail.
-// Hanya halaman aplikasi ditulis semula; alamat lain mendapat 404.html secara automatik.
+// Sediakan folder untuk Cloudflare Pages. Cloudflare tidak menerima peraturan 404 Netlify, dan "/* /index.html 200"
+// akan menindih semua fail. Jadi hanya halaman aplikasi ditulis semula; alamat lain mendapat 404.html secara automatik.
+//   Aplikasi:  npm run build:cloudflare            folder dist
+//   Dashboard: node cloudflare.mjs dashboard       folder dist-dashboard
 import fs from "node:fs";
-const halaman = ["bab", "bab/*", "permainan", "lembaran", "video", "hasil", "profil", "panduan", "panduan/*", "guru", "ibu-bapa", "masuk"];
-fs.writeFileSync("dist/_redirects", halaman.map((h) => `/${h} / 200`).join("\n") + "\n");
-for (const f of ["netlify.toml", "BACA-SAYA.txt"]) fs.rmSync("dist/" + f, { force: true });
-console.log("dist sedia untuk Cloudflare Pages");
+const alamat = "https://jawi-7zt.pages.dev"; // tukar di sini apabila domain sendiri dipasang
+const tulis = (ke, halaman) => {
+  fs.writeFileSync(ke + "/_redirects", halaman.map((h) => `/${h} / 200`).join("\n") + "\n");
+  for (const f of ["netlify.toml", "BACA-SAYA.txt"]) fs.rmSync(ke + "/" + f, { force: true });
+  console.log(ke, "sedia untuk Cloudflare Pages");
+};
+if (process.argv[2] === "dashboard") {
+  fs.rmSync("dist-dashboard", { recursive: true, force: true });
+  fs.cpSync("dashboard", "dist-dashboard", { recursive: true });
+  tulis("dist-dashboard", ["murid", "murid/*", "aktiviti", "log-masuk", "bab", "contoh", "cikgu"]); // cikgu: alamat lama, kembali ke Utama
+} else {
+  for (const f of ["index.html", "sitemap.xml", "robots.txt"]) fs.writeFileSync("dist/" + f, fs.readFileSync("dist/" + f, "utf8").replaceAll("https://jawiz.netlify.app", alamat));
+  tulis("dist", ["bab", "bab/*", "permainan", "lembaran", "video", "hasil", "profil", "panduan", "panduan/*", "guru", "ibu-bapa", "masuk"]);
+}
