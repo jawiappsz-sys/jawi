@@ -75,3 +75,11 @@ a.nama { text-decoration: underline; text-decoration-color: #cbb8ee; text-underl
 .kepala-jadual button { min-height: 40px; border-radius: 12px; font-size: 14px; font-weight: 800; } .kepala-jadual button:nth-of-type(-n+2) { justify-self: start; padding: 0 10px; margin-left: -10px; } .kepala-jadual button:hover { background: #f0eaff; } .kepala-jadual button[aria-pressed="true"] { color: var(--ungu); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .tarikh { font-size: 14.5px; color: var(--lembut); white-space: nowrap; }
 .isi small > i { display: inline; }
+
+/* Siapa yang masuk: satu kad seorang, baris baharu menyala sekejap */
+.hadir { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.hadir li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 18px; background: #f7f3ff; min-width: 0; }
+.hadir .isi { flex: 1; min-width: 0; } .hadir .nama, .hadir small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hadir .tanda { flex: none; } .hadir .tanda:not(.hijau) { background: #fff; }
+.hadir .baharu { background: #eefcd6; box-shadow: inset 0 0 0 2px #a9e83a; }
+.senarai .baharu { background: #f3fde2; border-radius: 14px; }

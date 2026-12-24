@@ -42,3 +42,9 @@ Apabila terbuka, sesiapa yang mempunyai pautan boleh membaca nama, e-mel dan kem
 ## Alamat laman berubah?
 
 Kemas kini **Authentication → URL Configuration** (Site URL dan Redirect URLs) serta Authorized JavaScript origins di Google.
+
+## Dashboard langsung
+
+- `dashboard/js/langsung.js` menyemak log masuk baharu setiap 5 saat dan menyegarkan halaman setiap 15 saat selagi tab kelihatan. Tiada perubahan pangkalan data diperlukan.
+- Aplikasi menghantar tanda hadir setiap 45 saat semasa digunakan (`hadir` dalam `src/cloud.js`). Ia ditumpang pada rekod `last` (medan `h`), jadi `jawiz_peserta.aktif` berubah tanpa menambah sejarah. "Dalam talian" bermaksud aktif dalam dua minit terakhir.
+- Ujian: `npm run test:langsung` (aplikasi di 4612, dashboard di 4615) membuka beberapa murid serentak dengan akaun tiruan dan menyemak dashboard tanpa memuat semula.

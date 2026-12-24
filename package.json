@@ -10,6 +10,7 @@
     "test:muzik": "node check-muzik.mjs",
     "test:sql": "node check-sql.mjs",
     "test:akaun": "node check-akaun.mjs",
+    "test:langsung": "node check-langsung.mjs",
     "test:dashboard": "node check-dashboard-sql.mjs && node check-dashboard.mjs",
     "dashboard": "node dashboard-data.mjs",
     "serve:dashboard": "node layan.mjs dashboard 4615",

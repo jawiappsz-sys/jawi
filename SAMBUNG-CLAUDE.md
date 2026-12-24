@@ -36,3 +36,9 @@ Siap: laluan bab Baca → Main → Kuiz → Pelekat, butang kembali selaras, uji
 
 ### Fail logo
 art/baru/logo.jpeg ialah fail asal pengguna. art/baru/logo-alpha.png ialah versi lutsinar untuk skrin. Jalankan node logo.mjs untuk membina semula public/jawiz.webp dan ikon 192 serta 512. Lembaran kerja menggunakan cetakan kelabu di atas kertas putih.
+
+## Dua laman aplikasi (24 Disember 2026)
+
+- **jawizteacherila.netlify.app** ialah laman utama dan tumpuan semua kerja baharu. Dibina sendiri daripada repo ini setiap kali `main` ditolak. Log masuk Google kekal, jadi `public/config.js` MESTI kekal bersambung Supabase.
+- **jawiz.netlify.app** tidak lagi mempunyai log masuk Google dan tidak perlu diubah lagi. Jika terpaksa diterbitkan semula: `npm run build && node tanpa-login.mjs <folder baharu>`, kemudian terbitkan folder itu sahaja. Jangan terbitkan `dist` terus ke sana, kerana log masuk akan muncul semula.
+- Petunjuk akaun dalam panduan dan Profil hilang sendiri apabila `config.js` kosong (`enabled` dalam `src/cloud.js`).

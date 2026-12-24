@@ -42,10 +42,10 @@ export function ikutHari(list) {
   return out;
 }
 let undur;
-export function pesan(t) {
+export function pesan(t, lama = 3600) {
   const el = document.getElementById("pesan");
   el.textContent = t;
   el.className = "ada";
   clearTimeout(undur);
-  undur = setTimeout(() => (el.className = ""), 3600);
+  undur = setTimeout(() => (el.className = ""), lama);
 }

@@ -50,7 +50,7 @@ console.log("1. Suis mati: data tertutup. Suis hidup: terus terbuka tanpa log ma
 const p = await buka(); await ada(p, "Selamat datang, Cikgu!");
 assert.equal(await p.locator(".kad b").first().innerText(), "3"); assert.equal(await p.locator(".lajur").count(), 14);
 await p.locator("[data-hari='7']").click(); await p.waitForFunction(() => document.querySelectorAll(".lajur").length === 7);
-await p.locator(".lajur").last().hover(); await p.locator("#petua").getByText("murid aktif").waitFor();
+await p.locator(".lajur").last().scrollIntoViewIfNeeded(); await p.waitForTimeout(150); await p.locator(".lajur").last().hover(); await p.locator("#petua").getByText("murid aktif").waitFor();
 await p.locator("nav a", { hasText: "Murid" }).click(); await p.waitForSelector(".orang-semua"); assert.equal(await p.locator(".orang-semua .orang").count(), 3);
 assert.equal(await p.locator(".siapa b", { hasText: "<img src=x>" }).count(), 1); assert.equal(await p.locator("img[src='x']").count(), 0); assert.equal(await p.evaluate(() => window.bocor), undefined);
 await p.setViewportSize({ width: 1440, height: 900 }); await p.locator("[data-susun='topik']").click(); assert.equal(await p.locator("select").inputValue(), "topik"); await p.locator("[data-susun='nama']").click(); assert.equal(await p.locator(".siapa b").last().innerText(), "Aina"); assert.equal(await p.locator(".orang-semua .pc:visible").count(), 6);

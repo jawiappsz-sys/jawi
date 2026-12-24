@@ -29,3 +29,11 @@ nav a[aria-current] { background: linear-gradient(#d3ff78, #a9e83a); color: #264
 .rangka-muat i { height: 130px; border-radius: 26px; background: #ffffff1a; animation: denyut 1s infinite alternate; }
 @keyframes denyut { to { opacity: .45; } }
 @media (max-width: 360px) { header { gap: 8px; } header img { width: 74px; } header > div { gap: 7px; } .cap { padding: 5px 10px; font-size: 14px; } }
+/* Penunjuk sambungan langsung */
+.langsung { display: flex; align-items: center; gap: 8px; color: #e9dcff; font-weight: 800; font-size: 14.5px; }
+.langsung i { width: 10px; height: 10px; border-radius: 50%; background: #a9e83a; box-shadow: 0 0 0 0 #a9e83a99; animation: nadi 2s infinite; }
+.langsung.putus { color: #ffd0a0; } .langsung.putus i { background: #ff9d3b; animation: none; }
+@keyframes nadi { 70%, to { box-shadow: 0 0 0 8px #a9e83a00; } }
+@media (max-width: 400px) { .langsung { font-size: 13px; gap: 6px; } }
+@media (max-width: 360px) { .langsung { font-size: 12px; gap: 5px; } .cap { padding: 5px 8px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .langsung i { animation: none; } }

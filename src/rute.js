@@ -1,5 +1,6 @@
 // Alamat mesra: /bab/3-sambung-huruf-jawi/nota/1, /bab/3-.../main/cari-planet, /panduan/belajar
 // Kod dalaman kekal { p, id, sub }. Alamat lama (#nota/3/0) masih dibuka dan ditukar.
+import { enabled } from "./cloud";
 import { book } from "./progress";
 import { arked } from "./arked";
 export const slug = (s) =>
@@ -28,7 +29,7 @@ const inside = {
   // Game bab: /bab/6-.../main/lompat-jawi
   ...Object.fromEntries(arked.map(([k]) => [k, "main/" + k])),
 };
-export const guides = ["belajar", "akaun", "pasang", "soalan"];
+export const guides = ["belajar", ...(enabled ? ["akaun"] : []), "pasang", "soalan"];
 // Halaman yang sudah dibuang: pautan lama dibuka di tempat yang paling hampir
 const moved = {
   guru: { p: "panduan" },

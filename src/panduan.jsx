@@ -12,12 +12,14 @@ import {
   UserRound,
   Compass,
 } from "lucide-react";
+import { enabled } from "./cloud";
+// Laman tanpa log masuk: semua petunjuk akaun Google tidak ditunjukkan
 const roles = [
   ["belajar", "Cara belajar", "Dari pilih bab sampai dapat pelekat", BookOpen],
   ["akaun", "Akaun Google", "Simpan kemajuan dan sambung di peranti lain", UserRound],
   ["pasang", "Pasang di telefon", "Buka JawiZ seperti aplikasi biasa", Smartphone],
-  ["soalan", "Soalan lazim", "Kemajuan hilang, tiada bunyi, dua pengguna", CircleHelp],
-];
+  ["soalan", "Soalan lazim", enabled ? "Kemajuan hilang, tiada bunyi, dua pengguna" : "Kemajuan hilang, tiada bunyi, pasang aplikasi", CircleHelp],
+].filter(([k]) => enabled || k !== "akaun");
 // [gambar, tajuk, ayat, butang, tujuan]
 const guides = {
   belajar: {
@@ -49,7 +51,7 @@ const install = [
   ["Komputer", "Buka JawiZ dalam Chrome atau Edge.", "Klik ikon pasang di hujung bar alamat.", "Klik Pasang."],
 ];
 const faq = [
-  ["Kemajuan saya hilang. Kenapa?", "Tanpa akaun, kemajuan disimpan dalam pelayar pada peranti itu sahaja. Masuk dengan Google supaya kemajuan disimpan dalam akaun dan muncul pada peranti lain."],
+  ["Kemajuan saya hilang. Kenapa?", enabled ? "Tanpa akaun, kemajuan disimpan dalam pelayar pada peranti itu sahaja. Masuk dengan Google supaya kemajuan disimpan dalam akaun dan muncul pada peranti lain." : "Kemajuan disimpan dalam pelayar pada peranti itu sahaja. Buka JawiZ dalam pelayar dan peranti yang sama, dan jangan kosongkan data pelayar."],
   ["Bolehkah dua orang guna satu telefon?", "Boleh. Log keluar dalam Profil, kemudian masuk dengan akaun Google yang lain. Kemajuan setiap akaun berasingan."],
   ["Sudah belajar tanpa akaun. Hilangkah jika log masuk?", "Tidak. Kemajuan pada peranti itu dipindahkan ke akaun Google yang pertama masuk."],
   ["Google tidak membenarkan log masuk.", "Buka JawiZ dalam Chrome atau Safari. Google menyekat log masuk daripada pelayar dalam aplikasi seperti Instagram dan Facebook."],
@@ -60,9 +62,9 @@ const faq = [
   ["Bagaimana mendapat pelekat?", "Jawab semua soalan kuiz bab dengan tepat pada cubaan pertama. Kuiz boleh diulang seberapa banyak kali."],
   ["Kenapa video belum ada?", "Video dimuat naik mengikut bab apabila siap. Sementara itu, setiap topik mempunyai kad bergerak."],
   ["Bagaimana menukar nama atau watak?", "Ketik gambar watak di penjuru atas, tukar nama atau watak, kemudian ketik “Simpan profil”."],
-];
+].filter(([q]) => enabled || !/dua orang|log masuk/.test(q));
 export function Panduan({ page, go, tour, install: prompt }) {
-  const g = guides[page];
+  const g = (enabled || page !== "akaun") && guides[page];
   if (g)
     return (
       <>

@@ -37,8 +37,11 @@ if (part === "data") {
 const browser = await chromium.launch({ channel: "chrome" });
 const width = part.startsWith("lebar") ? +part.split("-")[1] : 390;
 const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce", serviceWorkers: part === "luartalian" ? "allow" : "block" });
-// Ujian tetamu: tanpa Supabase. Log masuk Google diuji dalam check-akaun.mjs
-if (part !== "luartalian") await ctx.route("**/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: "window.JAWIZ_CONFIG={}" }));
+// Ujian tetamu: Supabase tiruan yang kosong. Log masuk Google diuji dalam check-akaun.mjs
+if (part !== "luartalian") {
+  await ctx.route("**/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: 'window.JAWIZ_CONFIG={supabaseUrl:"https://contoh.supabase.co",supabaseKey:"kunci-ujian"}' }));
+  await ctx.route("https://contoh.supabase.co/**", (r) => r.fulfill({ status: 200, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" }, contentType: "application/json", body: r.request().url().includes("/settings") ? '{"external":{"google":false}}' : "[]" }));
+}
 const p = await ctx.newPage(), errors = [];
 p.setDefaultTimeout(8000);
 p.on("pageerror", (e) => errors.push(e.message));

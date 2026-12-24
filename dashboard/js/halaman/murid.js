@@ -19,7 +19,8 @@ function jadual() {
 const sel = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replaceAll('"', '""') + '"'; };
 export default {
   tajuk: "Murid", segar: true,
-  async muat(api) { data = await api("peserta"); return data; },
+  muat: (api) => api("peserta"),
+  terima(d) { data = d; },
   papar() {
     return html`<div class="atas"><h1>Murid</h1><button class="lembut" data-eksport>${ikon("turun", 20)} Excel</button></div>
     <label class="cari">${ikon("cari")}<input type="search" placeholder="Cari nama atau e-mel" aria-label="Cari nama atau e-mel" value="${cari}"></label>

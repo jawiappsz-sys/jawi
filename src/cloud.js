@@ -64,7 +64,12 @@ export async function loadCloud(a) {
   const rows = ok(
     await (await client).from("jawiz_progress").select("activity,value").eq("owner", a.id),
   );
-  return Object.fromEntries(rows.map((r) => [r.activity, r.value]));
+  // "last" tanpa bab hanyalah tanda hadir, bukan tempat terakhir belajar
+  return Object.fromEntries(rows.filter((r) => r.activity !== "last" || r.value?.id).map((r) => [r.activity, r.value]));
+}
+// Tanda hadir untuk dashboard cikgu. Ditumpang pada "last" supaya waktu aktif berubah tanpa menambah sejarah.
+export async function hadir(a, last) {
+  ok(await (await client).from("jawiz_progress").upsert([{ owner: a.id, activity: "last", value: { ...last, h: Date.now() } }]));
 }
 export async function saveCloud(a, items) {
   const rows = Object.entries(items).map(([activity, value]) => ({

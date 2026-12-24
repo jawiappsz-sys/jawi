@@ -4,7 +4,7 @@ import { muka, kad, status, barisAktiviti, senaraiHari, kosong, bar, bintang } f
 import { ikutBab, jumlahTopik } from "../kemajuan.js";
 let o;
 export default {
-  tajuk: "Rekod murid", induk: "murid",
+  tajuk: "Rekod murid", induk: "murid", segar: true,
   async muat(api, id) { o = /^[0-9a-f-]{36}$/i.test(id) ? await api("seorang", { p_id: id }) : null; return o; },
   papar(o) {
     if (!o) return html`<a class="kembali" href="/murid">${ikon("kembali")} Murid</a><section class="panel">${kosong("Murid ini tidak ditemui. Akaunnya mungkin sudah dipadam.", 2)}</section>`;

@@ -25,7 +25,7 @@ import { Play, tone } from "./play";
 import { Profile, Welcome } from "./profile";
 import { Home, List, menu } from "./home";
 import { Results, modeNames } from "./results";
-import { client, currentAccount, googleLast, googleReady, loadCloud, saveCloud } from "./cloud";
+import { client, currentAccount, googleLast, googleReady, hadir, loadCloud, saveCloud } from "./cloud";
 import { book, read, store, merge, diff, starsOf, gamesOf, markDay, spellable } from "./progress";
 import { url, parse, legacy } from "./rute";
 import { jaga, pesan } from "./jaga";
@@ -54,7 +54,7 @@ const names = {
 };
 const guideNames = {
   belajar: "Cara belajar",
-  akaun: "Akaun Google",
+  ...(client && { akaun: "Akaun Google" }),
   pasang: "Pasang aplikasi",
   soalan: "Soalan lazim",
 };
@@ -205,6 +205,7 @@ function App() {
     who = account?.id || "guest",
     ref = useRef(),
     loaded = useRef(0),
+    synced = useRef(""),
     spot = useRef(history.state?.n || 0),
     undo = useRef(false),
     title = useRef();
@@ -267,6 +268,8 @@ function App() {
       write(all);
       warn("");
       await flush(a);
+      synced.current = a.id;
+      hadir(a, read(a.id).last).catch(() => {});
     } catch {
       warn("Rekod awan tidak dapat dibuka. Kemajuan disimpan pada peranti.");
       wait(true);
@@ -296,7 +299,11 @@ function App() {
       };
       requestAnimationFrame(settle);
     };
-    const online = () => flush();
+    // Rekod awan yang gagal dibuka semasa tiada Internet dibuka semula sebaik sahaja talian kembali
+    const online = () => {
+      const a = ref.current.account;
+      return a && synced.current !== a.id && !jaga.on ? openAccount() : flush();
+    };
     // Aplikasi dibuka semula selepas lama ditinggalkan: ambil kemajuan daripada peranti lain
     const wake = () => {
       if (document.visibilityState !== "visible" || !ref.current.account || jaga.on) return;
@@ -367,6 +374,34 @@ function App() {
       window.removeEventListener("jawiz-baharu", fresh);
     };
   }, []);
+  // Dashboard cikgu menunjukkan siapa yang sedang membuka JawiZ. Peranti yang ditinggalkan tidak dikira.
+  useEffect(() => {
+    if (!account) return;
+    let used = Date.now(), sent = Date.now();
+    const use = () => (used = Date.now());
+    const ping = () => {
+      // Sentuhan di dalam game berlaku dalam bingkai sendiri dan tidak kelihatan di sini
+      const limit = document.activeElement?.tagName === "IFRAME" ? 12e5 : 3e5;
+      if (document.visibilityState !== "visible" || synced.current !== account.id) return;
+      if (Date.now() - used > limit || Date.now() - sent < 4e4) return;
+      sent = Date.now();
+      hadir(account, read(account.id).last).catch(() => {});
+    };
+    const seen = () => {
+      if (document.visibilityState !== "visible") return;
+      use();
+      ping();
+    };
+    const events = ["pointerdown", "keydown", "scroll"];
+    events.forEach((e) => window.addEventListener(e, use, { passive: true, capture: true }));
+    document.addEventListener("visibilitychange", seen);
+    const t = setInterval(ping, 45e3);
+    return () => {
+      clearInterval(t);
+      events.forEach((e) => window.removeEventListener(e, use, { capture: true }));
+      document.removeEventListener("visibilitychange", seen);
+    };
+  }, [account?.id]);
   useEffect(() => {
     document.title = tabTitle(at);
   }, [at]);

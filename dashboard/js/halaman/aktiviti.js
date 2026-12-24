@@ -1,14 +1,15 @@
 import { html, pesan } from "../bantu.js";
-import { barisAktiviti, senaraiHari, kosong, pilihan } from "../komponen.js";
+import { barisAktiviti, senaraiHari, kosong, pilihan, cantum } from "../komponen.js";
 import { bab } from "../data-bab.js";
 let siapa = "murid", jenis = "", noBab = "", list = [], habis = false, hos;
 const hujah = () => ({ p_cikgu: siapa === "cikgu", p_jenis: jenis || null, p_bab: noBab ? +noBab : null });
 export default {
-  tajuk: "Aktiviti", segar: () => list.length <= 50,
+  tajuk: "Aktiviti", segar: true,
   async muat(api, _, tanya) {
     if (tanya.get("siapa")) siapa = tanya.get("siapa") === "cikgu" ? "cikgu" : "murid";
-    list = await api("aktiviti", hujah()); habis = list.length < 50;
+    return api("aktiviti", hujah());
   },
+  terima(d, auto) { const c = cantum(list, d, auto); list = c.list; habis = c.habis ?? habis; },
   papar() {
     const belajar = html`<section class="panel">
       <div class="penapis dalam">${pilihan("jenis", [["", "Semua"], ["baca", "Baca"], ["main", "Main"], ["kuiz", "Kuiz"]], jenis)}<label class="susun">Bab <select><option value="">Semua bab</option>${bab.map((b) => html`<option value="${b.id}" ${String(b.id) === noBab ? "selected" : ""}>${b.id}. ${b.tajuk}</option>`)}</select></label></div>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { login, logout, removeAccount } from "./cloud";
+import { enabled, login, logout, removeAccount } from "./cloud";
 import {
   Camera,
   Check,
@@ -149,7 +149,7 @@ export function Profile({ account, google, pending, profile, save, install, go, 
             </>
           )}
           <p className="fine">
-            Tanpa akaun · Kemajuan disimpan dalam pelayar ini sahaja.
+            {enabled && "Tanpa akaun · "}Kemajuan disimpan dalam pelayar ini sahaja.
           </p>
         </>
       )}
@@ -160,7 +160,7 @@ export function Profile({ account, google, pending, profile, save, install, go, 
         <div>
           Panduan
           <br />
-          <small>Cara belajar, akaun dan soalan lazim</small>
+          <small>{enabled ? "Cara belajar, akaun dan soalan lazim" : "Cara belajar dan soalan lazim"}</small>
         </div>
         <ChevronRight />
       </button>
