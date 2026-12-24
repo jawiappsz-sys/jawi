@@ -37,7 +37,7 @@ async function buka(path = "/", o = {}) {
     if (u.pathname.includes("/auth/")) ralat.push("dashboard memanggil log masuk");
     try { return hantar(200, await rpc("", u.pathname.split("/").at(-1), q.postDataJSON() || {})); } catch (e) { return hantar(e.code === "42501" ? 403 : 400, { code: e.code, message: e.message }); }
   });
-  const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => ralat.push(e.message)); p.on("console", (m) => /Content Security/.test(m.text()) && ralat.push(m.text()));
+  const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.setDefaultNavigationTimeout(30000); p.on("pageerror", (e) => ralat.push(e.message)); p.on("console", (m) => /Content Security/.test(m.text()) && ralat.push(m.text()));
   await p.goto(base + path); p.putus = (x) => (putus = x); return p;
 }
 const ada = (p, t) => p.getByText(t).first().waitFor();

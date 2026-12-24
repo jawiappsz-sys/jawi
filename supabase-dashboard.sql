@@ -60,7 +60,9 @@ begin
  return v;
 end $$;
 create or replace view jawiz_dalaman.orang as
-select p.id, p.nama, p.watak, u.email as emel, p.daftar, p.aktif, (c.emel is not null) as cikgu
+select p.id, p.nama, p.watak, u.email as emel, p.daftar,
+ greatest(p.aktif,(select max(l.masa) from jawiz_dalaman.log_masuk l where l.owner=p.id)) as aktif, -- log masuk juga dikira aktif
+ (c.emel is not null) as cikgu
 from public.jawiz_peserta p join auth.users u on u.id=p.id left join jawiz_dalaman.cikgu c on c.emel=lower(u.email);
 
 create or replace function public.jawiz_dash_saya() returns jsonb

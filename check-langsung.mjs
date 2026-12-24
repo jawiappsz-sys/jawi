@@ -19,7 +19,7 @@ const orang = ["aina", "danish", "hana", "iman", "cikgu"], uid = (w) => "0000000
 const lama = "00000000-0000-4000-8000-000000000099";
 await db.query("insert into auth.users(id,email) values($1,'lama@example.com')", [lama]);
 await db.query("update jawiz_peserta set nama='Lama', aktif=now()-interval '3 days' where id=$1", [lama]);
-await db.query("insert into jawiz_dalaman.log_masuk(owner,peranti,masa) select $1,'Windows · Chrome',now()-g*interval '1 hour' from generate_series(70,1,-1) g", [lama]);
+await db.query("insert into jawiz_dalaman.log_masuk(owner,peranti,masa) select $1,'Windows · Chrome',now()-interval '3 days'-g*interval '1 hour' from generate_series(70,1,-1) g", [lama]);
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 let lock = Promise.resolve();
 const giliran = (f) => (lock = lock.catch(() => {}).then(f));
@@ -114,7 +114,7 @@ await a.reload(); await a.waitForSelector(".dock");
 for (let i = 0; i < 60 && !((await terakhir()).h > Date.now() - 5000); i++) await a.waitForTimeout(100);
 const v = await terakhir(); assert.equal(v.id, 2); assert(v.h > Date.now() - 9000 && v.t < v.h);
 assert.equal((await sql("select count(*)::int n from jawiz_sejarah"))[0].n, 2);
-await b.context().close(); await sql("update jawiz_peserta set aktif=now()-interval '3 minutes' where id=$1", [uid("danish")]);
+await b.context().close(); await sql("update jawiz_peserta set aktif=now()-interval '3 minutes' where id=$1", [uid("danish")]); await sql("update jawiz_dalaman.log_masuk set masa=masa-interval '3 minutes' where owner=$1", [uid("danish")]);
 await utama.waitForFunction(() => { const l = [...document.querySelectorAll(".hadir li")].find((l) => l.innerText.includes("Danish")); return l && !l.innerText.includes("Dalam talian"); });
 console.log("5. Tanda hadir tidak menukar kemajuan, dan padam apabila murid pergi");
 

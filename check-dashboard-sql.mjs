@@ -51,6 +51,9 @@ const satu = await call(1, "jawiz_dash_seorang", id(3)); assert.equal(satu.sejar
 const akt = await call(1, "jawiz_dash_aktiviti", false); assert.equal(akt.length, 3); assert.equal((await call(1, "jawiz_dash_aktiviti", true)).length, 1);
 assert.equal((await call(1, "jawiz_dash_aktiviti", false, "kuiz", 2)).length, 1); assert.equal((await call(1, "jawiz_dash_aktiviti", false, null, null, akt[0].masa, akt[0].id)).length, 2);
 assert.equal((await call(1, "jawiz_dash_masuk", null)).length, 4);
+// Log masuk hari ini dikira aktif walaupun rekod peserta masih lama
+await db.query("update jawiz_peserta set aktif=now()-interval '3 days' where id=$1", [id(4)]);
+assert.equal((await call(1, "jawiz_dash_ringkasan", 7)).aktif_hari, 4); assert(Date.now() - new Date((await call(1, "jawiz_dash_peserta")).find((x) => x.id === id(4)).aktif) < 6e4);
 console.log("2. Angka laporan betul");
 
 await call(1, "jawiz_dash_tambah_cikgu", " Biasa@Example.com "); await assert.rejects(call(1, "jawiz_dash_tambah_cikgu", "bukan emel"), /check constraint/);
