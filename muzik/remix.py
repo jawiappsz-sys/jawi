@@ -1,8 +1,9 @@
-"""9 remix daripada lagu milik pemilik JawiZ (instrumental). Lagu asal TIDAK disimpan dalam repo.
+"""17 remix daripada lagu milik pemilik JawiZ (instrumental): 9 untuk game bab, 8 untuk kuiz, permainan belajar dan nota. Lagu asal TIDAK disimpan dalam repo.
 Guna: python3 muzik/remix.py <folder lagu-1.wav..lagu-7.wav> <folder keluaran> [game ...]
 Setiap remix: ambil dua bahagian 8 bar, tukar laju dan nada, susun semula, kemudian tambah dram, bes dan melodi baharu yang ikut kod lagu itu."""
 from enjin import *
 import sys
+# 1 playful-learning-groove, 2 tek-tek-launch, 3 warm-welcome, 4 a-vs-b-groove, 5 gemi-app-showcase, 6 lets-learn-something-useful, 7 bright-clever
 # bpm asal dan masa satu ketukan pertama bar (saat)
 SUMBER = {1: (102.55, 63.341), 2: (132.0, 16.796), 3: (109.10, 18.576), 4: (99.05, 87.970), 5: (116.0, 93.657), 6: (116.0, 35.300), 7: (103.5, 23.664)}
 MAJ, MIN = (0, 2, 4, 5, 7, 9, 11), (0, 2, 3, 5, 7, 8, 10)
@@ -105,7 +106,50 @@ def bola(F):  # Bola Rimau: house ceria
     s.petik("piano", "piano", 65, "x..x..x...x..x..", .2, 1.4); s.arp("arp", "pluk", 77, "0.1.2.3.2.1.3.2.", .13, 1, .5, range(8, 16))
     s.dram(range(16), kick4="x...x...x...x...", tepuk="....x.......x...", hatbuka="..o...o...o...o.", shaker="o-o-o-o-o-o-o-o-", conga="......o.......o.", conga2="...o......o.....")
     s.gagap(7, 2, 8); s.gagap(15, 3, 4); s.naik(7, .08); s.pam("asal", .4); s.pam("piano", .3); s.fx("piano", .18); s.fx("arp", .25, .25); return s.campur(dram=.55, asal=.82)
-REMIX = {"gelembung-jawi": gelembung, "kilat-jawi": kilat, "kebun-jawi": kebun, "pinball-jawi": pinball, "turbo-jawi": turbo, "terbang-hamzah": terbang, "teka-jawi": teka, "kad-kembar": kad, "bola-jawi": bola}
+# ---------- kuiz, permainan belajar dan nota: lebih ringan supaya soalan mudah dibaca ----------
+def kuiz1(F):  # Kuiz Jawi 1: pentas kuiz ceria
+    s = Remix(F, 1, 1, [44.6, 7.2], (0, MAJ), lo=100, hi=9000); s.bes("0...0...5...0...", "besakustik", .6, 3)
+    s.petik("pizz", "pizz", 66, "x..o..x...x.o...", .24, 1.5); s.arp("arp", "vibra", 76, "0.....2...1.....", .16, 3, .4)
+    s.dram(range(16), kicklembut="x.......x.x.....", jentik="....x.......x...", shaker="-.o.-.o.-.o.-.o.", kayu="x...........o...")
+    s.gagap(15, 3, 2); s.pam("asal", .2); s.fx("pizz", .2); s.fx("arp", .4, .25); return s.campur(dram=.45, asal=.8)
+def kuiz2(F):  # Kuiz Jawi 2: detik jam, marimba dan bes berjalan
+    s = Remix(F, 5, -1, [25.4, 157.8], (10, MAJ), lo=110, hi=9000); s.bes("0..5..0.8...5...", "besakustik", .6, 2.5)
+    s.arp("arp", "marimba", 74, "0..1..2...1.3...", .22, 1.5, .4); s.petik("kunci", "rhodes", 63, "x.......x.......", .13, 6)
+    s.dram(range(16), kicklembut="x.....x...x.....", rim="....o.......o...", kayu="x...x...x...x...", kayu2="..-...-...-...-.", hat="..-...-...-...-.")
+    s.gagap(7, 3, 2); s.pam("asal", .2); s.fx("arp", .25, .2); s.fx("kunci", .2); return s.campur(dram=.45, asal=.78)
+def kuiz3(F):  # Kuiz Jawi 3: funk santai
+    s = Remix(F, 4, 0, [15.4, 54.1], (11, MIN), lo=110, hi=9000); s.bes("0..0....5..0..8.", "bes", .6)
+    s.petik("organ", "organ", 65, "..x...x...x..o..", .13, 1.2); s.arp("arp", "kalimba", 77, "2...1...0...1.2.", .2, 2, .4)
+    s.dram(range(16), kicklembut="x.....x.x.......", jentik="....x.......x...", hat="o.-.o.-.o.-.o.-.", conga2="......o......o..")
+    s.gagap(15, 3, 2); s.pam("asal", .25); s.fx("organ", .2); s.fx("arp", .3, .25); return s.campur(dram=.48, asal=.8)
+def cari(F):  # Cari Planet: terapung di angkasa
+    s = Remix(F, 6, -2, [35.3, 1.8], (0, MAJ), lo=160, hi=6500); s.bes("0.......0.......", v=.55, d=7)
+    for h in range(32): [s.not_("pad", "padlembut", m, h * 8, 7.8, .15, .3 * (-1) ** h) for m in s.v(h, 66)]
+    s.arp("arp", "vibra", 78, "0...2...1...3...", .16, 4, .7); s.arp("kelip", "loceng", 88, "..........2.....", .07, 2, .8)
+    s.dram(range(16), kicklembut="x.......x.......", shaker="..o...o...o...o.", rim="............o...")
+    s.pam("pad", .3); s.fx("arp", .6, .4); s.fx("kelip", .8, .45); s.fx("pad", .4); s.fx("asal", .15); return s.campur(dram=.42, asal=.7, pad=1.1)
+def padan(F):  # Padan Bintang: loncat ringan, pizzicato dan loceng
+    s = Remix(F, 7, -1, [32.944, 9.751], (9, MAJ), lo=110, hi=9000); s.bes("0...5...0...5...", "besakustik", .6, 2.5)
+    s.petik("pizz", "pizz", 66, "..x...x...x...x.", .26, 1.2); s.arp("arp", "kotak", 80, "0...1.2...3.1...", .15, 2, .5)
+    s.dram(range(16), kicklembut="x...x...x...x...", jentik="....o.......o...", berus2="..o...o...o...o.", kayu="......o.........")
+    s.gagap(7, 3, 2); s.pam("asal", .2); s.fx("pizz", .18); s.fx("arp", .4, .25); return s.campur(dram=.45, asal=.78)
+def susun(F):  # Susun Huruf: blok kayu dan marimba, satu demi satu
+    s = Remix(F, 3, -2, [20.776, 7.578], (2, MAJ), lo=95, hi=8000); s.bes("0.......5...0...", "besakustik", .6, 4)
+    s.arp("arp", "marimba", 73, "0.1.2...1.2.3...", .24, 1.5, .4); s.petik("uku", "ukulele", 67, "....x.......x.o.", .16)
+    s.dram(range(16), kicklembut="x.......x.......", kayu="x..o..x...o.x...", kayu2="....o.......o..o", shaker="-.-.-.-.-.-.-.-.")
+    s.fx("arp", .25, .15); s.fx("uku", .2); return s.campur(dram=.45, asal=.75)
+def tekap(F):  # Tekap Jawi: tenang untuk menulis perlahan
+    s = Remix(F, 5, -4, [192.97, 209.52], (10, MAJ), lo=90, hi=4200); s.bes("0...............", v=.5, d=12)
+    for h in range(32): [s.not_("pad", "padlembut", m, h * 8, 7.8, .12, .2 * (-1) ** h) for m in s.v(h, 65)]
+    s.arp("arp", "kalimba", 76, "0.....2.....1...", .2, 3, .4); s.dram(range(16), kicklembut="x...............", berus2="....o.......o...")
+    s.fx("arp", .45, .3); s.fx("pad", .4); s.fx("asal", .12); return s.campur(dram=.4, asal=.75)
+def notajawi(F):  # Nota: lo-fi perlahan untuk membaca
+    s = Remix(F, 6, -4, [18.749, 35.3], (0, MAJ), lo=90, hi=2800); s.bes("0.........5.....", v=.5, d=7)
+    s.petik("kunci", "rhodes", 62, "x...............", .17, 13); s.arp("arp", "kotak", 78, "......2.......1.", .09, 3, .5)
+    s.dram(range(16), kicklembut="x.........x.....", rim="........o.......", hat="..-...-...-...-.")
+    s.fx("kunci", .3); s.fx("arp", .5, .3); s.fx("asal", .1); return s.campur(dram=.4, asal=.8)
+REMIX = {"gelembung-jawi": gelembung, "kilat-jawi": kilat, "kebun-jawi": kebun, "pinball-jawi": pinball, "turbo-jawi": turbo, "terbang-hamzah": terbang, "teka-jawi": teka, "kad-kembar": kad, "bola-jawi": bola,
+    "kuiz-1": kuiz1, "kuiz-2": kuiz2, "kuiz-3": kuiz3, "cari-planet": cari, "padan-bintang": padan, "susun-huruf": susun, "tekap-jawi": tekap, "nota-jawi": notajawi}
 if __name__ == "__main__":
     import multiprocessing as mp
     F, keluar = sys.argv[1:3]; pilih = sys.argv[3:] or list(REMIX)

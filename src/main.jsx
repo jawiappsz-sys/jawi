@@ -32,6 +32,8 @@ import { jaga, pesan } from "./jaga";
 import { arked, isArked } from "./arked";
 import { ArkedMain } from "./arked.jsx";
 import { Tips, Tour, tips } from "./bantu";
+import { laguSkrin } from "./muzik";
+import { SuisMuzik, useMuzik } from "./suis";
 import "./glow.css"; // tema mengatasi gaya asas
 import "./arked.css";
 import "./poles.css"; // terakhir: navigasi, panduan dan kemasan
@@ -503,6 +505,10 @@ function App() {
     day("baca");
   }
   const stars = starsOf(data);
+  const member = !!data.profile,
+    mode = p === "susun" && !spellable(c) ? "padan" : p,
+    lagu = loading || !member ? null : laguSkrin(mode, c.id);
+  useMuzik(lagu);
   const props = { go, data, c, videos, openLesson, finishTopic, finishTrace, s, p };
   // Peserta yang baru kembali dari Google: tunggu rekodnya, jangan tunjuk halaman pertama
   if (loading || (!ready && !data.profile && awaiting))
@@ -513,8 +519,7 @@ function App() {
         <b>Memuatkan dunia Jawi…</b>
       </div>
     );
-  const member = !!data.profile,
-    open = ["panduan", "hilang"].includes(p);
+  const open = ["panduan", "hilang"].includes(p);
   if (!member && !open) {
     return (
       <Welcome
@@ -539,15 +544,14 @@ function App() {
       />
     );
   }
-  const mode = p === "susun" && !spellable(c) ? "padan" : p,
-    focus = activity.includes(p);
+  const focus = activity.includes(p);
   const sound = (
     <button
       className="round"
       aria-label={muted ? "Hidupkan bunyi" : "Matikan bunyi"}
       onClick={() => {
         localStorage.mute = muted ? "0" : "1";
-        mute(!muted);
+        dispatchEvent(new Event("jawiz-bunyi"));
         tone();
         pesan(muted ? "Bunyi dihidupkan" : "Bunyi dimatikan");
       }}
@@ -599,6 +603,12 @@ function App() {
               </span>
             </button>
             <div className="line tools">
+              {lagu && (
+                <SuisMuzik
+                  className="round"
+                  selepas={(hidup) => pesan(hidup ? "Muzik dihidupkan" : "Muzik dimatikan")}
+                />
+              )}
               {focus && <span className="soundtool">{sound}</span>}
               {["bab", "main", "tonton", ...activity].includes(p) && (
                 <button className="round" aria-label="Kongsi pautan halaman ini" onClick={share}>

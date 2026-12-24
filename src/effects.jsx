@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import { X, Volume2, ArrowLeft, ArrowRight } from "lucide-react";
 import { art, pickArt } from "./illustrations";
+import { cakap } from "./muzik";
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const colours = ["#c3fa56", "#ffd84a", "#ff8ad4", "#7fe3ff", "#b88bff"];
 // Taburan bintang ketika berjaya
@@ -52,6 +53,13 @@ const listen = (f) => {
   return () => synth?.removeEventListener?.("voiceschanged", f);
 };
 export const useVoice = () => useSyncExternalStore(listen, () => !!voice());
+let sebutan, tamat;
+const habis = (u) => {
+  if (u && u !== sebutan) return; // sebutan lama yang dibatalkan
+  sebutan = null;
+  clearTimeout(tamat);
+  cakap(false);
+};
 export function speak(text) {
   const v = voice();
   if (!v || localStorage.mute === "1") return;
@@ -62,6 +70,11 @@ export function speak(text) {
   u.voice = v;
   u.lang = v.lang;
   u.rate = 0.8;
+  sebutan = u;
+  u.onend = u.onerror = () => habis(u);
+  clearTimeout(tamat);
+  tamat = setTimeout(habis, 9000); // sesetengah pelayar tidak memberitahu apabila tamat
+  cakap(true);
   synth.speak(u);
 }
 export function Speak({ text }) {

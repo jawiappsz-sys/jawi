@@ -1,9 +1,10 @@
 // Kad game bab dan pemain bingkai penuh
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Music2, Star } from "lucide-react";
+import { ArrowLeft, Star } from "lucide-react";
 import { gameBab, arkedNames } from "./arked";
 import { useJaga } from "./jaga";
-import { henti, mainMuzik, muzikHidup, redup, sentuh, tukarMuzik } from "./muzik";
+import { redup, sentuh } from "./muzik";
+import { SuisMuzik, useMuzik } from "./suis";
 const Bintang = ({ n = 0 }) => (
   <span className="mini" role="img" aria-label={n + " daripada 3 bintang"}>
     {[1, 2, 3].map((i) => (
@@ -49,7 +50,6 @@ export function ArkedMain({ slug, c, data, finish, back }) {
   const frame = useRef(),
     [playing, play] = useState(false),
     [ready, setReady] = useState(false),
-    [muzik, setMuzik] = useState(muzikHidup),
     now = useRef();
   now.current = finish;
   useJaga(playing);
@@ -59,15 +59,7 @@ export function ArkedMain({ slug, c, data, finish, back }) {
     return () => document.documentElement.classList.remove("main-penuh");
   }, []);
   // Lagu game ini: mula apabila dibuka, berhenti apabila keluar
-  useEffect(() => {
-    mainMuzik(slug);
-    const acara = ["pointerdown", "pointerup", "keydown"];
-    acara.forEach((n) => window.addEventListener(n, sentuh, true));
-    return () => {
-      acara.forEach((n) => window.removeEventListener(n, sentuh, true));
-      henti();
-    };
-  }, [slug]);
+  useMuzik(slug);
   useEffect(() => {
     const hear = (e) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
@@ -108,19 +100,7 @@ export function ArkedMain({ slug, c, data, finish, back }) {
         </b>
         <div className="arkedkanan">
           <Bintang n={data[slug + c.id]?.stars} />
-          <button
-            className={"muzik" + (muzik ? "" : " mati")}
-            aria-pressed={muzik}
-            aria-label={muzik ? "Matikan muzik" : "Hidupkan muzik"}
-            onClick={() => {
-              tukarMuzik(!muzik);
-              setMuzik(!muzik);
-              frame.current?.focus();
-            }}
-          >
-            <Music2 aria-hidden="true" />
-            <span aria-hidden="true">Muzik {muzik ? "hidup" : "mati"}</span>
-          </button>
+          <SuisMuzik teks selepas={() => frame.current?.focus()} />
         </div>
       </div>
       <div className="arkedskrin">

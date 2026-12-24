@@ -3,6 +3,7 @@ import { art, pickArt } from "./illustrations";
 import { confetti, Speak } from "./effects";
 import { book } from "./progress";
 import { useJaga } from "./jaga";
+import { berbunyi, redup } from "./muzik";
 import {
   ArrowRight,
   Check,
@@ -26,7 +27,7 @@ export function tone(ok = true) {
     osc.frequency.value = f;
     osc.connect(gain);
     gain.connect(ctx.destination);
-    gain.gain.setValueAtTime(0.055, t);
+    gain.gain.setValueAtTime(berbunyi() ? 0.12 : 0.055, t); // jelas walaupun ada muzik
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
     osc.start(t);
     osc.stop(t + 0.31);
@@ -186,6 +187,7 @@ export function Play({ chapter: c, mode, finish, go }) {
     [slips, slip] = useState([]),
     [begun, begin] = useState(false);
   useJaga(!result && (round > 0 || begun));
+  useEffect(() => redup(!!result), [result]); // muzik perlahan di skrin keputusan
   function complete(total, max) {
     let stars = total === max ? 3 : total >= max * 0.6 ? 2 : total ? 1 : 0;
     end({ stars, total, max });
