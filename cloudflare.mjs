@@ -16,4 +16,6 @@ if (process.argv[2] === "dashboard") {
 } else {
   for (const f of ["index.html", "sitemap.xml", "robots.txt"]) fs.writeFileSync("dist/" + f, fs.readFileSync("dist/" + f, "utf8").replaceAll("https://jawiz.netlify.app", alamat));
   tulis("dist", ["bab", "bab/*", "permainan", "lembaran", "video", "hasil", "profil", "panduan", "panduan/*", "guru", "ibu-bapa", "masuk"]);
+  fs.writeFileSync("video-saiz.json", JSON.stringify(Object.fromEntries(fs.readdirSync("dist/video").filter((f) => f.endsWith(".mp4")).sort().map((f) => [f, fs.statSync("dist/video/" + f).size])), null, 1) + "\n"); // dibaca oleh functions/video
+  fs.writeFileSync("dist/_routes.json", JSON.stringify({ version: 1, include: ["/video/*"], exclude: [] })); // hanya video melalui functions/, laman lain tidak memakan jatah harian
 }

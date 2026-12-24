@@ -8,6 +8,7 @@ const files = fs
       !f.endsWith(".woff") &&
       !["_headers", "_redirects", "netlify.toml", "BACA-SAYA.txt", "robots.txt", "sitemap.xml", "404.html", "privasi.html"].includes(f) && // tidak perlu disimpan; 404 membatalkan pemasangan
       f !== "sw.js" &&
+      !f.startsWith("poster/") && !f.startsWith("video/") && // video memerlukan Internet, terlalu besar untuk disimpan semasa pemasangan
       !f.startsWith("g/"), // arked disimpan apabila dimainkan, bukan semasa pemasangan
   )
   .map((f) => "/" + f);
@@ -35,6 +36,7 @@ self.onfetch=e=>{
  if(u.origin!==location.origin||req.method!=='GET'||u.pathname.startsWith('/.netlify'))return
  if(u.pathname.startsWith('/g/')){ // arked: kunci tanpa ?bab, boleh dimain semula di luar talian
  e.respondWith(caches.match(u.pathname,{ignoreVary:true}).then(hit=>hit||fetch(req).then(res=>keep(u.pathname,res))));return}
+ if(u.pathname.startsWith('/video/'))return // video pengajaran: terus ke rangkaian
  if(u.pathname.startsWith('/privasi'))return // halaman statik, bukan sebahagian aplikasi
  if(req.mode==='navigate'&&!u.pathname.endsWith('.pdf')){if(!u.search)e.respondWith(fresh(req,'/index.html'));return}
  if(u.search)return

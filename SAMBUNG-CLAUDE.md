@@ -27,7 +27,7 @@ Versi asas ialah revisi Claude dengan aset produksi index-CTGtN1UX.js. Kekalkan 
 - src/main.jsx mengurus laluan hash, butang kembali, kemajuan dan komponen Chapter. src/montaj.jsx mengandungi Story untuk pembuka bab, Montage untuk nota dan Demo untuk Remotion Player. src/pencil.jsx menggunakan Three.js dan SVG untuk goresan alif, ba, ta, sa, ra dan zai. Gerakan dimainkan dalam aplikasi tanpa MP4. src/montaj.css mengawal rupa.
 - src/illustrations.js memetakan gambar, contoh dan petunjuk. public/montaj berisi bab1–22.webp dan obj1–112.webp. Bab 23 dan 24 ialah dua gambar bonus, bukan bab tambahan. Lihat Montaj.png. art/montaj mengandungi imej induk dan png/montaj ialah potongan PNG. node cut.mjs menjana semula aset baharu.
 - Keutamaan seterusnya ialah memudahkan pilihan topik selepas pembuka bab, menyelaraskan butang kembali, menguji semula pilihan kad dan menambah demonstrasi goresan lain jika diminta. Kekalkan mod kurang gerakan. Data pelajaran dalam src/awal.json dan src/akhir.json. Semak ejaan dengan guru Jawi, khususnya Bab 12–22 yang tidak mempunyai foto lengkap.
-- Google/Supabase belum disambung. Lihat README.md dan supabase.sql. Jangan tambah video pengajaran dahulu. Untuk Netlify, gunakan projek jawiz sedia ada dan terbitkan hanya dist selepas ujian. Jangan muat naik fail .env atau foto profil.
+- Google/Supabase belum disambung. Lihat README.md dan supabase.sql. Untuk Netlify, gunakan projek jawiz sedia ada dan terbitkan hanya dist selepas ujian. Jangan muat naik fail .env atau foto profil.
 
 
 ## Kemas kini Claude, 21 Disember 2026
@@ -47,3 +47,14 @@ art/baru/logo.jpeg ialah fail asal pengguna. art/baru/logo-alpha.png ialah versi
 - Selepas menukar `supabase-dashboard.sql`, jalankan bahagian yang berubah dalam SQL Editor Supabase; push tidak mengubah pangkalan data.
 - **jawiz.netlify.app** tidak lagi mempunyai log masuk Google dan tidak perlu diubah lagi. Jika terpaksa diterbitkan semula: `npm run build && node tanpa-login.mjs <folder baharu>`, kemudian terbitkan folder itu sahaja. Jangan terbitkan `dist` terus ke sana, kerana log masuk akan muncul semula.
 - Petunjuk akaun dalam panduan dan Profil hilang sendiri apabila `config.js` kosong (`enabled` dalam `src/cloud.js`).
+
+## Video pengajaran (24 Disember 2026)
+
+Satu video bagi setiap bab (22 video, suara Cikgu Ila), dimainkan pada `/bab/<n>/video`. Arahan lama "jangan tambah video pengajaran dahulu" tidak lagi terpakai: pengguna meminta video dipasang, tanpa kad bank, jadi R2 tidak digunakan.
+
+- Fail: `public/video/bab<n>-<tarikh>.mp4` (720x1280, had Cloudflare Pages 25 MiB setiap fail) dan gambar depan `public/poster/bab<n>.jpg`. Senarai alamat: `public/video.json`, kunci `"<bab>-0"`, alamat penuh jawi-7zt.pages.dev supaya jawizteacherila.netlify.app memakai video yang sama tanpa kredit Netlify.
+- `functions/video/[nama].js` menghantar video sepotong demi sepotong (206). Tanpa kod ini iPhone boleh gagal memainkan video, kerana fail biasa Pages selalu membalas 200. Saiz fail dibaca daripada `video-saiz.json`, yang ditulis oleh `cloudflare.mjs`.
+- `dist/_routes.json` mengehadkan kod itu kepada `/video/*` sahaja. Pelan percuma: 100,000 permintaan sehari. Jika habis, hanya video terjejas sehingga jatah diset semula.
+- Video tidak disimpan oleh sw.js dan tidak disalin ke gh-pages (`terbit.mjs`).
+- Menukar video: guna nama fail bertarikh baharu, ubah `public/video.json`, padam fail lama. Jangan guna semula nama lama, pelayar menyimpannya setahun.
+- Uji: `npm run test:video` (selepas `npm run build:cloudflare`), `URL=https://jawi-7zt.pages.dev ASAL=public/video npm run test:video` untuk laman sebenar, dan `node check-video-skrin.mjs 1,2,3` untuk pelayar.

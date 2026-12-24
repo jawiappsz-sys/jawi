@@ -33,4 +33,4 @@ npm run build, npm run serve, kemudian npm test, npm run test:sql (dasar RLS dal
 
 Muat naik MP4 atau WebM pengajaran ke baldi jawiz-video melalui papan pemuka. Fail dalam baldi ini boleh dibaca umum. Jangan letak rakaman peribadi anak. Gunakan pautan fail terus HTTPS dalam jadual jawiz_video dengan bab 1 hingga 22, subbab 0 untuk pengenalan atau 1 hingga bilangan topik mengikut urutan. Senarai lengkap dalam topik.json. Muat semula aplikasi untuk melihat perubahan.
 
-Tanpa Supabase, sunting public/video.json dengan kunci seperti "1-0" untuk Bab 1 pengenalan atau "1-2" untuk Bab 1 topik kedua. Nilai ialah URL fail HTTPS atau laluan /video/nama.mp4 dalam public. Bina dan terbitkan semula. Tiada video contoh disertakan.
+Tanpa Supabase, sunting public/video.json dengan kunci seperti "1-0" untuk Bab 1 pengenalan atau "1-2" untuk Bab 1 topik kedua. Nilai ialah URL fail HTTPS atau laluan /video/nama.mp4 dalam public. Bina dan terbitkan semula. Video pengenalan 22 bab sudah dipasang begini; lihat "Video pengajaran" dalam SAMBUNG-CLAUDE.md.

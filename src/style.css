@@ -744,8 +744,12 @@ button.sel {
   white-space: nowrap;
 }
 video {
+  display: block;
   width: 100%;
-  margin-top: 14px;
+  max-width: min(420px, 40vh);
+  aspect-ratio: 9 / 16;
+  margin: 14px auto 0;
+  background: #1a063f;
   border-radius: 18px;
 }
 @media (max-width: 760px) {

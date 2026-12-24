@@ -9,6 +9,7 @@ const salin = (dari, tuju) => fs.cpSync(dari, tuju, { recursive: true, filter: (
 // Aset binaan lama dikekalkan 14 hari supaya halaman yang masih dalam simpanan pelayar tidak rosak
 for (const f of fs.readdirSync(ke)) if (![".git", ".aset.json", "assets"].includes(f)) fs.rmSync(path.join(ke, f), { recursive: true });
 salin("dist", ke);
+fs.rmSync(path.join(ke, "video"), { recursive: true, force: true }); // video dihantar oleh Cloudflare sahaja, video.json menggunakan alamat penuh
 const baharu = new Set(fs.readdirSync("dist/assets")), aset = {};
 for (const f of fs.readdirSync(path.join(ke, "assets"))) {
   const t = baharu.has(f) ? kini : lama[f] || 0;

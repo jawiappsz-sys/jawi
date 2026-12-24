@@ -285,7 +285,7 @@ function Videos({ c, videos, go, openLesson }) {
           return has ? (
             <section className="panel" key={i}>
               <h3>{x}</h3>
-              <video controls playsInline preload="none" src={url} />
+              <video controls playsInline preload="none" src={url} poster={i ? undefined : "/poster/bab" + c.id + ".jpg"} />
             </section>
           ) : (
             <button
