@@ -25,8 +25,9 @@ export function lalu(t) {
   const m = Math.floor((Date.now() - new Date(t)) / 6e4);
   if (m < 1) return "Baru sahaja";
   if (m < 60) return m + " minit lalu";
-  if (m < 1440) return Math.floor(m / 60) + " jam lalu";
-  const h = Math.floor(m / 1440);
+  // kiraan hari ikut tarikh Malaysia, bukan setiap 24 jam
+  const h = Math.round((Date.parse(kunciHari()) - Date.parse(kunciHari(t))) / 864e5);
+  if (h < 1 || m < 720) return Math.floor(m / 60) + " jam lalu";
   return h === 1 ? "Semalam" : h < 30 ? h + " hari lalu" : tarikh(t);
 }
 export const hariLalu = (t) => (Date.now() - new Date(t)) / 864e5;
