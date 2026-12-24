@@ -1,0 +1,18 @@
+# Laman ini hanya meneruskan alamat ke GitHub Pages (cabang gh-pages). Kandungan dikemas kini dengan push ke main, tanpa kredit Netlify.
+# Halaman aplikasi
+/            https://jawiappsz-sys.github.io/jawi/index.html  200
+/bab         https://jawiappsz-sys.github.io/jawi/index.html  200
+/bab/*       https://jawiappsz-sys.github.io/jawi/index.html  200
+/permainan   https://jawiappsz-sys.github.io/jawi/index.html  200
+/lembaran    https://jawiappsz-sys.github.io/jawi/index.html  200
+/video       https://jawiappsz-sys.github.io/jawi/index.html  200
+/hasil       https://jawiappsz-sys.github.io/jawi/index.html  200
+/profil      https://jawiappsz-sys.github.io/jawi/index.html  200
+/panduan     https://jawiappsz-sys.github.io/jawi/index.html  200
+/panduan/*   https://jawiappsz-sys.github.io/jawi/index.html  200
+/guru        https://jawiappsz-sys.github.io/jawi/index.html  200
+/ibu-bapa    https://jawiappsz-sys.github.io/jawi/index.html  200
+/masuk       https://jawiappsz-sys.github.io/jawi/index.html  200
+/privasi     https://jawiappsz-sys.github.io/jawi/privasi.html  200
+# Fail. Alamat yang tidak wujud mendapat 404.html daripada GitHub Pages.
+/*           https://jawiappsz-sys.github.io/jawi/:splat  200

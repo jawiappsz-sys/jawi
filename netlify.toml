@@ -1,16 +1,6 @@
+# jawizteacherila.netlify.app hanya meneruskan alamat ke GitHub Pages; lihat netlify/jawizteacherila/_redirects.
+# Setiap penerbitan Netlify memakan 15 kredit. Binaan dilangkau melainkan folder penerusan itu sendiri berubah.
 [build]
-command="npm run build"
-publish="dist"
-
-[[headers]]
-for="/*"
-[headers.values]
-X-Content-Type-Options="nosniff"
-Referrer-Policy="no-referrer"
-Permissions-Policy="camera=(), geolocation=(), microphone=()"
-X-Frame-Options="SAMEORIGIN"
-
-[[headers]]
-for="/sw.js"
-[headers.values]
-Cache-Control="no-cache"
+command=""
+publish="netlify/jawizteacherila"
+ignore="git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify/jawizteacherila netlify.toml"

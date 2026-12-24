@@ -1,0 +1,37 @@
+# Push ke main: bina JawiZ dan terbitkan ke GitHub Pages. Percuma untuk repo awam, tanpa kredit Netlify.
+name: Terbit
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: terbit
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: laman
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node terbit.mjs laman
+      - name: Hantar ke gh-pages
+        run: |
+          cd laman
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Terbit ${GITHUB_SHA::7}"
+          git push

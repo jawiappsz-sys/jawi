@@ -1,0 +1,8 @@
+# Meneruskan jawiz-dashboard.netlify.app ke GitHub Pages. Muat naik folder ini SEKALI sahaja ke laman dashboard.
+/css/*     https://jawiappsz-sys.github.io/jawi/papan/css/:splat     200
+/js/*      https://jawiappsz-sys.github.io/jawi/papan/js/:splat      200
+/gambar/*  https://jawiappsz-sys.github.io/jawi/papan/gambar/:splat  200
+/fon/*     https://jawiappsz-sys.github.io/jawi/papan/fon/:splat     200
+/config.js   https://jawiappsz-sys.github.io/jawi/papan/config.js   200
+/robots.txt  https://jawiappsz-sys.github.io/jawi/papan/robots.txt  200
+/*         https://jawiappsz-sys.github.io/jawi/papan/index.html     200
