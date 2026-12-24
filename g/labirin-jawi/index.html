@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Labirin Jawi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="/192.png">
+<meta name="description" content="Labirin Jawi: buka peti, baca Jawi dan lari daripada Si Comot.">
+<link rel="stylesheet" href="../_kit/fon.css">
+<link rel="stylesheet" href="css/gaya.css">
+
+<main>
+  <section id="menu" class="card" aria-labelledby="ttl">
+    <div class="brand">
+      <canvas id="heroCv" width="380" height="260" aria-hidden="true"></canvas>
+      <div>
+        <p class="tag">Labirin · baca dan eja Jawi</p>
+        <h1 id="ttl">Labirin <span>Jawi</span></h1>
+        <p>Rimau terkunci dalam rumah misteri! Kutip titik dakwat, buka peti dan baca Jawi untuk dapat kunci. Hati-hati dengan <b>Si Comot</b> yang suka mengejar.</p>
+        <p class="note">Tiga kunci, satu pintu keluar. Boleh lolos?</p>
+      </div>
+    </div>
+    <ul class="rooms" id="roomList"></ul>
+    <div class="how">
+      <div><i>1</i><p><b>Gerak</b> dengan anak panah, WASD, leret di skrin atau butang arah.</p></div>
+      <div><i>2</i><p><b>Peti</b> beri perkataan Jawi. Betul = kunci buka pintu berwarna.</p></div>
+      <div><i>3</i><p><b>Pemadam</b> merah jambu buat Si Comot takut. Kejar dan padam mereka!</p></div>
+    </div>
+    <div class="levels">
+      <button class="lv primary" data-uji="mudah" data-lv="mudah"><b>Mudah</b><small>3 pilihan jawapan · 2 Si Comot · lebih perlahan</small><span class="best" id="best-mudah"></span></button>
+      <button class="lv" data-uji="sukar" data-lv="sukar"><b>Sukar</b><small>4 pilihan · ejaan panjang · 3 Si Comot laju</small><span class="best" id="best-sukar"></span></button>
+    </div>
+  </section>
+
+  <section id="game" hidden aria-label="Permainan">
+    <div class="card">
+      <div class="hud">
+        <span class="room" id="hRoom">Bilik 1</span>
+        <span class="hearts" id="hHearts" aria-label="Nyawa"></span>
+        <span>Kunci <span class="keys" id="hKeys"></span></span>
+        <span>Skor <b class="score" id="hScore">0</b></span>
+      </div>
+      <div class="stage">
+        <canvas id="cv" width="760" height="520" aria-label="Labirin bilik misteri"></canvas>
+        <div class="toast" id="toast" hidden></div>
+      </div>
+      <div class="ctl">
+        <div class="pad" id="pad">
+          <button class="up" data-d="up" aria-label="Atas">▲</button>
+          <button class="lf" data-d="left" aria-label="Kiri">◀</button>
+          <button class="dn" data-d="down" aria-label="Bawah">▼</button>
+          <button class="rt" data-d="right" aria-label="Kanan">▶</button>
+        </div>
+        <div class="tools">
+          <button id="bPause" data-uji="jeda">Jeda</button>
+          <button id="bMute">Bunyi</button>
+          <span class="muted keys">Papan kekunci: <kbd>←↑↓→</kbd> <kbd>P</kbd> jeda</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="card" hidden aria-labelledby="endT">
+    <p class="tag">Semua bilik lolos</p>
+    <h2 id="endT">Rimau bebas!</h2>
+    <div class="stars" id="eStars"></div>
+    <p id="eMsg"></p>
+    <div class="stats">
+      <div><b id="eScore">0</b><span>Skor</span></div>
+      <div><b id="eFirst">0</b><span>Betul cubaan pertama</span></div>
+      <div><b id="eWords">0</b><span>Perkataan Jawi</span></div>
+    </div>
+    <h3>Kamus Jawi Rimau</h3>
+    <div class="words" id="eDict"></div>
+    <div class="endrow">
+      <button class="primary" id="eAgain" data-uji="main-semula">Main semula</button>
+      <button id="eMenu">Kembali ke menu</button>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden><div class="paper" id="paper" role="dialog" aria-modal="true"></div></div>
+
+<script src="../_kit/bank.js"></script>
+<script src="../_kit/jawi.js"></script>
+<script src="js/game.js"></script>
+
+</html>

@@ -1,0 +1,9 @@
+/* mainan kayu: langit pagi, bukit, papan tanda stesen */
+:root{--latar:#9fdcea;--hud:#fff8e8;--hud-t:#3b2a1c;--utama:#d8432f;--utama-t:#fff;--kad:#fff8e8;--tinta:#3b2a1c;--bulat:12px;--f:Fredoka,sans-serif}
+#tanya{border:3px solid #3b2a1c;border-radius:8px}
+#bawah{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:620px;margin:auto;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+#bawah button{width:74px;height:74px;border-radius:14px;background:#fff8e8;color:#3b2a1c;font-family:Jawi;font-size:40px;line-height:1;padding-bottom:8px;box-shadow:0 6px 0 #c9b48e}
+#bawah button:active{transform:translateY(4px);box-shadow:0 2px 0 #c9b48e}
+#bawah button.guna{visibility:hidden}#bawah button.salah{background:#f3b6aa}
+#info{bottom:auto;top:30%}
+@media (min-width:760px){#bawah button{width:86px;height:86px}}

@@ -1,0 +1,92 @@
+/* Kertas & tinta (siri Clawd): papan kardus digambar pena, Clawd menunggu permen. */
+  :root {
+    color-scheme: light;
+    --paper: #efebe2; --paper-2: #faf8f2; --ink: #2e2620; --muted: #6d665b;
+    --accent: #d8714f; --accent-dark: #b4553a; --leaf: #6fa83c; --gold: #e2a93b;
+    --font-serif: 'Source Serif 4', Georgia, serif; --font-ui: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-hand: 'Caveat', 'Segoe Print', cursive; --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--font-ui); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  h1, h2, h3 { margin: 0; font-family: var(--font-serif); text-wrap: balance; }
+  p { margin: 0; }
+  button { font: 600 16px/1.2 var(--font-ui); color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 8px; padding: 10px 14px; cursor: pointer; min-height: 44px; transition: background .15s, transform .08s; }
+  button:hover { background: #fff; }
+  button:active { transform: translateY(1px); }
+  .tag { font: 500 11px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .note { font: 700 23px/1.1 var(--font-hand); color: var(--accent-dark); }
+
+  #app { position: fixed; inset: 0; display: flex; flex-direction: column; }
+  #atas { flex: none; display: flex; align-items: center; gap: 8px; padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left)); background: #b48a55; border-bottom: 2px solid var(--ink); }
+  #atas .alat { flex: none; width: 46px; padding: 0; font-size: 20px; background: var(--paper-2); }
+  #lvLabel { flex: 1; min-width: 0; font: 800 18px/1.1 var(--font-serif); color: #fff; text-shadow: 0 1px 0 var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #lvLabel small { display: block; font: 600 11px/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #f6e7c9; text-shadow: none; }
+  .bintangHud { flex: none; display: flex; gap: 2px; background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 10px; padding: 3px 8px; }
+  .bintangHud span { font-size: 22px; line-height: 1; color: #d6cbb6; transition: transform .25s, color .25s; }
+  .bintangHud span.on { color: var(--gold); text-shadow: 0 0 0 var(--ink), 1px 1px 0 var(--ink); transform: scale(1.15); }
+  .bintangHud span.retak { color: #9b9387; }
+  #papan { position: relative; flex: 1 1 auto; min-height: 0; background: #e2d6bf; }
+  #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+  #soal { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(46,38,32,.35); z-index: 15; }
+  .soalKartu { width: 100%; max-width: 330px; background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 14px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; box-shadow: 5px 5px 0 rgba(46,38,32,.25); animation: muncul .28s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes muncul { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  .soalKartu .bt { font-size: 38px; line-height: 1; color: var(--gold); text-shadow: 1px 1px 0 var(--ink), -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink); }
+  #sQ { font: 900 40px/1 var(--font-serif); white-space: nowrap; }
+  #sA { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  #sA button { min-height: 56px; font: 700 26px/1 var(--font-mono); padding: 4px; }
+  #sA button.ok { background: #dcefc8; } #sA button.no { background: #fbe3dc; }
+  #sF { min-height: 26px; font: 700 22px/1.1 var(--font-hand); }
+  .soalKartu.salah { animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  .ov { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: max(14px, env(safe-area-inset-top)) 14px 14px; background: rgba(239,235,226,.86); overflow: auto; touch-action: pan-y; z-index: 20; }
+  .card { background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 14px; padding: 18px; width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 14px; margin: auto; box-shadow: 6px 6px 0 rgba(46,38,32,.16); }
+  .brand { display: flex; gap: 14px; align-items: center; }
+  #logoCv { width: 120px; aspect-ratio: 3/4; border: 1.5px solid var(--ink); border-radius: 12px; background: #e6d3ad; flex: none; }
+  .brand > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .brand h1 { font-size: clamp(32px, 7vw, 50px); line-height: .98; font-weight: 900; letter-spacing: -.015em; }
+  .lbl { font: 700 16px var(--font-serif); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .lbl span { font: 600 12px var(--font-mono); color: var(--muted); }
+  .kotak { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .kotak button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 8px 10px; }
+  .kotak button b { font: 700 16px var(--font-serif); }
+  .kotak button span { font: 500 11px var(--font-mono); color: var(--muted); }
+  .kotak button[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 3px var(--gold); }
+  .kotak button.k0 { background-image: linear-gradient(90deg, #d9bf8f 6px, transparent 6px); padding-left: 16px; }
+  .kotak button.k1 { background-image: linear-gradient(90deg, #8fb3c4 6px, transparent 6px); padding-left: 16px; }
+  .levels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .levels button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; text-align: center; }
+  .levels button b { font: 800 19px/1 var(--font-mono); }
+  .levels button span { font-size: 11px; letter-spacing: -1px; color: var(--gold); text-shadow: 1px 1px 0 var(--ink); }
+  .levels button span i { font-style: normal; color: #d6cbb6; text-shadow: none; }
+  .levels button[disabled] { opacity: .4; cursor: not-allowed; }
+  .rows { display: flex; flex-wrap: wrap; gap: 12px 18px; }
+  .seg2 { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+  .seg2 button { border: 0; border-radius: 0; background: var(--paper); padding: 8px 12px; font-size: 14px; }
+  .seg2 button + button { border-left: 1.5px solid var(--ink); }
+  .seg2 button[aria-pressed="true"] { background: var(--ink); color: var(--paper-2); }
+  .how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 13px; line-height: 1.35; }
+  .how div { border: 1px dashed var(--ink); border-radius: 8px; padding: 7px 9px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .how b { font: 700 14px var(--font-serif); }
+  .big { font: 800 20px/1.1 var(--font-ui); background: var(--accent); color: #fff; padding: 15px 22px; box-shadow: 3px 3px 0 var(--ink); text-align: center; }
+  .big:hover { background: var(--accent-dark); }
+  .aksi { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .center { text-align: center; align-items: center; }
+  .bintangBesar { display: flex; gap: 10px; justify-content: center; }
+  .bintangBesar span { font-size: 58px; line-height: 1; color: #d6cbb6; transform: scale(.3); opacity: .5; transition: transform .35s cubic-bezier(.3,1.8,.5,1), opacity .3s, color .2s; }
+  .bintangBesar span.on { color: var(--gold); transform: scale(1); opacity: 1; text-shadow: 2px 2px 0 var(--ink), -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink); }
+  .bintangBesar span.off { transform: scale(.85); opacity: .7; }
+  #hasilCv { width: 150px; height: 150px; }
+  .hasilStat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .hasilStat div { border: 1px dashed var(--ink); border-radius: 8px; padding: 6px; }
+  .hasilStat b { display: block; font: 700 22px/1.1 var(--font-mono); }
+  .hasilStat span { font: 500 10px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 460px) { .card { padding: 14px; gap: 11px; } #logoCv { width: 88px; } .how { font-size: 12px; } .levels { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; } .levels button b { font-size: 16px; } }
+
+  #sQ .gbr { display: block; width: 84px; height: 84px; object-fit: contain; margin: 0 auto 4px; }
+  #sA button .jw { font-size: 1.4em; }
+  .alat svg { display: block; margin: auto; }
+  .kunci { display: inline-block; width: 11px; height: 9px; margin: 6px 5px 0 0; background: currentColor; border-radius: 2px; position: relative; }
+  .kunci::before { content: ''; position: absolute; left: 1.5px; top: -6px; width: 8px; height: 8px; border: 2px solid currentColor; border-bottom: 0; border-radius: 5px 5px 0 0; box-sizing: border-box; }

@@ -1,0 +1,15 @@
+/* songket hijau dan emas, belakang kad bermotif bunga pecah lapan */
+:root{--latar:#113d2b;--hud:#f7ecd2;--hud-t:#123526;--utama:#c8932b;--utama-t:#1f1500;--kad:#f7ecd2;--tinta:#123526;--bulat:10px;--f:"Source Serif 4",serif}
+.kad h1,.kad h2{font-weight:800}#tanya{font-size:19px;padding:5px 18px}
+#meja{position:absolute;inset:112px 0 0;display:none;place-content:center;gap:10px;padding:8px 14px calc(16px + env(safe-area-inset-bottom))}
+.main #meja{display:grid}
+.kk{position:relative;width:var(--l);height:var(--t);perspective:700px;border-radius:12px;background:none;padding:0}
+.kk i{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .32s;font-style:normal}
+.kk .bk{background:#b3842a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23f3d78c' stroke-width='1.600'%3E%3Cpath d='M20 5l4 11 11 4-11 4-4 11-4-11-11-4 11-4z' fill='%23174d37'/%3E%3Cpath d='M0 0l7 7M40 0l-7 7M0 40l7-7M40 40l-7-7'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='3' fill='%23f3d78c'/%3E%3C/svg%3E") center/40px;border:4px solid #f3d78c}
+.kk .dp{background:#fffaf0;border:4px solid #c8932b;color:#123526;transform:rotateY(180deg);font-weight:700;font-size:19px;line-height:1.15;padding:4px;text-align:center;overflow:hidden}
+.kk .jw{font-size:26px;line-height:1.35;white-space:nowrap}
+.kk.buka .bk{transform:rotateY(180deg)}.kk.buka .dp{transform:rotateY(360deg)}
+.kk.siap .dp{background:#d8efd3;border-color:#2f9e6b}.kk.silap .dp{background:#f8d5cb;border-color:#c4492f}
+.kk:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-height:640px){#meja{inset:98px 0 0;gap:7px}}
+@media (prefers-reduced-motion:reduce){.kk i{transition:none}}

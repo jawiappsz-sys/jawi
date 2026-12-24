@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ms">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lompat Jawi</title>
+<link rel="icon" href="/192.png">
+<link rel="stylesheet" href="../_kit/fon.css">
+<link rel="stylesheet" href="css/gaya.css">
+
+<main>
+  <section id="menu" class="card" aria-labelledby="ttl">
+    <div class="brand">
+      <canvas id="heroPrev" width="300" height="200" aria-hidden="true"></canvas>
+      <div>
+        <span class="tag">Papan hijau · lompat</span>
+        <h1 id="ttl">Lompat Jawi</h1>
+        <p>Lompat dan hantuk blok tulisan Jawi yang betul dari bawah. Pijak Si Comot untuk bonus.</p>
+      </div>
+    </div>
+    <div class="levels" role="group" aria-label="Pilih tahap">
+      <button type="button" class="lv" data-d="mudah"><b>Mudah</b><small>Huruf dan perkataan pendek</small><span class="best" id="bm"></span></button>
+      <button type="button" class="lv" data-d="sedang"><b>Sederhana</b><small>Suku kata dan perkataan harian</small><span class="best" id="bs"></span></button>
+      <button type="button" class="lv" data-d="sulit"><b>Sukar</b><small>Imbuhan, homograf dan kata serapan</small><span class="best" id="bh"></span></button>
+    </div>
+    <p class="note">10 soalan, 3 nyawa. Betul berturut-turut, mata makin banyak.</p>
+  </section>
+
+  <section id="game" hidden aria-label="Permainan">
+    <div class="card">
+      <div class="hud" aria-live="off">
+        <span id="hQ">Soalan 1/10</span>
+        <span class="hearts" id="hH" aria-label="Nyawa"></span>
+        <span id="hS">Markah 0</span>
+        <span id="hC">Berturut 0</span>
+      </div>
+      <div id="question" role="status" aria-live="polite">Cari</div>
+      <p class="tip note">hantuk blok jawapan dari bawah</p>
+      <div class="stage"><canvas id="cv" width="960" height="540" role="img" aria-label="Arena permainan lompat bergaya lakaran dakwat"></canvas></div>
+      <div class="pad" id="pad">
+        <button type="button" id="bL" aria-label="Kiri">◀</button>
+        <button type="button" id="bR" aria-label="Kanan">▶</button>
+        <button type="button" id="bJ" class="jump" aria-label="Lompat">LOMPAT</button>
+      </div>
+      <div class="tools">
+        <span class="muted keys">Papan kekunci: <kbd>←</kbd> <kbd>→</kbd> jalan, <kbd>Ruang</kbd> lompat</span>
+        <span><button type="button" id="bSnd">Bunyi: hidup</button> <button type="button" id="bQuit">Keluar</button></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="card" hidden aria-labelledby="eh">
+    <span class="tag" id="eTag">Selesai</span>
+    <h2 id="eh">Selesai</h2>
+    <div class="stars" id="eStars" aria-label="Bintang"></div>
+    <p id="eMsg"></p>
+    <div class="stats">
+      <div><b id="eScore">0</b><span>Markah</span></div>
+      <div><b id="eOk">0</b><span>Jawapan betul</span></div>
+      <div><b id="eStreak">0</b><span>Berturut terbaik</span></div>
+    </div>
+    <p class="muted" id="eBest"></p>
+    <div class="row">
+      <button type="button" class="primary" id="bAgain">Main lagi</button>
+      <button type="button" id="bMenu">Tukar tahap</button>
+    </div>
+  </section>
+</main>
+
+<script src="../_kit/bank.js"></script>
+<script src="../_kit/jawi.js"></script>
+<script src="js/game.js"></script>

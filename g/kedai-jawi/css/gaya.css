@@ -1,0 +1,6 @@
+/* kedai runcit hangat: awning, jubin, tali sawat */
+:root{--latar:#f8e2b6;--hud:#fffaf0;--hud-t:#4a2b1a;--utama:#2f8f83;--utama-t:#fff;--kad:#fffaf0;--tinta:#4a2b1a;--bulat:20px;--f:Fredoka,sans-serif}
+/* pesanan dibaca pada belon pelanggan; teks ini untuk pembaca skrin */
+#tanya{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%)}
+#info{bottom:auto;top:50%}
+#titik i{background:#ffffff40}#titik i.kini{background:#fff}#nyawa svg{fill:#ffffff40}

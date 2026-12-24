@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teka Ejaan Jawi</title>
+<meta name="description" content="Susun huruf Jawi untuk mengeja perkataan. Warna memberi petunjuk.">
+<meta name="theme-color" content="#fff4e6">
+<link rel="icon" href="/192.png">
+<link rel="stylesheet" href="../_kit/fon.css">
+<link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <button class="ib" id="btnBack" data-uji="kembali" aria-label="Kembali" hidden></button>
+    <span class="bar-judul" id="barJudul"></span>
+    <button class="ib" id="btnHint" data-uji="petunjuk" aria-label="Petunjuk" hidden></button>
+    <button class="ib" id="btnSnd" data-uji="bunyi" aria-label="Bunyi"></button>
+  </header>
+
+  <section class="skrin" id="menu">
+    <div class="maskot besar" id="mMenu"></div>
+    <h1>Teka Ejaan Jawi</h1>
+    <p class="sub">Lihat perkataan Rumi, kemudian eja dalam Jawi. Lima perkataan, empat cubaan setiap satu.</p>
+    <div class="menu-btn">
+      <button class="btn utama" data-uji="mudah" data-tahap="mudah">Mudah <small>2 hingga 4 huruf</small></button>
+      <button class="btn" data-uji="sederhana" data-tahap="sederhana">Sederhana <small>4 hingga 5 huruf</small></button>
+      <button class="btn" data-uji="sukar" data-tahap="sukar">Sukar <small>5 hingga 7 huruf</small></button>
+    </div>
+    <div class="legenda"><span class="pt t jw">ب</span><b>Tepat</b><span class="pt a jw">ب</span><b>Salah tempat</b><span class="pt x jw">ب</span><b>Tiada</b></div>
+  </section>
+
+  <section class="skrin" id="main" hidden>
+    <div class="titik" id="titik" aria-hidden="true"></div>
+    <div class="kata">
+      <div class="maskot kecil" id="mMain"></div>
+      <div class="kata-teks"><small id="bubble" aria-live="polite"></small><b id="rumi" data-uji="rumi"></b></div>
+      <img id="gambar" alt="" hidden>
+    </div>
+    <div class="sambung jw" id="sambung" aria-live="polite"></div>
+    <div class="grid" id="grid" data-uji="grid" dir="rtl"></div>
+    <div class="kbd" id="kbd" data-uji="papan-kekunci" dir="rtl"></div>
+    <div class="baris2 aksi"><button class="btn" id="bPadam" data-uji="padam"></button><button class="btn utama" id="bSemak" data-uji="semak"></button></div>
+  </section>
+</div>
+
+<div class="sheet" id="sheetHasil" hidden role="dialog" aria-modal="true" aria-labelledby="hTajuk">
+  <div class="kad">
+    <div class="maskot sedang" id="mHasil"></div>
+    <h2 id="hTajuk"></h2>
+    <div class="bintang" id="hBintang" data-uji="bintang"></div>
+    <div class="senarai" id="hSenarai"></div>
+    <div class="baris2"><button class="btn" id="hMenu" data-uji="hasil-menu">Tukar tahap</button><button class="btn utama" id="hLagi" data-uji="lagi">Main lagi</button></div>
+  </div>
+</div>
+<script src="../_kit/bank.js"></script>
+<script src="../_kit/jawi.js"></script>
+<script src="../_kit/harimau.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

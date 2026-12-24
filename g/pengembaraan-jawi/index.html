@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pengembaraan Jawi</title>
+<link rel="icon" href="/192.png">
+<meta name="description" content="Pengembaraan Jawi: Rimau memegang Kanta Masa dan mengikuti kisah tulisan Jawi dari Pelabuhan Melaka hingga Malaysia hari ini.">
+<link rel="stylesheet" href="../_kit/fon.css">
+<link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<main>
+  <section id="menu" class="card" aria-labelledby="ttl">
+    <div class="brand">
+      <canvas id="heroPrev" width="600" height="400" aria-hidden="true"></canvas>
+      <div>
+        <span class="tag">Kisah tulisan Jawi · 4 zaman</span>
+        <h1 id="ttl">Pengembaraan <span>Jawi</span></h1>
+        <p>Rimau menjumpai peta lama dan sebuah Kanta Masa. Berjalan, melompat dan baca Jawi untuk membuka pintu, dari Pelabuhan Melaka hingga Malaysia hari ini.</p>
+      </div>
+    </div>
+    <ol class="chapters" aria-label="Empat bab pengembaraan">
+      <li><b>1400</b>Bab 1 · Pelabuhan Melaka</li>
+      <li><b>1511</b>Bab 2 · Kota A Famosa</li>
+      <li><b>1957</b>Bab 3 · Jalan ke Merdeka</li>
+      <li><b>1963</b>Bab 4 · Malaysia Terbentuk</li>
+    </ol>
+    <div class="levels" role="group" aria-label="Pilih tahap">
+      <button type="button" class="lv" data-d="mudah"><b>Pengembara Cilik</b><small>Huruf dan perkataan pendek</small><span class="best" id="b-mudah"></span></button>
+      <button type="button" class="lv" data-d="sedang"><b>Pengembara Hebat</b><small>Perkataan harian dan kisah Jawi</small><span class="best" id="b-sedang"></span></button>
+      <button type="button" class="lv" data-d="sulit"><b>Pakar Jawi Muda</b><small>Imbuhan dan kisah Jawi yang mencabar</small><span class="best" id="b-sulit"></span></button>
+    </div>
+    <div class="menu-foot">
+      <p class="note">4 bab, 8 pintu, kumpul khazanah lama!</p>
+    </div>
+  </section>
+
+  <section id="game" hidden aria-label="Permainan">
+    <div class="card">
+      <div class="hud" aria-live="off">
+        <span id="hCh">Bab 1/4</span>
+        <span class="hearts" id="hH" aria-label="Nyawa"></span>
+        <span id="hI">Khazanah 0</span>
+        <span id="hS">Markah 0</span>
+      </div>
+      <div class="eq" id="eq" aria-label="Garis masa">
+        <span data-k="0"><small>1400</small>Melaka</span><em>→</em><span data-k="1"><small>1511</small>Penjajahan</span><em>→</em><span data-k="2"><small>1957</small>Merdeka</span><em>→</em><span data-k="3"><small>1963</small>Malaysia</span><em>→</em><span data-k="4"><small>kini</small>Kita</span>
+      </div>
+      <div id="qbar" role="status" aria-live="polite"><p id="qText" class="goal">Jom mengembara!</p><div id="qOpts"></div></div>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="960" height="540" role="img" aria-label="Arena pengembaraan Jawi"></canvas>
+        <div class="say" id="say" hidden><b>Rimau</b><p id="sayT"></p><span class="next">ketik untuk teruskan ▸</span></div>
+        <div class="ccard" id="ccard" hidden role="dialog" aria-labelledby="cTitle">
+          <span class="tag" id="cTag">Bab 1 daripada 4</span>
+          <span class="yr" id="cYear">Sekitar 1400</span>
+          <h2 id="cTitle">Pelabuhan Melaka</h2>
+          <p id="cFact"></p>
+          <p class="goal" id="cGoal"></p>
+          <button type="button" class="primary" id="cGo">Mula meneroka ▸</button>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </div>
+      <div class="pad" id="pad">
+        <button type="button" id="bL" aria-label="Kiri">◀</button>
+        <button type="button" id="bR" aria-label="Kanan">▶</button>
+        <button type="button" id="bJ" class="jump" aria-label="Lompat">LOMPAT</button>
+      </div>
+      <div class="tools">
+        <span class="muted keys">Papan kekunci: <kbd>←</kbd> <kbd>→</kbd> jalan, <kbd>Space</kbd> lompat, <kbd>Enter</kbd> teruskan</span>
+        <span><button type="button" id="bSnd">Bunyi: hidup</button> <button type="button" id="bQuit">Keluar</button></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="card" hidden aria-labelledby="eh">
+    <span class="tag" id="eTag">Tamat</span>
+    <h2 id="eh">Pengembaraan tamat!</h2>
+    <div class="stars" id="eStars" aria-label="Bintang"></div>
+    <p id="eMsg"></p>
+    <div class="stats">
+      <div><b id="eScore">0</b><span>Markah</span></div>
+      <div><b id="eOk">0</b><span>Betul kali pertama</span></div>
+      <div><b id="eItems">0</b><span>Khazanah dikumpul</span></div>
+    </div>
+    <div class="recap">
+      <b>Yang Rimau pelajari tentang Jawi:</b>
+      <span>1303 · Batu Bersurat Terengganu, antara tulisan Jawi tertua yang dijumpai.</span>
+      <span>1400-an · Undang-undang Melaka ditulis dalam Jawi.</span>
+      <span>1939 · Utusan Melayu mula terbit dalam Jawi.</span>
+      <span>Kini · Jawi masih ada pada wang kertas dan papan tanda.</span>
+    </div>
+    <p class="muted" id="eBest"></p>
+    <div class="row">
+      <button type="button" class="primary" id="bAgain">Main lagi</button>
+      <button type="button" id="bRetry" hidden>Cuba lagi bab ini</button>
+      <button type="button" id="bMenu">Tukar tahap</button>
+    </div>
+  </section>
+</main>
+
+<script src="../_kit/bank.js"></script>
+<script src="../_kit/jawi.js"></script>
+<script src="js/game.js"></script>
+</body></html>
