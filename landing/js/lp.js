@@ -2,6 +2,7 @@ const LP = window.LP, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = 
 
 // Harga dan pautan daripada config.js
 $$("[data-app]").forEach((a) => (a.href = LP.pautanApp));
+$$("[data-bab]").forEach((a) => (a.href = LP.pautanApp + "bab/" + a.dataset.bab));
 if (LP.harga) { $(".harga-kosong").hidden = true; $(".harga-ada").hidden = false; $(".harga-ada b").textContent = LP.harga; $(".harga-ada span").textContent = LP.hargaNota; }
 if (LP.pautanBeli) $$("[data-utama]").forEach((a) => { a.href = LP.pautanBeli; $("span", a).textContent = "Dapatkan JawiZ"; });
 
@@ -42,6 +43,35 @@ $(".tonton").onclick = (e) => {
   Object.assign(v, { src: LP.pautanApp + "video/bab1-20261224.mp4", controls: true, playsInline: true, autoplay: true, poster: "img/video-bab1.webp" });
   e.currentTarget.replaceWith(v); v.focus();
 };
+
+// Empat rupa satu huruf. ـ ialah garis sambungan
+const huruf = ["ب", "ج", "س", "ک", "م"], rupa = $$(".rupa b"), pilih = $(".pilih-huruf");
+pilih.replaceChildren(...huruf.map((h, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "jawi"; b.textContent = h; b.setAttribute("aria-pressed", i === 0);
+  b.onclick = () => { $$("button", pilih).forEach((x) => x.setAttribute("aria-pressed", x === b)); [h, h + "ـ", "ـ" + h + "ـ", "ـ" + h].forEach((t, k) => (rupa[k].textContent = t)); };
+  return b;
+}));
+
+// Rak game: butang anak panah meleret beberapa kad
+const rak = $(".rak"), [kiri, kanan] = $$(".anak-panah button");
+const had = () => { kiri.disabled = rak.scrollLeft < 8; kanan.disabled = rak.scrollLeft + rak.clientWidth > rak.scrollWidth - 8; };
+const leret = (n) => rak.scrollBy({ left: n * rak.clientWidth * 0.75, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+kiri.onclick = () => leret(-1); kanan.onclick = () => leret(1); rak.addEventListener("scroll", had, { passive: true }); addEventListener("resize", had); had();
+
+// Peringkat bab
+const tab = $$("[role=tab]");
+const bukaTab = (i) => tab.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; $("#k" + k).hidden = k !== i; });
+tab.forEach((t, i) => {
+  t.onclick = () => bukaTab(i);
+  t.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = (i + d + tab.length) % tab.length; bukaTab(n); tab[n].focus(); } };
+});
+
+// Butang melekat di telefon: muncul selepas hook, hilang di bahagian harga dan penutup
+const lekat = $(".lekat");
+if ("IntersectionObserver" in window) {
+  const nampak = new Set(), io = new IntersectionObserver((r) => { r.forEach((x) => (x.isIntersecting ? nampak.add(x.target) : nampak.delete(x.target))); lekat.hidden = nampak.size > 0; });
+  [$(".hero"), $(".kad-harga"), $(".tutup"), $("footer")].forEach((e) => io.observe(e));
+}
 
 // Gerak masuk: satu arah, ke atas, sekali sahaja
 if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
