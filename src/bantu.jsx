@@ -22,6 +22,11 @@ export const tips = {
     "Bab yang mempunyai video ditanda dengan bilangan video.",
     "Bab lain boleh dipelajari melalui nota bergerak.",
   ]],
+  cerita: ["Cerita Jawi", "belajar", [
+    "Pilih satu haiwan, kemudian ketik video untuk menonton. Video memerlukan Internet.",
+    "Dengar dan ikut sebut perkataan yang berwarna merah.",
+    "Selepas menonton, baca semula ayatnya di bawah video.",
+  ]],
   bab: ["Laluan satu bab", "belajar", [
     "Langkah 1: baca semua topik.",
     "Langkah 2: main satu permainan.",

@@ -22,6 +22,9 @@ salin("dashboard", path.join(ke, "papan"));
 const pagar = (u) => `<script>if(location.hostname.endsWith("github.io"))location.replace("${u}");else if(self!==top)try{top.location.href}catch(e){document.documentElement.hidden=true}</script>`;
 const kepala = (f, u, tambah = "") => { const p = path.join(ke, f), s = fs.readFileSync(p, "utf8"), i = s.search(/<head>/i) + 6; if (i < 6) throw Error(f); fs.writeFileSync(p, s.slice(0, i) + pagar(u) + tambah + s.slice(i)); };
 kepala("index.html", "https://jawizteacherila.netlify.app/", '<meta name="referrer" content="no-referrer">');
+// jawizteacherila.netlify.app meneruskan /cerita/... ke fail GitHub Pages, jadi setiap alamat perlu failnya sendiri
+fs.mkdirSync(path.join(ke, "cerita"), { recursive: true });
+for (const n of ["cerita", ...JSON.parse(fs.readFileSync("src/cerita.json", "utf8")).map((x) => "cerita/" + x.nama)]) fs.copyFileSync(path.join(ke, "index.html"), path.join(ke, n + ".html"));
 const csp = fs.readFileSync("dashboard/_headers", "utf8").match(/Content-Security-Policy: (.+)/)[1].replace(/; frame-ancestors[^;]*/, "");
 kepala("papan/index.html", "https://jawiz-dashboard.netlify.app/", `<meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer">`);
 console.log("Siap", ke, Object.keys(aset).length, "aset");

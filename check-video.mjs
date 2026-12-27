@@ -5,6 +5,8 @@ import fs from "node:fs";
 const senarai = JSON.parse(fs.readFileSync("public/video.json", "utf8"));
 assert.equal(Object.keys(senarai).length, 22);
 for (let n = 1; n <= 22; n++) { assert(senarai[n + "-0"], "bab " + n); assert(fs.existsSync(`public/poster/bab${n}.jpg`), "poster " + n); }
+const cerita = JSON.parse(fs.readFileSync("src/cerita.json", "utf8")); // video bahagian Cerita Jawi
+for (const x of cerita) { assert.equal(x.ayat.length, 5, x.nama); assert(fs.existsSync(`public/poster/cerita-${x.nama}.jpg`) && fs.existsSync(`public/kad-cerita/${x.nama}.webp`), "gambar " + x.nama); senarai["cerita-" + x.nama] = "https://jawi-7zt.pages.dev/video/" + x.video; }
 if (process.env.URL) {
   await Promise.all(Object.entries(senarai).map(async ([k, u]) => {
     u = u.replace(/^https:\/\/[^/]+/, process.env.URL);

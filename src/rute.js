@@ -3,6 +3,7 @@
 import { enabled } from "./cloud";
 import { book } from "./progress";
 import { arked } from "./arked";
+import { adaCerita } from "./cerita.jsx";
 export const slug = (s) =>
   s
     .normalize("NFKD")
@@ -15,6 +16,7 @@ const single = {
   fun: "permainan",
   pdf: "lembaran",
   video: "video",
+  cerita: "cerita",
   hasil: "hasil",
   profil: "profil",
 };
@@ -45,6 +47,7 @@ const singles = flip(single),
 export const chapterSlug = (id) => id + "-" + slug(book[id - 1].title);
 export function url(p, id, sub) {
   if (p === "panduan") return "/panduan" + (id ? "/" + id : "");
+  if (p === "cerita" && id) return "/cerita/" + id;
   if (p in single) return "/" + single[p];
   const base = "/bab/" + chapterSlug(+id || 1);
   if (p === "nota") return base + "/nota/" + (+(sub || 0) + 1);
@@ -61,6 +64,7 @@ export function parse(path) {
     [a, b, c, d] = parts;
   if (!a || a === "index.html") return { p: "home" };
   if (parts.length === 1 && singles[a]) return { p: singles[a] };
+  if (a === "cerita") return parts.length === 2 && adaCerita(b) ? { p: a, id: b } : lost;
   if (a === "guru") return moved.guru;
   if (moved[parts.join("/")]) return moved[parts.join("/")];
   if (a === "panduan")

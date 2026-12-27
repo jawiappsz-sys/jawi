@@ -37,6 +37,10 @@ Untuk menukar lagu: python3 muzik/gubahan.py <folder> <nama> atau python3 muzik/
 
 npm run build, npm run serve, kemudian npm test, npm run test:sql (dasar RLS dalam Postgres setempat) dan npm run test:akaun (log masuk Google, luar talian, dua peranti dan padam akaun dengan API tiruan). npm test menjalankan 16 bahagian serentak. Satu bahagian: node check.mjs kembali. Selepas rupa berubah, jalankan npm run gambar untuk menjana semula gambar panduan, kemudian bina sekali lagi.
 
+## Cerita Jawi
+
+Bahagian /cerita: video cerita haiwan (720x900) dengan teks Jawi dan Rumi, satu alamat setiap cerita (/cerita/gajah). Untuk menambah cerita: letak `public/video/cerita-<nama>-<tarikh>.mp4` (bawah 25 MiB), tambah nama dan foldernya dalam `cerita.mjs`, kemudian `node cerita.mjs "<folder projek video>"`. Skrip itu menulis src/cerita.json, gambar kad dan gambar depan video. Uji: `node check-cerita.mjs`.
+
 ## Ruang video
 
 Muat naik MP4 atau WebM pengajaran ke baldi jawiz-video melalui papan pemuka. Fail dalam baldi ini boleh dibaca umum. Jangan letak rakaman peribadi anak. Gunakan pautan fail terus HTTPS dalam jadual jawiz_video dengan bab 1 hingga 22, subbab 0 untuk pengenalan atau 1 hingga bilangan topik mengikut urutan. Senarai lengkap dalam topik.json. Muat semula aplikasi untuk melihat perubahan.

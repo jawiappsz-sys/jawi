@@ -25,11 +25,13 @@ import {
   today,
 } from "./progress";
 import lembaran from "./lembaran.json";
+import { jumlahCerita } from "./cerita.jsx";
 export const menu = [
   ["edu", "Edu Games", "Belajar 22 bab & kuiz"],
   ["fun", "Fun Games", "22 game, satu setiap bab"],
   ["pdf", "Koleksi Bundle", "Cetak lembaran kerja"],
   ["video", "Video Jawi", "Video pengajaran"],
+  ["cerita", "Cerita Jawi", jumlahCerita + " cerita haiwan untuk dibaca bersama"],
 ];
 export function Home({ profile, data, go, openLesson }) {
   let c = book[(data.last?.id || 1) - 1] || book[0],
@@ -122,7 +124,7 @@ export function Home({ profile, data, go, openLesson }) {
       <section className="menu">
         {menu.map(([k, name, desc], i) => (
           <button className={"card c" + i} onClick={() => go(k)} key={k}>
-            <img src={"/menu" + i + ".webp"} alt="" />
+            <img src={k === "cerita" ? "/kad-cerita/gajah.webp" : "/menu" + i + ".webp"} alt="" />
             <div>
               <h3>{name}</h3>
               <span>{desc}</span>

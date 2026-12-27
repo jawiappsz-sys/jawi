@@ -31,11 +31,13 @@ import { url, parse, legacy } from "./rute";
 import { jaga, pesan } from "./jaga";
 import { arked, isArked } from "./arked";
 import { ArkedMain } from "./arked.jsx";
+import { Cerita, tajukCerita } from "./cerita.jsx";
 import { Tips, Tour, tips } from "./bantu";
 import { laguSkrin } from "./muzik";
 import { SuisMuzik, useMuzik } from "./suis";
 import "./glow.css"; // tema mengatasi gaya asas
 import "./arked.css";
+import "./cerita.css";
 import "./poles.css"; // terakhir: navigasi, panduan dan kemasan
 // Bahagian berat (gerakan nota, panduan) dimuat apabila diperlukan
 const Chapter = lazy(() => import("./chapter").then((m) => ({ default: m.Chapter })));
@@ -84,12 +86,12 @@ const parent = {
   tonton: "bab",
 };
 const up = (r) =>
-  r.id && r.p === "panduan"
+  r.id && ["panduan", "cerita"].includes(r.p)
     ? { p: r.p }
     : { p: parent[r.p] || "home", id: ["bab", "main"].includes(parent[r.p]) ? r.id : undefined };
 // Nama pendek untuk butang kembali dan jejak halaman
 const label = (r) =>
-  r.p === "bab" ? "Bab " + r.id : r.p === "panduan" && r.id ? guideNames[r.id] : names[r.p];
+  r.p === "bab" ? "Bab " + r.id : r.p === "panduan" && r.id ? guideNames[r.id] : r.p === "cerita" && r.id ? tajukCerita(r.id) : names[r.p];
 // Tajuk halaman dan tab pelayar
 const heading = (r) =>
   r.p === "bab"
@@ -610,7 +612,7 @@ function App() {
                 />
               )}
               {focus && <span className="soundtool">{sound}</span>}
-              {["bab", "main", "tonton", ...activity].includes(p) && (
+              {["bab", "main", "tonton", "cerita", ...activity].includes(p) && (
                 <button className="round" aria-label="Kongsi pautan halaman ini" onClick={share}>
                   <Share2 />
                 </button>
@@ -656,6 +658,8 @@ function App() {
           >
             {home ? (
               <Home {...props} profile={profile} />
+            ) : p === "cerita" ? (
+              <Cerita nama={num} go={go} />
             ) : menu.some(([k]) => k === p) ? (
               <List {...props} />
             ) : p === "panduan" ? (

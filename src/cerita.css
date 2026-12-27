@@ -1,0 +1,102 @@
+/* Cerita Jawi */
+.rakcerita .arkedkad {
+  grid-template-rows: auto auto auto 1fr;
+}
+.gambarcerita {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 !important;
+}
+.gambarcerita img {
+  aspect-ratio: 1;
+}
+.gambarcerita i {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #5a22b5;
+}
+.gambarcerita svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  margin-left: 2px;
+}
+.jawicerita {
+  font: 600 22px/1.6 "Noto Naskh Arabic", serif;
+  color: #6d3bb8;
+}
+.tontoncerita {
+  display: grid;
+  gap: 18px;
+}
+.tontoncerita video {
+  aspect-ratio: 4 / 5;
+  max-width: min(480px, 62vh);
+  margin-top: 0;
+}
+.ayatcerita {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.ayatcerita li {
+  padding: 14px 0;
+  border-top: 1px solid #8b5bd440;
+}
+.ayatcerita p {
+  margin: 0;
+  font: 600 clamp(25px, 6.6vw, 32px)/1.75 "Noto Naskh Arabic", serif;
+}
+.ayatcerita span {
+  font-weight: 750;
+}
+.seterusnya img {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+/* Kad kelima di halaman utama: selebar grid */
+.c4 {
+  --top: #ffd9e8;
+  --low: #ffb3d0;
+  --edge: #dd78a3;
+  --ink: #7a1746;
+  --glow: #ff9cc480;
+}
+.menu .c4 {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 14px 54px 14px 16px;
+  text-align: left;
+}
+.menu .c4 img {
+  width: clamp(84px, 24vw, 120px);
+  border-radius: 20px;
+  filter: none;
+}
+@media (min-width: 700px) {
+  .rakcerita {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .tontoncerita {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .seterusnya {
+    grid-column: 1 / -1;
+  }
+}
