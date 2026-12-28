@@ -18,7 +18,7 @@ import {
 import "@fontsource-variable/nunito/index.css";
 import "@fontsource/fredoka/latin-600.css";
 import "@fontsource/fredoka/latin-700.css";
-import "@fontsource/noto-naskh-arabic/arabic-600.css";
+import "./fon/naskh.css";
 import "./style.css";
 import "./montaj.css";
 import { Play, tone } from "./play";

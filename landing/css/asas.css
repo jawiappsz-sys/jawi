@@ -2,7 +2,7 @@
 @font-face { font-family: Fredoka; font-weight: 600; src: url(../fonts/fredoka-600.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Fredoka; font-weight: 700; src: url(../fonts/fredoka-700.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Nunito; font-weight: 200 1000; src: url(../fonts/nunito.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Noto Naskh Arabic"; font-weight: 600; src: url(../fonts/naskh-600.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: "Noto Naskh Arabic"; font-weight: 600; src: url(../fonts/naskh-ha-600.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
 :root { --malam: #1c0547; --ungu: #2b0b66; --terang: #682add; --lime: #c3fa56; --dakwat: #321958; --lembut: #5d4a80; --lilac: #cdbaf5; --cair: #f3ecff; --emas: #ffd45e; --tajuk: Fredoka, "Noto Naskh Arabic", sans-serif; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }

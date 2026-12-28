@@ -12,7 +12,7 @@ const isi = [];
 for (const f of "abcd") isi.push(...(await import(`./isi/${f}.mjs`)).default);
 
 const fon = (nama, f, w, set = "latin") => `@font-face{font-family:${nama};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`node_modules/@fontsource/${f}/files/${f}-${set}-${w}-normal.woff2`).toString("base64")})}`;
-const css = [fon("Rumi", "nunito", 700), fon("Rumi", "nunito", 800), fon("Jawi", "noto-naskh-arabic", 600, "arabic"), fon("Jawi", "noto-naskh-arabic", 700, "arabic"), fon("Besar", "anton", 400), fon("Serif", "source-serif-4", 600)].join("") + fs.readFileSync("gaya.css", "utf8");
+const css = [fon("Rumi", "nunito", 700), fon("Rumi", "nunito", 800), ...[600, 700].map((w) => `@font-face{font-family:Jawi;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`fon/naskh-ha-${w}.woff2`).toString("base64")})}`), fon("Besar", "anton", 400), fon("Serif", "source-serif-4", 600)].join("") + fs.readFileSync("gaya.css", "utf8");
 
 const halaman = isi.map((b) => {
   const { title, jawi } = buku.find((x) => x.id === b.id), jum = b.h.length + 1;

@@ -52,6 +52,7 @@ u { text-decoration-thickness: 2px; text-underline-offset: 3px }
 .jadual > .kepala > div { background: #d3d3d3; font-size: 15px; padding: 1.5mm; min-height: 11mm } .kepala .j { line-height: 1 }
 .jadual .j { line-height: 1.25 }
 .rtl, .rtl > div { direction: rtl } .rtl > div > div { border-right: 0; border-left: .35mm solid #111 } .rtl > div > div:last-child { border-left: 0 } .rtl em { padding: 0 1mm } .rtl b, .rtl .jwb { direction: ltr }
+.hasil { flex: 1; align-self: stretch; display: flex; align-items: center; min-width: 0 } .hasil em { flex: none; padding: 0 1.5mm 0 0; font-size: 22px } .hasil > div { flex: 1; display: flex; justify-content: center; padding: 0 1mm 0 5mm }
 .tekap .j { font-size: 36px } .tekap .tk { color: #bdbdbd } .tekap b { font-size: 17px }
 .tekap .baris > div:first-child { background: #ececec }
 .sama .j { font-size: 33px } .sama .bulat { padding: 0 1mm; min-width: 12mm; min-height: 12mm; border-radius: 50% } .sama .baris > div:first-child { background: #d3d3d3 }

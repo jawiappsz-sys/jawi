@@ -891,11 +891,11 @@
             "ن نـ ـنـ ـن"
           ],
           [
-            "Ha-bulat",
+            "Ha bulat",
             "ه هـ ـهـ ـه"
           ],
           [
-            "Ha bulat",
+            "Ya",
             "ي يـ ـيـ ـي"
           ],
           [
@@ -1122,8 +1122,8 @@
             "اد"
           ],
           [
-            "apa",
-            "اڤ"
+            "maka",
+            "مک"
           ],
           [
             "pada",
@@ -1158,10 +1158,6 @@
           [
             "demikian",
             "دمکين"
-          ],
-          [
-            "maka",
-            "مک"
           ],
           [
             "dari",
@@ -1226,8 +1222,8 @@
             "ايت بوکو دي."
           ],
           [
-            "Apa itu?",
-            "اڤ ايت؟"
+            "Dia ada lima buku.",
+            "دي اد ليم بوکو."
           ]
         ]
       }
@@ -1244,14 +1240,14 @@
         "why": "Kita berakhir dengan ta tanpa alif akhir."
       },
       {
-        "q": "Apakah bacaan اڤ?",
+        "q": "Apakah bacaan مک?",
         "answer": 1,
         "options": [
           "ada",
-          "apa",
+          "maka",
           "pada"
         ],
-        "why": "Selepas alif terdapat pa."
+        "why": "Bermula dengan mim, kemudian kaf. Tiada alif di hujung."
       },
       {
         "q": "Apakah huruf terakhir dalam اد?",
@@ -1300,8 +1296,8 @@
         "اد"
       ],
       [
-        "apa",
-        "اڤ"
+        "lima",
+        "ليم"
       ],
       [
         "pada",
@@ -2709,15 +2705,15 @@
       },
       {
         "title": "Petikan suku kata tertutup",
-        "text": "Baca cerita pendek ini. Cari suku kata jam dalam dua perkataan berbeza. Apakah yang ditulis oleh Ali?",
+        "text": "Baca cerita pendek ini. Cari suku kata jam dalam dua perkataan berbeza. Apakah yang ditulis oleh Abu?",
         "examples": [
           [
-            "Ali pinjam buku.",
-            "علي ڤينجم بوکو."
+            "Abu pinjam buku.",
+            "ابو ڤينجم بوکو."
           ],
           [
-            "Ali tulis nama buah.",
-            "علي توليس نام بواه."
+            "Abu tulis nama buah.",
+            "ابو توليس نام بواه."
           ],
           [
             "Itu jambu.",
@@ -3130,6 +3126,18 @@
           [
             "kaca",
             "کاچ"
+          ],
+          [
+            "apa",
+            "اڤ"
+          ],
+          [
+            "naga",
+            "ناݢ"
+          ],
+          [
+            "raga",
+            "راݢ"
           ],
           [
             "bersama",
@@ -3939,8 +3947,8 @@
             "ايبو مماسق ناسي."
           ],
           [
-            "Ali menyapu lantai.",
-            "علي مڽاڤو لنتاي."
+            "Abu menyapu lantai.",
+            "ابو مڽاڤو لنتاي."
           ],
           [
             "Kakak mengemas bilik.",
@@ -4035,8 +4043,8 @@
         "text": "Cari kata dasar bagi makanan dan rumahnya. Baca lagi dan sebut hanya bunyi akhiran bagi kedua-dua kata itu.",
         "examples": [
           [
-            "Ini makanan Ali.",
-            "اين ماکنن علي."
+            "Ini makanan Abu.",
+            "اين ماکنن ابو."
           ],
           [
             "Itu rumahnya.",

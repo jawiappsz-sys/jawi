@@ -347,7 +347,7 @@ export const cues = [
 
 // Contoh bergambar pada skrin pengenalan. Nombor bab bermula dengan 1.
 const visualStories = {
-  12: [[65,'harimau','هريماو','Tepuk ha-ri-mau. Selepas ha, terus tulis ra.'],[66,'halaman','هلامن','Cari lam selepas ha. Di manakah alif pertama?'],[67,'usaha','اوسها','Lihat hujung usaha. Alif datang selepas ha.']],
+  12: [[67,'usaha','اوسها','Lihat hujung usaha. Alif datang selepas ha.'],[68,'maha','مها','Mim terus bersambung dengan ha. Alif hanya di hujung.'],[30,'pengusaha','ڤڠوسها','Pengusaha juga berakhir dengan bunyi a-ha. Cari alif selepas ha.']],
   13: [[69,'dewan','ديوان','E taling diikuti bunyi wan. Cari wau dan alif.'],[70,'jiwang','جيواڠ','Sebut ji-wang. Apakah huruf selepas alif?'],[71,'mewah','ميواه','Wau dan alif kekal sebelum ha.']],
   14: [[73,'bahagia','بهاݢيا','Lihat ba yang terus bersambung dengan ha.'],[74,'halilintar','هليلينتر','Tepuk empat kali untuk ha-li-lin-tar.'],[75,'kamera','کاميرا','Kamera ialah kata pinjaman. Kekalkan alif selepas kaf.']],
   15: [[77,'pentas','ڤنتس','Pentas ialah tempat persembahan. Pa terus bersambung dengan nun.'],[78,'pantas','ڤانتس','Pantas bermaksud cepat. Cari alif selepas pa.']],

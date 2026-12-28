@@ -2,7 +2,7 @@
 @font-face { font-family: Fredoka; font-weight: 600; font-display: swap; src: url(/fon/fredoka-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family: Fredoka; font-weight: 700; font-display: swap; src: url(/fon/fredoka-latin-700-normal.woff2) format("woff2"); }
 @font-face { font-family: Nunito; font-weight: 200 1000; font-display: swap; src: url(/fon/nunito-latin-wght-normal.woff2) format("woff2"); }
-@font-face { font-family: "Noto Naskh Arabic"; font-weight: 600; font-display: swap; src: url(/fon/noto-naskh-arabic-arabic-600-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Noto Naskh Arabic"; font-weight: 600; font-display: swap; src: url(/fon/naskh-ha-600.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
 :root {
   --ungu: #682add; --tua: #321958; --lembut: #64547c; --limau: #c3fa56; --garis: #e6dbfb;
   --baca: #7a3ff0; --main: #e07a12; --kuiz: #0e93b5;

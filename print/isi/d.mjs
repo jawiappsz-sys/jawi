@@ -9,7 +9,7 @@ export default [
   { j: "padan", t: "Padan perkataan", a: "Padankan perkataan dengan betul.", w: "solat zakat kitab masjid sahabat hadiah waktu ilmu sabar huruf" },
   { j: "baca", t: "Baca dan rumikan", a: "Rumikan perkataan di bawah.", kol: 3, w: "halal haram doa kitab sabun kertas waktu adil akal alam khabar ustaz azan sahabat selamat" },
   { j: "carikata", t: "Cari kata", a: "Cari dan bulatkan perkataan.", w: "kitab halal haram surah zakat solat hadis hukum masjid sabar" },
-  { j: "ayat", t: "Jawikan ayat", a: "Jawikan ayat di bawah.", w: ["Ali solat di masjid.", "Makanan ini halal.", "Kami baca doa.", "Ustaz ajar kami hadis.", "Sahabat saya sabar.", "Waktu solat sudah masuk."] },
+  { j: "ayat", t: "Jawikan ayat", a: "Jawikan ayat di bawah.", w: ["Amin solat di masjid.", "Makanan ini halal.", "Kami baca doa.", "Ustaz ajar kami hadis.", "Sahabat saya sabar.", "Waktu solat sudah masuk."] },
   { j: "petikan", t: "Petikan pendek", a: "Jawikan petikan di bawah.", w: [{ g: 80, b: ["Itu masjid.", "Ayah solat di masjid.", "Kami dengar azan."] }, { g: 92, b: ["Amin sahabat saya.", "Amin beri saya hadiah.", "Saya syukur ada sahabat."] }, { g: 53, b: ["Ini kitab hadis.", "Ustaz baca kitab itu.", "Kami cari ilmu."] }] },
 ] },
 { id: 19, h: [
@@ -31,7 +31,7 @@ export default [
   { j: "padan", t: "Padan bilangan", a: "Padankan angka dengan perkataan.", kiri: { satu: "١", dua: "٢", tiga: "٣", empat: "٤", lima: "٥", enam: "٦", tujuh: "٧", lapan: "٨", sembilan: "٩", sepuluh: "١٠" }, w: "satu dua tiga empat lima enam tujuh lapan sembilan sepuluh" },
   { j: "kirahindi", t: "Tambah dan tolak", a: "Kira dan tulis jawapan dalam angka Hindi.", w: "2+3 4+1 5+4 6+2 7+3 8+5 9+6 12+7 9-4 8-3 7-5 10-6 15-5 18-9 20-8 25-12" },
   { j: "jadual", t: "Tarikh dan masa", a: "Lengkapkan jadual di bawah.", kepala: ["Rumi", "Angka Hindi"], lebar: "1fr 1fr", baris: L("31.8.1957|٣١.٨.١٩٥٧; 16.9.1963|?١٦.٩.١٩٦٣; 1.1.2027|?١.١.٢٠٢٧; 25.6.2026|?٢٥.٦.٢٠٢٦; 7.30 pagi|?٧.٣٠ ڤاݢي; 8.00 pagi|?٨.٠٠ ڤاݢي; 9.15 malam|?٩.١٥ مالم; RM12|?RM١٢") },
-  { j: "ayat", t: "Jawikan ayat", a: "Jawikan ayat di bawah.", w: ["Ali ada lima buku.", "Ibu beli sepuluh biji telur.", "Saya ada dua orang adik.", "Kucing ada empat kaki.", "Tiga ekor itik di sungai.", "Umur saya lapan tahun."] },
+  { j: "ayat", t: "Jawikan ayat", a: "Jawikan ayat di bawah.", w: ["Abu ada lima buku.", "Ibu beli sepuluh biji telur.", "Saya ada dua orang adik.", "Kucing ada empat kaki.", "Tiga ekor itik di sungai.", "Umur saya lapan tahun."] },
 ] },
 { id: 21, h: [
   { j: "kotak", t: "Kata ganda penuh", a: "Jawikan perkataan di bawah.", kol: 3, nota: "Tulis kata dasar sekali, kemudian letak angka {٢}: buku-buku {بوکو٢}.", w: "buku-buku rumah-rumah kucing-kucing murid-murid kanak-kanak kura-kura kupu-kupu biri-biri rama-rama labah-labah guru-guru bunga-bunga" },
@@ -42,7 +42,7 @@ export default [
   { j: "gambar", t: "Tulis nama gambar", a: "Tulis nama gambar dalam Jawi.", w: "kura-kura biri-biri kupu-kupu lelabah tetikus dedaun kuih-muih gunung-ganang sayur-sayuran" },
   { j: "bulat", t: "Pilih ejaan", a: "Bulatkan ejaan yang betul.", q: ["buku-buku||بوکو-بوکو٢|بوکو٣", "lelaki||لاکي٢|ليلاکي", "kuih-muih||کوءيه٢|کويه-مويه", "berlari-lari||برلاري٢|لاري-برلاري", "kupu-kupu||ککوڤو|کوڤو", "dedaun||داءون٢|ديداءون", "tolong-menolong||تولوڠ٢|منولوڠ٢", "tetikus||تيکوس٢|تيتيکوس"] },
   { j: "ayat", t: "Jawikan ayat", a: "Jawikan ayat di bawah.", w: ["Kanak-kanak main bersama-sama.", "Ibu beli kuih-muih.", "Kupu-kupu itu cantik.", "Murid-murid baca buku.", "Kura-kura berjalan perlahan.", "Kami berlari-lari di taman."] },
-  { j: "petikan", t: "Petikan pendek", a: "Jawikan petikan di bawah.", w: [{ g: 105, b: ["Itu kupu-kupu.", "Kupu-kupu itu hinggap di bunga.", "Kanak-kanak suka kupu-kupu."] }, { g: 95, b: ["Ini kura-kura Ali.", "Kura-kura ini makan sayur-sayuran.", "Kura-kura ini comel."] }, { g: 109, b: ["Ibu pergi ke pasar.", "Ibu beli sayur-sayuran.", "Kami masak bersama-sama."] }] },
+  { j: "petikan", t: "Petikan pendek", a: "Jawikan petikan di bawah.", w: [{ g: 105, b: ["Itu kupu-kupu.", "Kupu-kupu itu hinggap di bunga.", "Kanak-kanak suka kupu-kupu."] }, { g: 95, b: ["Ini kura-kura Abu.", "Kura-kura ini makan sayur-sayuran.", "Kura-kura ini comel."] }, { g: 109, b: ["Ibu pergi ke pasar.", "Ibu beli sayur-sayuran.", "Kami masak bersama-sama."] }] },
 ] },
 { id: 22, h: [
   { j: "kotak", t: "Kata majmuk", a: "Jawikan perkataan di bawah.", kol: 2, nota: "Dua kata membawa <b>satu maksud</b>. Biasanya kedua-dua kata ditulis <b>terpisah</b>: kereta api {کريتا اڤي}.", w: "kereta_api kapal_terbang meja_makan beg_tangan jam_dinding papan_tulis segi_tiga anak_emas satu_padu air_mata buku_cerita rumah_sakit" },

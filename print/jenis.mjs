@@ -8,6 +8,8 @@ export const j = (s, c = "") => `<bdi class="j ${c}">${s}</bdi>`;
 export const kaya = (s) => s.replace(/\{([^}]*)\}/g, (_, x) => j(x));
 const teks = (s) => (ARAB.test(s) ? j(s) : s);
 const isi = (kunci, s) => (kunci ? `<span class="jwb">${teks(s)}</span>` : "");
+// tanda = rapat di tepi kanan supaya ruang menulis jawapan luas
+const sama = (s) => `<div class="hasil"><em>=</em><div>${s}</div></div>`;
 const cache = {};
 export const gambar = (n) => (cache[n] ||= "data:image/jpeg;base64," + fs.readFileSync(new URL(`pic/obj${n}.jpg`, import.meta.url)).toString("base64"));
 const cariGambar = (r, n) => { n = n || drawings[r.toLowerCase()]; if (!n) throw Error("Tiada gambar: " + r); return gambar(n); };
@@ -61,11 +63,11 @@ export const jenis = {
   }), "tigak"),
   huruf: (h, k) => jadual("2.2fr 1.3fr 1.1fr", ["Huruf", "Jawi", "Rumi"], kata(h.w).map((x, i) => [`<div class="ptk tmb">${pecah(x.j).map((c) => `<span>${j(c)}</span>`).join("<em>+</em>")}</div>`, i ? isi(k, x.j) : j(x.j), i ? isi(k, x.r) : `<b>${x.r}</b>`]), "tigak"),
   cerai: (h, k) => jadual("1fr 1.2fr 2.4fr", ["Rumi", "Jawi", "Huruf"], kata(h.w).map((x) => [`<b>${x.r}</b>`, j(x.j), `<div class="ptk">${pecah(x.j).map((c) => `<span>${isi(k, c)}</span>`).join("")}</div>`]), "tigak"),
-  cantum: (h, k) => jadual(h.ruang ? "1.2fr 1.2fr 1.6fr 1.4fr" : "1.9fr 1.4fr 1.2fr", null, h.w.split(" ").map((s, i) => {
+  cantum: (h, k) => jadual(h.ruang ? "1.15fr 1.2fr 1.9fr 1.25fr" : (h.w.includes("+") && Math.max(...h.w.split(" ").map((s) => s.split("+").length)) > 3 ? "1.9fr 1.6fr 1fr" : "1.45fr 1.75fr 1.05fr"), null, h.w.split(" ").map((s, i) => {
     const [r0, p0] = s.split("="), p = p0.split("+"), r = r0.replace(/_/g, " "), v = J(r);
     if (p.join(h.ruang ? " " : "") !== v) throw Error(`Cantuman ${r}: ${p.join("|")} bukan ${v}`);
     const jw = i ? isi(k, v) : j(v), ru = i ? isi(k, r) : `<b>${r}</b>`;
-    return h.ruang ? [j(p[0]), `<em>+</em>${j(p[1])}`, `<em>=</em>${jw}`, ru] : [`<div class="ptk tmb${p.length > 3 ? " rapat" : ""}">${p.map((c) => `<span class="lebar">${j(c)}</span>`).join("<em>+</em>")}</div>`, `<em>=</em>${jw}`, ru];
+    return h.ruang ? [j(p[0]), `<em>+</em>${j(p[1])}`, sama(jw), ru] : [`<div class="ptk tmb${p.length > 3 ? " rapat" : ""}">${p.map((c) => `<span class="lebar">${j(c)}</span>`).join("<em>+</em>")}</div>`, sama(jw), ru];
   }), "tigak rtl"),
   bentuk: (h, k) => jadual("1fr 1fr 1fr 1fr 1fr", ["Akhir", "Tengah", "Awal", "Tunggal", "Nama"], h.w.split(" ").map((c, i) => {
     const s = (x) => (i ? isi(k, x) : j(x));

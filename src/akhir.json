@@ -1,86 +1,12 @@
 [
   {
     "id": 12,
-    "title": "Hukum Ha dan A-Ha",
-    "jawi": "حکوم ها دان ا-ها",
+    "title": "Hukum A-Ha",
+    "jawi": "حکوم ا-ها",
     "sections": [
       {
-        "title": "Hukum Ha",
-        "text": "Tepuk tiga kali sambil menyebut ha-ri-mau. Dalam kata dasar Melayu jati yang bermula dengan suku kata terbuka ha dan mempunyai tiga suku kata atau lebih, bunyi a pertama biasanya tidak ditandai dengan alif. Tulis ha bulat dahulu, kemudian teruskan dengan huruf ra untuk membina harimau.",
-        "examples": [
-          [
-            "harimau",
-            "هريماو"
-          ],
-          [
-            "halaman",
-            "هلامن"
-          ],
-          [
-            "haluan",
-            "هلوان"
-          ],
-          [
-            "haruan",
-            "هروان"
-          ],
-          [
-            "habuan",
-            "هبوان"
-          ],
-          [
-            "haloba",
-            "هلوبا"
-          ]
-        ]
-      },
-      {
-        "title": "Dengar dan kira",
-        "text": "Cuba sebut ha-ri dan ha-ri-mau. Kata hari ada dua suku kata, jadi kita nampak alif sejurus selepas ha. Apabila membaca harimau, sebut ha walaupun tiada alif pada kedudukan itu. Bilangan suku kata membantu kita membuat pilihan.",
-        "examples": [
-          [
-            "hari",
-            "هاري"
-          ],
-          [
-            "hati",
-            "هاتي"
-          ],
-          [
-            "harimau",
-            "هريماو"
-          ]
-        ]
-      },
-      {
-        "title": "Hukum A-Ha",
-        "text": "Dalam ba-ha-ru, suku kata ba diikuti ha. Tinggalkan alif pada ba, kemudian tulis ha diikuti alif untuk bunyi ha. Cuba tutup bahagian akhir setiap contoh. Dapatkah kamu cari huruf sebelum ha?",
-        "examples": [
-          [
-            "baharu",
-            "بهارو"
-          ],
-          [
-            "bahaya",
-            "بهاي"
-          ],
-          [
-            "cahaya",
-            "چهاي"
-          ],
-          [
-            "bahasa",
-            "بهاس"
-          ],
-          [
-            "gaharu",
-            "ݢهارو"
-          ]
-        ]
-      },
-      {
-        "title": "Apabila ha di hujung",
-        "text": "Baca pa-ha, ma-ha dan u-sa-ha perlahan-lahan. Dalam rangkaian a-ha ini juga, alif hadir selepas ha. Sebut kedua-dua bunyi a walaupun hanya satu alif yang kelihatan dalam rangkaian itu.",
+        "title": "Konsep Hukum A-Ha",
+        "text": "Sebut pa-ha. Dengar bunyi a pada pa, kemudian bunyi ha di hujung kata. Hukum A-Ha digunakan apabila kata berakhir dengan bunyi a-ha. Tinggalkan alif pada suku kata sebelum ha, kemudian tulis ha bulat dan alif di hujung.",
         "examples": [
           [
             "paha",
@@ -97,9 +23,57 @@
         ]
       },
       {
-        "title": "Harimau di halaman",
-        "text": "Harimau itu melompat ke halaman. Sebut ha-ri-mau dan ha-la-man sambil menepuk tangan. Kedua-duanya bermula dengan ha tanpa alif. Sekarang lihat u-sa-ha. Alifnya muncul selepas ha di hujung.",
+        "title": "Dua bunyi a, satu alif",
+        "text": "Baca pa-ha, ma-ha dan u-sa-ha perlahan-lahan. Kita sebut dua bunyi a di hujung setiap kata, tetapi hanya satu alif yang kelihatan dalam rangkaian a-ha itu. Tunjuk alif selepas ha.",
         "examples": [
+          [
+            "paha",
+            "ڤها"
+          ],
+          [
+            "maha",
+            "مها"
+          ],
+          [
+            "usaha",
+            "اوسها"
+          ]
+        ]
+      },
+      {
+        "title": "Usaha dan berusaha",
+        "text": "Tambah awalan ber- di hadapan usaha. Hujungnya masih sa-ha, jadi ejaan di hujung kata tidak berubah. Cari ha dan alif dalam kedua-dua perkataan.",
+        "examples": [
+          [
+            "usaha",
+            "اوسها"
+          ],
+          [
+            "berusaha",
+            "براوسها"
+          ]
+        ]
+      },
+      {
+        "title": "Bukan Hukum A-Ha",
+        "text": "Dalam ba-ha-ru, bunyi a-ha tidak berada di hujung kata. Baharu, bahaya, cahaya dan bahagia mengikut hukum tiga suku kata dan ke atas. Harimau, halaman, haluan, halia dan haruan juga mengikut hukum yang sama. Kita akan belajar hukum itu dalam Bab 14.",
+        "examples": [
+          [
+            "baharu",
+            "بهارو"
+          ],
+          [
+            "bahaya",
+            "بهاي"
+          ],
+          [
+            "cahaya",
+            "چهاي"
+          ],
+          [
+            "bahagia",
+            "بهاݢيا"
+          ],
           [
             "harimau",
             "هريماو"
@@ -107,50 +81,40 @@
           [
             "halaman",
             "هلامن"
+          ]
+        ]
+      },
+      {
+        "title": "Amin rajin berusaha",
+        "text": "Amin rajin berusaha. Usaha Amin baik. Cari kata usaha dalam kedua-dua ayat. Di manakah alif yang terakhir? Tutup hujung setiap kata, kemudian cuba tulis semula ha dan alif.",
+        "examples": [
+          [
+            "Amin rajin berusaha.",
+            "امين راجين براوسها."
           ],
           [
-            "usaha",
-            "اوسها"
-          ],
-          [
-            "maha",
-            "مها"
+            "Usaha Amin baik.",
+            "اوسها امين باءيق."
           ]
         ]
       }
     ],
     "pairs": [
       [
-        "harimau",
-        "هريماو"
+        "paha",
+        "ڤها"
       ],
       [
-        "halaman",
-        "هلامن"
+        "maha",
+        "مها"
       ],
       [
-        "haluan",
-        "هلوان"
+        "usaha",
+        "اوسها"
       ],
       [
-        "haruan",
-        "هروان"
-      ],
-      [
-        "habuan",
-        "هبوان"
-      ],
-      [
-        "haloba",
-        "هلوبا"
-      ],
-      [
-        "hari",
-        "هاري"
-      ],
-      [
-        "hati",
-        "هاتي"
+        "berusaha",
+        "براوسها"
       ],
       [
         "baharu",
@@ -165,57 +129,19 @@
         "چهاي"
       ],
       [
-        "bahasa",
-        "بهاس"
+        "bahagia",
+        "بهاݢيا"
       ],
       [
-        "gaharu",
-        "ݢهارو"
+        "harimau",
+        "هريماو"
       ],
       [
-        "paha",
-        "ڤها"
-      ],
-      [
-        "maha",
-        "مها"
-      ],
-      [
-        "usaha",
-        "اوسها"
+        "halaman",
+        "هلامن"
       ]
     ],
     "quiz": [
-      {
-        "q": "Dalam harimau, apa selepas ha?",
-        "options": [
-          "ر",
-          "ا",
-          "ي"
-        ],
-        "answer": 0,
-        "why": "Harimau bermula dengan ha dan ra tanpa alif di antaranya."
-      },
-      {
-        "q": "Yang manakah ada dua suku kata?",
-        "options": [
-          "halaman",
-          "haluan",
-          "hari"
-        ],
-        "answer": 2,
-        "why": "Ha-ri memerlukan dua tepukan sahaja."
-      },
-      {
-        "q": "Pilih ejaan cahaya.",
-        "options": [
-          "بهاي",
-          "چهاي",
-          "بهارو"
-        ],
-        "answer": 1,
-        "why": "Ca-ha-ya bermula dengan ca, diikuti ha dan alif."
-      },
       {
         "q": "Di manakah alif dalam paha?",
         "options": [
@@ -224,27 +150,57 @@
           "Sebelum pa"
         ],
         "answer": 1,
-        "why": "Pa tidak menerima alif dalam pola pa-ha."
+        "why": "Pa tidak menerima alif dalam pola pa-ha. Alif ditulis selepas ha."
       },
       {
-        "q": "Baca هروان.",
+        "q": "Yang manakah mengikut Hukum A-Ha?",
         "options": [
-          "haruan",
-          "haluan",
-          "habuan"
-        ],
-        "answer": 0,
-        "why": "Huruf kedua ialah ra, jadi baca ha-ru-an."
-      },
-      {
-        "q": "Cari pasangan yang mengikut Hukum A-Ha.",
-        "options": [
-          "hari dan hati",
-          "haluan dan haruan",
-          "baharu dan bahasa"
+          "harimau",
+          "baharu",
+          "usaha"
         ],
         "answer": 2,
-        "why": "Ba pada kedua-dua kata diikuti suku kata ha."
+        "why": "Usaha berakhir dengan bunyi a-ha."
+      },
+      {
+        "q": "Pilih ejaan usaha.",
+        "options": [
+          "اوسها",
+          "اوساها",
+          "اوساه"
+        ],
+        "answer": 0,
+        "why": "Tiada alif selepas sin. Alif ditulis selepas ha di hujung."
+      },
+      {
+        "q": "Baca مها.",
+        "options": [
+          "paha",
+          "maha",
+          "usaha"
+        ],
+        "answer": 1,
+        "why": "Huruf pertama ialah mim, jadi baca ma-ha."
+      },
+      {
+        "q": "Mengapa baharu bukan Hukum A-Ha?",
+        "options": [
+          "Bunyi a-ha bukan di hujung",
+          "Tiada huruf ha",
+          "Ada dua suku kata"
+        ],
+        "answer": 0,
+        "why": "Ba-ha-ru berakhir dengan ru. Ejaannya mengikut hukum tiga suku kata dan ke atas."
+      },
+      {
+        "q": "Berapakah alif dalam ڤها?",
+        "options": [
+          "Tiada",
+          "Dua",
+          "Satu"
+        ],
+        "answer": 2,
+        "why": "Kita sebut dua bunyi a, tetapi tulis satu alif sahaja."
       }
     ]
   },
@@ -255,7 +211,7 @@
     "sections": [
       {
         "title": "Konsep",
-        "text": "Pecahkan lewat kepada le-wat. Bunyi e taling pada le diikuti suku kata tertutup wat. Dalam pola e-wa ini, tulis alif selepas wau walaupun wat berakhir dengan konsonan. Cari tiga huruf berjiran, iaitu ya, wau dan alif.",
+        "text": "Pecahkan lewat kepada le-wat. Bunyi e taling pada le diikuti suku kata tertutup wat. Hukum E-Wa digunakan apabila suku kata akhir wa ditutup oleh konsonan. Tulis alif selepas wau. Cari tiga huruf berjiran, iaitu ya, wau dan alif.",
         "examples": [
           [
             "lewat",
@@ -291,7 +247,7 @@
       },
       {
         "title": "Baca dan bandingkan",
-        "text": "Aina lewat tiba di dewan. Sebut lewat dan dewan. Bahagian wat dan wan sama-sama bermula dengan wau dan alif tetapi berakhir dengan huruf yang berbeza. Bandingkan dengan ji-wa dan de-wa yang berakhir dengan suku kata terbuka wa.",
+        "text": "Sebut le-wat dan de-wan. Wat dan wan ditutup oleh konsonan, jadi kedua-duanya mengikut Hukum E-Wa. Sekarang sebut de-wa, se-wa, ke-ce-wa dan is-ti-me-wa. Suku kata akhirnya terbuka, jadi kata ini bukan Hukum E-Wa. Ji-wa juga terbuka, jadi jiwa bukan Hukum I-Wa.",
         "examples": [
           [
             "lewat",
@@ -302,18 +258,26 @@
             "ديوان"
           ],
           [
-            "jiwa",
-            "جيوا"
-          ],
-          [
             "dewa",
             "ديوا"
+          ],
+          [
+            "sewa",
+            "سيوا"
+          ],
+          [
+            "kecewa",
+            "کچيوا"
+          ],
+          [
+            "istimewa",
+            "ايستيميوا"
           ]
         ]
       },
       {
         "title": "Persembahan di dewan",
-        "text": "Kami menyanyikan lagu jiwang di dewan. Sebut de-wan dan ji-wang. Dengar bunyi e taling atau i sebelum wa. Cari urutan ya, wau dan alif walaupun suku kata akhir ditutup oleh konsonan.",
+        "text": "Kami menyanyikan lagu jiwang di dewan. Sebut de-wan dan ji-wang. Dengar bunyi e taling atau i sebelum wa. Pastikan suku kata akhir ditutup oleh konsonan, kemudian cari urutan ya, wau dan alif.",
         "examples": [
           [
             "dewan",
@@ -360,12 +324,12 @@
         "ايواق"
       ],
       [
-        "jiwa",
-        "جيوا"
+        "terlewat",
+        "ترليوات"
       ],
       [
-        "dewa",
-        "ديوا"
+        "kemewahan",
+        "کميواهن"
       ]
     ],
     "quiz": [
@@ -410,14 +374,14 @@
         "why": "Nga mewakili dua huruf Rumi yang berbunyi sebagai satu bunyi."
       },
       {
-        "q": "Yang manakah berakhir dengan suku kata terbuka?",
+        "q": "Yang manakah bukan Hukum E-Wa?",
         "options": [
-          "jiwang",
-          "jiwa",
+          "mewah",
+          "dewa",
           "lewat"
         ],
         "answer": 1,
-        "why": "Wa dalam jiwa berakhir dengan vokal a."
+        "why": "Suku kata wa dalam dewa terbuka. Hukum E-Wa memerlukan suku kata akhir yang tertutup."
       },
       {
         "q": "Pilih ejaan mewah.",
@@ -464,19 +428,47 @@
       },
       {
         "title": "Semak suku kata awal",
-        "text": "Pada kata dasar Melayu jati yang mempunyai sekurang-kurangnya tiga suku kata, a pada suku kata pertama terbuka biasanya tidak ditulis dengan alif. Sebut nama huruf dalam da-hu-lu satu demi satu. Ada dal, ha, wau, lam dan satu lagi wau.",
+        "text": "Pada kata dasar Melayu jati yang mempunyai tiga suku kata dan ke atas, a pada suku kata pertama terbuka biasanya tidak ditulis dengan alif. Sebut ha-ri-mau dan ba-ha-ru. Selepas ha dalam harimau, terus tulis ra. Selepas ba dalam baharu, terus tulis ha.",
         "examples": [
           [
             "dahulu",
             "دهولو"
           ],
           [
+            "harimau",
+            "هريماو"
+          ],
+          [
+            "halaman",
+            "هلامن"
+          ],
+          [
+            "haluan",
+            "هلوان"
+          ],
+          [
+            "halia",
+            "هليا"
+          ],
+          [
+            "haruan",
+            "هروان"
+          ],
+          [
             "baharu",
             "بهارو"
           ],
           [
-            "harimau",
-            "هريماو"
+            "bahaya",
+            "بهاي"
+          ],
+          [
+            "cahaya",
+            "چهاي"
+          ],
+          [
+            "bahagia",
+            "بهاݢيا"
           ]
         ]
       },
@@ -500,7 +492,7 @@
       },
       {
         "title": "Uji bacaan",
-        "text": "Ali membawa kelapa di atas kepala. Cuba tukar kedudukan pa dan la ketika membaca. Kata yang manakah merujuk kepada buah? Gariskan huruf pa dalam kedua-dua perkataan dan lihat kedudukannya.",
+        "text": "Abu membawa kelapa di atas kepala. Cuba tukar kedudukan pa dan la ketika membaca. Kata yang manakah merujuk kepada buah? Gariskan huruf pa dalam kedua-dua perkataan dan lihat kedudukannya.",
         "examples": [
           [
             "kepala",
@@ -567,6 +559,30 @@
       [
         "harimau",
         "هريماو"
+      ],
+      [
+        "cahaya",
+        "چهاي"
+      ],
+      [
+        "bahaya",
+        "بهاي"
+      ],
+      [
+        "haruan",
+        "هروان"
+      ],
+      [
+        "halia",
+        "هليا"
+      ],
+      [
+        "haluan",
+        "هلوان"
+      ],
+      [
+        "halaman",
+        "هلامن"
       ],
       [
         "kepala",
@@ -659,7 +675,7 @@
   {
     "id": 15,
     "title": "Homograf",
-    "jawi": "هوموݢراف",
+    "jawi": "هوموݢرف",
     "sections": [
       {
         "title": "Maksud",

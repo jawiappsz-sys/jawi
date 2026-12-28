@@ -1,0 +1,8 @@
+/* Noto Naskh Arabic dengan huruf ha tunggal berbentuk bulat (ه). Dijana oleh print/fon/fonha.py dan print/fon/woff2.mjs. */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./naskh-ha-600.woff2) format("woff2");
+}
