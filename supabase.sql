@@ -157,6 +157,30 @@ drop policy if exists tonton on public.jawiz_video;
 create policy tonton on public.jawiz_video for select to anon, authenticated using (true);
 insert into storage.buckets(id,name,public,allowed_mime_types) values ('jawiz-video','jawiz-video',true,array['video/mp4','video/webm']) on conflict (id) do nothing;
 
+-- SEKATAN: e-mel yang tidak boleh menggunakan JawiZ. Boleh disekat sebelum orang itu mendaftar. Rekodnya tidak dipadam.
+-- Titik dan "+label" diabaikan bagi Gmail kerana semuanya peti e-mel yang sama.
+create or replace function jawiz_dalaman.kunci_emel(e text) returns text
+language sql immutable set search_path='' as $$
+ select case when d in ('gmail.com','googlemail.com') then replace(split_part(n,'+',1),'.','')||'@gmail.com' else n||'@'||d end
+ from (select split_part(lower(trim(e)),'@',1) n, split_part(lower(trim(e)),'@',2) d) x
+$$;
+create table if not exists jawiz_dalaman.sekatan (
+ kunci text primary key,
+ emel text not null check (emel=lower(emel) and emel ~ '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$' and char_length(emel)<=120),
+ oleh text,
+ masa timestamptz not null default now()
+);
+alter table jawiz_dalaman.sekatan enable row level security;
+-- true jika akaun yang sedang masuk boleh menggunakan JawiZ
+create or replace function public.jawiz_akses() returns boolean
+language sql stable security definer set search_path='' as $$
+ select not exists(select 1 from auth.users u join jawiz_dalaman.sekatan s on s.kunci=jawiz_dalaman.kunci_emel(u.email) where u.id=auth.uid())
+$$;
+revoke execute on function public.jawiz_akses() from public, anon, authenticated;
+grant execute on function public.jawiz_akses() to authenticated;
+drop policy if exists akses on public.jawiz_progress;
+create policy akses on public.jawiz_progress as restrictive for all to authenticated using ((select public.jawiz_akses())) with check ((select public.jawiz_akses()));
+
 -- 6. LAPORAN PEMILIK (SQL Editor atau Table Editor, skema jawiz_dalaman) ---
 create or replace view jawiz_dalaman.laporan_peserta as
 select p.id, p.nama, u.email as emel, p.daftar, u.last_sign_in_at as log_masuk_akhir, p.aktif as aktif_akhir,

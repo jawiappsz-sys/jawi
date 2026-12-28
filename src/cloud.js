@@ -86,3 +86,12 @@ export async function removeAccount(a) {
     localStorage.removeItem(k);
   await logout();
 }
+// Akses boleh ditutup mengikut e-mel dalam dashboard. Jawapan terakhir disimpan supaya kekal tertutup di luar talian.
+export const tertutup = (a) => localStorage["jawiz.sekat." + a.id] === "1";
+export async function semakAkses(a) {
+  const { data, error } = await (await client).rpc("jawiz_akses");
+  if (error) return !tertutup(a);
+  if (data === false) localStorage["jawiz.sekat." + a.id] = "1";
+  else localStorage.removeItem("jawiz.sekat." + a.id);
+  return data !== false;
+}

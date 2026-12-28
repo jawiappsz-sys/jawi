@@ -11,7 +11,7 @@ function jadual() {
   const l = pilih();
   if (!l.length) return kosong(data.some((o) => !o.cikgu) ? "Tiada murid yang sepadan." : "Belum ada murid. Senarai muncul selepas murid masuk dengan Google di JawiZ.", 2);
   return html`<p class="kira">${l.length} murid</p><div class="orang kepala-jadual" role="group" aria-label="Susun senarai"><span></span>${lajur.map(([k, t, pc]) => html`<button class="${pc ? "pc" : ""}" data-susun="${k}" aria-pressed="${k === susun}">${t}</button>`)}<span></span></div>
-  <div class="orang-semua">${l.slice(0, had).map((o) => html`<a class="orang" href="/murid/${o.id}">${muka(o)}<span class="siapa"><b>${o.nama}</b><small>${o.emel}</small></span><span class="bila">${status(o)}</span>
+  <div class="orang-semua">${l.slice(0, had).map((o) => html`<a class="orang" href="/murid/${o.id}">${muka(o)}<span class="siapa"><b>${o.nama}</b><small>${o.emel}</small></span><span class="bila">${o.disekat ? html`<span class="tanda merah">Disekat</span>` : status(o)}</span>
     <span class="n"><b>${o.topik}<i>/${jumlahTopik}</i></b><small>topik</small></span><span class="n"><b>${o.bintang}</b><small>bintang</small></span><span class="n"><b>${o.pelekat}<i>/22</i></b><small>pelekat</small></span><span class="n ${o.purata != null && o.purata < 60 ? "rendah" : ""}"><b>${o.purata == null ? "–" : o.purata + "%"}</b><small>kuiz</small></span><span class="n pc"><b>${o.main}</b><small>main</small></span><span class="n pc tarikh">${tarikh(o.daftar)}</span><span class="n"><b>${o.masuk}</b><small>kali masuk</small></span>${ikon("kanan", 20)}</a>`)}</div>
   ${l.length > had && html`<button class="lembut lebar" data-lagi>Tunjuk lagi</button>`}`;
 }

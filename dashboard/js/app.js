@@ -10,7 +10,8 @@ import seorang from "./halaman/seorang.js";
 import aktiviti from "./halaman/aktiviti.js";
 import logMasuk from "./halaman/masuk.js";
 import babHalaman from "./halaman/bab.js";
-const menu = [["", "Utama", "utama", ringkasan], ["murid", "Murid", "murid", murid], ["aktiviti", "Aktiviti", "aktiviti", aktiviti], ["log-masuk", "Masuk", "masuk", logMasuk], ["bab", "Bab", "bab", babHalaman]];
+import akses from "./halaman/akses.js";
+const menu = [["", "Utama", "utama", ringkasan], ["murid", "Murid", "murid", murid], ["aktiviti", "Aktiviti", "aktiviti", aktiviti], ["log-masuk", "Masuk", "masuk", logMasuk], ["bab", "Bab", "bab", babHalaman], ["akses", "Akses", "kunci", akses]];
 const app = document.getElementById("app");
 let kini, nombor = 0, kemas = 0, sibuk = 0, kunci = "", dilukis = 0, disentuh = 0;
 function rangka() {
@@ -79,7 +80,7 @@ async function buka(baharu, senyap, auto) {
     if (auto) throw e;
     kunci = "";
     if (senyap && isi.querySelector(".halaman")) return pesan("Data belum dikemas kini. Semak Internet.");
-    isi.innerHTML = html`<section class="panel kosong"><img src="/gambar/pose2.webp" width="120" alt=""><h2>${e.code === "42501" ? "Dashboard ditutup" : "Data tidak dapat dibuka"}</h2><p>${e.code === "42501" ? "Laporan belum dibuka untuk paparan tanpa log masuk." : "Semak sambungan Internet, kemudian cuba lagi."}</p><button class="hijau" data-segar>${ikon("muat", 20)} Cuba lagi</button></section>`;
+    isi.innerHTML = html`<section class="panel kosong"><img src="/gambar/pose2.webp" width="120" alt=""><h2>${e.code === "42501" ? "Dashboard ditutup" : "Data tidak dapat dibuka"}</h2><p>${e.code === "42501" ? "Laporan belum dibuka untuk paparan tanpa log masuk. Cikgu boleh masuk di halaman Akses." : "Semak sambungan Internet, kemudian cuba lagi."}</p><button class="hijau" data-segar>${ikon("muat", 20)} Cuba lagi</button></section>`;
   } finally { if (!auto) sibuk--; }
 }
 function mula() {

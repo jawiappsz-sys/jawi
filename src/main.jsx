@@ -22,10 +22,11 @@ import "./fon/naskh.css";
 import "./style.css";
 import "./montaj.css";
 import { Play, tone } from "./play";
+import { AksesDitutup } from "./sekat";
 import { Profile, Welcome } from "./profile";
 import { Home, List, menu } from "./home";
 import { Results, modeNames } from "./results";
-import { client, currentAccount, googleLast, googleReady, hadir, loadCloud, saveCloud } from "./cloud";
+import { semakAkses, tertutup, client, currentAccount, googleLast, googleReady, hadir, loadCloud, saveCloud } from "./cloud";
 import { book, read, store, merge, diff, starsOf, gamesOf, markDay, spellable } from "./progress";
 import { url, parse, legacy } from "./rute";
 import { jaga, pesan } from "./jaga";
@@ -201,7 +202,8 @@ function App() {
     [help, openHelp] = useState(false),
     [tour, setTour] = useState(false),
     [note, say] = useState(""),
-    [stuck, stick] = useState(false);
+    [stuck, stick] = useState(false),
+    [sekat, setSekat] = useState(false);
   const { p, id: num, sub } = at,
     c = book[(inChapter.includes(p) ? num : 1) - 1] || book[0],
     s = sub || 0,
@@ -250,9 +252,12 @@ function App() {
     loaded.current = Date.now();
     auth(a);
     write(read(a.id));
+    setSekat(tertutup(a));
     try {
-      const cloud = await loadCloud(a),
-        guest = read("guest"),
+      const [cloud, boleh] = await Promise.all([loadCloud(a), semakAkses(a)]);
+      setSekat(!boleh);
+      if (!boleh) return false;
+      const guest = read("guest"),
         // profil yang ditukar di luar talian mengatasi profil awan
         waiting = read("antri." + a.id).profile;
       if (guest.profile) guest.profile = { watak: watakOf(localStorage["pic.guest"]), ...guest.profile };
@@ -274,6 +279,7 @@ function App() {
       await flush(a);
       synced.current = a.id;
       hadir(a, read(a.id).last).catch(() => {});
+      return true;
     } catch {
       warn("Rekod awan tidak dapat dibuka. Kemajuan disimpan pada peranti.");
       wait(true);
@@ -389,7 +395,8 @@ function App() {
       if (document.visibilityState !== "visible" || synced.current !== account.id) return;
       if (Date.now() - used > limit || Date.now() - sent < 4e4) return;
       sent = Date.now();
-      hadir(account, read(account.id).last).catch(() => {});
+      // 42501: akses ditutup semasa JawiZ sedang dibuka
+      hadir(account, read(account.id).last).catch((e) => e?.code === "42501" && openAccount());
     };
     const seen = () => {
       if (document.visibilityState !== "visible") return;
@@ -509,7 +516,7 @@ function App() {
   const stars = starsOf(data);
   const member = !!data.profile,
     mode = p === "susun" && !spellable(c) ? "padan" : p,
-    lagu = loading || !member ? null : laguSkrin(mode, c.id);
+    lagu = loading || !member || sekat ? null : laguSkrin(mode, c.id);
   useMuzik(lagu);
   const props = { go, data, c, videos, openLesson, finishTopic, finishTrace, s, p };
   // Peserta yang baru kembali dari Google: tunggu rekodnya, jangan tunjuk halaman pertama
@@ -521,6 +528,7 @@ function App() {
         <b>Memuatkan dunia Jawi…</b>
       </div>
     );
+  if (sekat && account) return <AksesDitutup account={account} semak={openAccount} />;
   const open = ["panduan", "hilang"].includes(p);
   if (!member && !open) {
     return (

@@ -1,0 +1,41 @@
+import React, { useState } from "react";
+import { RefreshCw } from "lucide-react";
+import { Google } from "./profile";
+// Akaun yang aksesnya ditutup. Tiada "log keluar" di sini supaya peranti ini tidak terus kembali sebagai tetamu.
+export function AksesDitutup({ account, semak }) {
+  const [msg, say] = useState(""),
+    [busy, work] = useState(false);
+  return (
+    <div className="welcome">
+      <section className="panel center">
+        <img className="hello readers" src="/pose0.webp" alt="Harimau membaca buku" />
+        <h1>Akses belum dibuka</h1>
+        <p>
+          Akaun <b style={{ overflowWrap: "anywhere" }}>{account.email}</b> belum mempunyai akses JawiZ.
+        </p>
+        <p>Sudah membeli? Hubungi Teacher Ila dan berikan e-mel ini. Kemajuan kamu masih disimpan.</p>
+        <div className="pilih">
+          <button
+            className="lime wide"
+            disabled={busy}
+            onClick={async () => {
+              work(true);
+              say("");
+              if (!(await semak())) {
+                say("Akses masih belum dibuka.");
+                work(false);
+              }
+            }}
+          >
+            <RefreshCw strokeWidth={3} /> {busy ? "Menyemak…" : "Semak semula"}
+          </button>
+          <Google path="/" say={say} label="Guna akaun lain" />
+        </div>
+        <a className="link" href="https://teacherila.com">
+          Lihat cara dapatkan JawiZ
+        </a>
+        <p className="fine" role="status">{msg}</p>
+      </section>
+    </div>
+  );
+}

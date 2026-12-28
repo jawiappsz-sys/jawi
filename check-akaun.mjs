@@ -47,7 +47,7 @@ const api = (dev) => async (route) => {
   const tok = (req.headers().authorization || "").split(" ")[1] || "";
   const claims = tok.split(".").length === 3 ? JSON.parse(Buffer.from(tok.split(".")[1], "base64url")) : null;
   try {
-    if (u.pathname.includes("/rpc/")) { await query(claims, `select ${end}()`); return route.fulfill({ status: 204, headers: cors }); }
+    if (u.pathname.includes("/rpc/")) { const [r] = await query(claims, `select ${end}() r`); return r?.r == null || r.r === "" ? route.fulfill({ status: 204, headers: cors }) : send(200, r.r); }
     if (req.method() === "POST") {
       for (const r of req.postDataJSON())
         await query(claims, "insert into jawiz_progress(owner,activity,value) values($1,$2,$3) on conflict(owner,activity) do update set value=excluded.value", [r.owner, r.activity, JSON.stringify(r.value)]);
@@ -148,6 +148,22 @@ assert.equal((await rows("select * from auth.users")).length, 1); assert.equal((
 assert.equal(await b.evaluate((id) => localStorage["jawiz." + id] ?? null, uid("danish")), null);
 assert((await rows("select * from jawiz_progress where owner=$1", uid("aina"))).length > 4);
 console.log("7. Akaun dipadam tanpa menyentuh peserta lain");
+assert.deepEqual(errors, []);
+
+// 8. Akses ditutup mengikut e-mel: halaman tertutup, juga di luar talian, dan dibuka semula tanpa kehilangan rekod
+const tutup = (e) => rows("insert into jawiz_dalaman.sekatan(kunci,emel) values(jawiz_dalaman.kunci_emel($1),$1)", e), kotor = async () => (await rows("select count(*)::int n from jawiz_progress where owner=$1", uid("aina")))[0].n;
+await goto(a, "/profil"); await saved(a); const asal = await kotor();
+await tutup("aina@example.com"); await a.reload(); await a.getByText("Akses belum dibuka").waitFor(); await a.getByText("aina@example.com").waitFor();
+assert.equal(await a.locator("nav,.kid,.tetamu").count(), 0); assert.doesNotMatch(await a.locator("body").innerText(), /cikgu|guru/i);
+await a.screenshot({ path: (process.env.QA || "qa") + "/akses-ditutup.png" }).catch(() => {});
+await goto(a, "/bab/1/nota/1"); await a.waitForTimeout(300); assert.equal(await a.locator(".dock").count(), 0);
+await a.getByText("Semak semula").click(); await a.getByText("Akses masih belum dibuka").waitFor();
+await a.context().unroute("https://contoh.supabase.co/**"); await a.context().route("https://contoh.supabase.co/**", (r) => r.abort()); await a.reload(); await a.getByText("Akses belum dibuka").waitFor(); await a.waitForTimeout(500); assert.equal(await a.locator(".kid").count(), 0);
+await a.context().unroute("https://contoh.supabase.co/**"); await a.context().route("https://contoh.supabase.co/**", api(dev));
+await rows("delete from jawiz_dalaman.sekatan"); await a.getByText("Semak semula").click(); await goto(a, "/profil"); await saved(a); assert.equal(await kotor(), asal); assert.equal(await a.innerText(".kid span"), "Aina");
+// Akaun baharu yang sudah disekat sebelum mendaftar
+await tutup("danish@example.com"); const c = await device({ google: true, who: "danish" }); await c.locator(".google").click(); await c.getByText("Akses belum dibuka").waitFor(); assert.equal(await c.locator(".input").count(), 0);
+console.log("8. Akses ditutup dan dibuka semula mengikut e-mel");
 assert.deepEqual(errors, []);
 console.log("OK akaun");
 await browser.close();

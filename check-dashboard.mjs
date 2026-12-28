@@ -34,8 +34,12 @@ async function buka(path = "/", o = {}) {
     const q = r.request(), u = new URL(q.url()), hantar = (status, b) => r.fulfill({ status, headers: cors, contentType: "application/json", body: JSON.stringify(b ?? null) });
     if (putus) return r.abort();
     if (q.method() === "OPTIONS") return r.fulfill({ status: 200, headers: cors });
-    if (u.pathname.includes("/auth/")) ralat.push("dashboard memanggil log masuk");
-    try { return hantar(200, await rpc("", u.pathname.split("/").at(-1), q.postDataJSON() || {})); } catch (e) { return hantar(e.code === "42501" ? 403 : 400, { code: e.code, message: e.message }); }
+    if (u.pathname.endsWith("/authorize")) return r.fulfill({ contentType: "text/html", body: `<script>location.replace(${JSON.stringify(u.searchParams.get("redirect_to") + "?code=" + o.akaun)})</script>` });
+    if (u.pathname.endsWith("/token")) { const n = +q.postDataJSON().auth_code, b = (x) => Buffer.from(JSON.stringify(x)).toString("base64url"), exp = Math.floor(Date.now() / 1000) + 36000; return hantar(200, { access_token: [b({ alg: "HS256" }), b({ sub: id(n), exp }), "x"].join("."), token_type: "bearer", expires_in: 36000, expires_at: exp, refresh_token: "r", user: { id: id(n), email: { 1: "utama@example.com", 4: "danish@example.com" }[n], user_metadata: {} } }); }
+    if (u.pathname.endsWith("/logout")) return r.fulfill({ status: 204, headers: cors });
+    if (u.pathname.includes("/auth/")) ralat.push("panggilan log masuk tidak dijangka: " + u.pathname);
+    const t = (q.headers().authorization || "").split(".")[1];
+    try { return hantar(200, await rpc(t ? JSON.parse(Buffer.from(t, "base64url")).sub : "", u.pathname.split("/").at(-1), q.postDataJSON() || {})); } catch (e) { return hantar(e.code === "42501" ? 403 : 400, { code: e.code, message: e.message }); }
   });
   const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.setDefaultNavigationTimeout(30000); p.on("pageerror", (e) => ralat.push(e.message)); p.on("console", (m) => /Content Security/.test(m.text()) && ralat.push(m.text()));
   await p.goto(base + path); p.putus = (x) => (putus = x); return p;
@@ -67,19 +71,34 @@ await p.locator("nav a", { hasText: "Masuk" }).click(); await p.waitForFunction(
 await p.locator("nav a", { hasText: "Bab" }).click(); await p.waitForFunction(() => document.querySelectorAll(".bab-senarai li").length === 22);
 console.log("3. Aktiviti murid dan cikgu, log masuk dan laporan bab");
 
-await p.goto(base + "/murid/" + id(4)); await p.waitForSelector(".profil"); assert.equal(await p.locator("[data-padam],form").count(), 0);
+await p.goto(base + "/murid/" + id(4)); await p.waitForSelector(".profil"); assert.equal(await p.locator("[data-padam],form,[data-sekat]").count(), 0); await p.locator("a.tindakan", { hasText: "Sekat akses" }).waitFor();
 await p.goto(base + "/cikgu"); await ada(p, "Selamat datang, Cikgu!");
 p.putus(true); await p.locator("nav a", { hasText: "Bab" }).click(); await ada(p, "Data tidak dapat dibuka"); p.putus(false); await p.locator("main [data-segar]").click(); await p.waitForSelector(".bab-senarai");
 console.log("4. Tiada butang padam atau tambah cikgu, dan Internet terputus");
 
+// Sekat akses: perlu log masuk cikgu
+const tapak = (o) => buka("/akses", o), sekatan = async () => { await lock.catch(() => {}); return (await db.query("select emel from jawiz_dalaman.sekatan order by emel")).rows.map((x) => x.emel); };
+const m4 = await tapak({ akaun: 4 }); await m4.locator("[data-google]").click(); await ada(m4, "Akaun ini belum diberi kebenaran"); assert.equal(await m4.locator("form,[data-sekat]").count(), 0); await m4.context().close();
+const k = await tapak({ akaun: 1 }); await ada(k, "Sekat e-mel yang belum membeli"); assert.equal(await k.locator("form,[data-sekat]").count(), 0);
+await k.locator("[data-google]").click(); await k.waitForSelector(".akses"); assert.equal(await k.evaluate(() => location.pathname + location.search), "/akses"); assert.equal(await k.locator(".akses .baris").count(), 3); assert.equal(await k.locator("img[src='x']").count(), 0);
+await k.locator("[data-sekat='aina@example.com']").click(); await k.locator("dialog .lembut").click(); assert.deepEqual(await sekatan(), []);
+await k.locator("[data-sekat='aina@example.com']").click(); await k.getByText("Ya, sekat").click(); await k.locator("[data-buka='aina@example.com']").waitFor(); assert.deepEqual(await sekatan(), ["aina@example.com"]);
+await k.fill("textarea", "Ali <ALI@example.com>, siti@example.com\nutama@example.com"); await k.locator("[data-borang=sekat] button").click(); await ada(k, "Sekat 3 e-mel?"); await k.getByText("Ya, sekat").click(); await k.locator("[data-buka='siti@example.com']").waitFor(); assert.deepEqual(await sekatan(), ["aina@example.com", "ali@example.com", "siti@example.com"]);
+await k.fill("textarea", "salah@emel"); await k.locator("[data-borang=sekat] button").click(); await ada(k, "Semak semula: salah@emel"); assert.equal(await k.inputValue("textarea"), "salah@emel");
+await k.locator("[data-tapis=sekat]").click(); assert.equal(await k.locator(".akses .baris").count(), 3); await k.locator("[data-buka='ali@example.com']").click(); await k.locator("[data-buka='ali@example.com']").waitFor({ state: "detached" });
+await k.fill("[data-borang=cikgu] input", "baharu@example.com"); await k.locator("[data-borang=cikgu] button").click(); await k.locator("[data-buang='baharu@example.com']").click(); await k.getByText("Ya, buang").click(); await k.locator("[data-buang]").waitFor({ state: "detached" });
+await k.locator("nav a", { hasText: "Murid" }).click(); await k.locator(".orang .merah").waitFor(); assert.equal(await k.locator(".orang .merah").count(), 1); await k.locator(".orang", { hasText: "aina@" }).click(); await k.locator("[data-buka]").click(); await k.locator("[data-sekat]").waitFor(); assert.deepEqual(await sekatan(), ["siti@example.com"]);
+await k.goto(base + "/akses"); await k.locator("[data-keluar]").click(); await ada(k, "Sekat e-mel yang belum membeli"); assert.equal(await k.evaluate(() => Object.keys(localStorage).filter((x) => x.endsWith("auth-token")).length), 0);
+console.log("5. Sekat akses: log masuk cikgu, satu dan banyak e-mel, buka semula, tambah cikgu, log keluar");
+
 await Promise.all([320, 390, 768, 1000, 1100, 1300, 1440, 1920, 2560].map(async (w) => {
   const m = await buka("/contoh", { w }); await ada(m, "Data contoh");
-  for (const u of ["/", "/murid", "/murid/" + id(1), "/aktiviti", "/aktiviti?siapa=cikgu", "/log-masuk", "/bab"]) {
+  for (const u of ["/", "/murid", "/murid/" + id(1), "/aktiviti", "/aktiviti?siapa=cikgu", "/log-masuk", "/bab", "/akses"]) {
     await m.goto(base + u); await m.waitForSelector(".halaman");
     const r = await m.evaluate(() => ({ lebih: document.documentElement.scrollWidth - innerWidth, kecil: [...document.querySelectorAll("nav a,.halaman button:not(.lajur),header button")].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && (b.width < 40 || b.height < 40); }).length, menu: [...document.querySelectorAll("nav a span")].filter((e) => e.scrollWidth > e.parentElement.clientWidth).length, rosak: [...document.images].filter((i) => i.complete && !i.naturalWidth).length }));
     assert.deepEqual(r, { lebih: 0, kecil: 0, menu: 0, rosak: 0 }, w + " " + u);
   }
   await m.context().close();
 }));
-console.log("5. Mod contoh pada sembilan lebar, 320 hingga 2560 piksel");
+console.log("6. Mod contoh pada sembilan lebar, 320 hingga 2560 piksel");
 assert.deepEqual(ralat, []); console.log("OK dashboard"); await browser.close(); process.exit(0);

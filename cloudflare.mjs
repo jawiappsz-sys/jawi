@@ -13,7 +13,7 @@ const tulis = (ke, halaman) => {
 if (process.argv[2] === "dashboard") {
   fs.rmSync("dist-dashboard", { recursive: true, force: true });
   fs.cpSync("dashboard", "dist-dashboard", { recursive: true });
-  tulis("dist-dashboard", ["murid", "murid/*", "aktiviti", "log-masuk", "bab", "contoh", "cikgu"]); // cikgu: alamat lama, kembali ke Utama
+  tulis("dist-dashboard", ["murid", "murid/*", "aktiviti", "log-masuk", "bab", "akses", "contoh", "cikgu"]); // cikgu: alamat lama, kembali ke Utama
 } else if (process.argv[2] === "landing") {
   fs.rmSync("dist-landing", { recursive: true, force: true });
   fs.cpSync("landing", "dist-landing", { recursive: true });

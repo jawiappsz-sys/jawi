@@ -38,6 +38,8 @@ nama.forEach((n) => tambah(n, false, n.toLowerCase() + "@example.com"));
 tambah("Cikgu Ila", true, "cikgu.ila@example.com"); orang.at(-1).watak = 1; tambah("Cikgu Amir", true, "cikgu.amir@example.com");
 sejarah = sejarah.sort((a, b) => a.masa - b.masa).map((x, i) => ({ ...x, id: i + 1, masa: iso(x.masa) })).reverse();
 masuk = masuk.sort((a, b) => a.masa - b.masa).map((x, i) => ({ ...x, id: i + 1, masa: iso(x.masa) })).reverse();
+// Sekatan contoh: dua murid dan satu e-mel yang belum mendaftar
+const disekat = new Map([["haziq@example.com", iso(kini - 2 * HARI)], ["dina@example.com", iso(kini - 5 * HARI)], ["belum.daftar@example.com", iso(kini - HARI)]]);
 const siapa = (id) => orang.find((o) => o.id === id);
 const purata = (l) => { const q = l.filter((x) => x.jenis === "kuiz"); return q.length ? Math.round((100 * q.reduce((n, x) => n + x.betul, 0)) / q.reduce((n, x) => n + x.jumlah, 0)) : null; };
 const kira = (l, j) => l.filter((x) => x.jenis === j).length;
@@ -49,9 +51,17 @@ const fungsi = {
       siri: hari.map((h) => { const d = t.filter((x) => kunciHari(x.masa) === h); return { h, baca: kira(d, "baca"), main: kira(d, "main"), kuiz: kira(d, "kuiz"), murid: new Set(d.map((x) => x.owner)).size }; }),
       bab: bab.map((b) => { const d = s.filter((x) => x.bab === b.id); return { bab: b.id, murid: new Set(d.map((x) => x.owner)).size, baca: kira(d, "baca"), main: kira(d, "main"), kuiz: kira(d, "kuiz"), purata: purata(d) }; }) };
   },
-  peserta: () => orang.map(({ kemajuan: k, ...o }) => { const s = sejarah.filter((x) => x.owner === o.id), l = masuk.filter((x) => x.owner === o.id), v = Object.entries(k); return { ...o, topik: v.filter(([a]) => a.startsWith("baca")).length, bintang: v.reduce((n, [, x]) => n + (x.stars || 0), 0), pelekat: v.filter(([a, x]) => a.startsWith("kuiz") && x.stars === 3).length, main: kira(s, "main"), kuiz: kira(s, "kuiz"), purata: purata(s), masuk: l.length, masuk_akhir: l[0]?.masa || null }; }).sort((a, b) => new Date(b.aktif) - new Date(a.aktif)),
-  seorang: ({ p_id }) => { const o = siapa(p_id); return o ? { ...o, sejarah: sejarah.filter((x) => x.owner === p_id).slice(0, 60), masuk: masuk.filter((x) => x.owner === p_id).slice(0, 20) } : null; },
+  peserta: () => orang.map(({ kemajuan: k, ...o }) => { const s = sejarah.filter((x) => x.owner === o.id), l = masuk.filter((x) => x.owner === o.id), v = Object.entries(k); return { ...o, disekat: disekat.has(o.emel), topik: v.filter(([a]) => a.startsWith("baca")).length, bintang: v.reduce((n, [, x]) => n + (x.stars || 0), 0), pelekat: v.filter(([a, x]) => a.startsWith("kuiz") && x.stars === 3).length, main: kira(s, "main"), kuiz: kira(s, "kuiz"), purata: purata(s), masuk: l.length, masuk_akhir: l[0]?.masa || null }; }).sort((a, b) => new Date(b.aktif) - new Date(a.aktif)),
+  seorang: ({ p_id }) => { const o = siapa(p_id); return o ? { ...o, disekat: disekat.has(o.emel), sejarah: sejarah.filter((x) => x.owner === p_id).slice(0, 60), masuk: masuk.filter((x) => x.owner === p_id).slice(0, 20) } : null; },
   aktiviti: ({ p_cikgu = false, p_jenis, p_bab, p_id }) => sejarah.filter((x) => siapa(x.owner)?.cikgu === p_cikgu && (!p_jenis || x.jenis === p_jenis) && (!p_bab || x.bab === p_bab) && (!p_id || x.id < p_id)).slice(0, 50).map((x) => ({ ...x, nama: siapa(x.owner).nama, watak: siapa(x.owner).watak })),
   masuk: ({ p_id } = {}) => masuk.filter((x) => siapa(x.owner) && (!p_id || x.id < p_id)).slice(0, 50).map((x) => { const { nama, watak, emel, cikgu } = siapa(x.owner); return { ...x, nama, watak, emel, cikgu }; }),
+  akses: () => {
+    const l = orang.filter((o) => !o.cikgu).map(({ id, nama, watak, emel, daftar, aktif }) => ({ id, nama, watak, emel, daftar, aktif, disekat: disekat.get(emel) || null }));
+    for (const [emel, masa] of disekat) if (!orang.some((o) => o.emel === emel)) l.push({ id: null, nama: null, watak: null, emel, daftar: null, aktif: null, disekat: masa });
+    return { saya: "cikgu.ila@example.com", utama: true, cikgu: [{ emel: "cikgu.ila@example.com", utama: true }, { emel: "cikgu.amir@example.com", utama: false }], senarai: l.sort((a, b) => (b.disekat || "").localeCompare(a.disekat || "") || (b.daftar || "").localeCompare(a.daftar || "")) };
+  },
+  sekat({ p_emel }) { let n = 0, c = 0; for (const e of p_emel) if (orang.some((o) => o.cikgu && o.emel === e)) c++; else if (!disekat.has(e)) { disekat.set(e, iso(Date.now())); n++; } return { disekat: n, cikgu: c }; },
+  buka_sekatan({ p_emel }) { disekat.delete(p_emel); },
+  tambah_cikgu() {}, buang_cikgu() {},
 };
 export const jawab = async (nama, args) => structuredClone(fungsi[nama](args) ?? null);

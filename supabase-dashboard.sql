@@ -62,8 +62,14 @@ end $$;
 create or replace view jawiz_dalaman.orang as
 select p.id, p.nama, p.watak, u.email as emel, p.daftar,
  greatest(p.aktif,(select max(l.masa) from jawiz_dalaman.log_masuk l where l.owner=p.id)) as aktif, -- log masuk juga dikira aktif
- (c.emel is not null) as cikgu
-from public.jawiz_peserta p join auth.users u on u.id=p.id left join jawiz_dalaman.cikgu c on c.emel=lower(u.email);
+ (c.emel is not null) as cikgu, s.masa as disekat
+from public.jawiz_peserta p join auth.users u on u.id=p.id left join jawiz_dalaman.cikgu c on c.emel=lower(u.email)
+ left join jawiz_dalaman.sekatan s on s.kunci=jawiz_dalaman.kunci_emel(u.email);
+-- Status sekatan hanya untuk cikgu yang log masuk; pelawat dashboard terbuka mendapat null
+create or replace function jawiz_dalaman.ialah_cikgu() returns boolean
+language sql stable security definer set search_path='' as $$
+ select exists(select 1 from auth.users u join jawiz_dalaman.cikgu c on c.emel=lower(u.email) where u.id=auth.uid() and u.email_confirmed_at is not null)
+$$;
 
 create or replace function public.jawiz_dash_saya() returns jsonb
 language plpgsql security definer set search_path='' as $$
@@ -116,6 +122,7 @@ end $$;
 -- SENARAI PESERTA ---------------------------------------------------------
 create or replace function public.jawiz_dash_peserta() returns jsonb
 language plpgsql stable security definer set search_path='' as $$
+declare c boolean := jawiz_dalaman.ialah_cikgu();
 begin
  perform jawiz_dalaman.semak_baca();
  return (with g as (select owner, count(*) filter (where activity ~ '^baca[0-9]') topik, coalesce(sum(jawiz_dalaman.nombor(value,'stars',3)),0)::int bintang,
@@ -125,7 +132,7 @@ begin
   l as (select owner, count(*) masuk, max(masa) masuk_akhir from jawiz_dalaman.log_masuk group by 1)
   select coalesce(jsonb_agg(jsonb_build_object('id',o.id,'nama',o.nama,'watak',o.watak,'emel',o.emel,'cikgu',o.cikgu,'daftar',o.daftar,'aktif',o.aktif,
    'topik',coalesce(g.topik,0),'bintang',coalesce(g.bintang,0),'pelekat',coalesce(g.pelekat,0),'main',coalesce(s.main,0),'kuiz',coalesce(s.kuiz,0),'purata',s.purata,
-   'masuk',coalesce(l.masuk,0),'masuk_akhir',l.masuk_akhir) order by o.aktif desc),'[]'::jsonb)
+   'masuk',coalesce(l.masuk,0),'masuk_akhir',l.masuk_akhir,'disekat',case when c then o.disekat is not null end) order by o.aktif desc),'[]'::jsonb)
   from jawiz_dalaman.orang o left join g on g.owner=o.id left join s on s.owner=o.id left join l on l.owner=o.id);
 end $$;
 
@@ -134,6 +141,7 @@ language plpgsql stable security definer set search_path='' as $$
 begin
  perform jawiz_dalaman.semak_baca();
  return (select jsonb_build_object('id',o.id,'nama',o.nama,'watak',o.watak,'emel',o.emel,'cikgu',o.cikgu,'daftar',o.daftar,'aktif',o.aktif,
+  'disekat',case when jawiz_dalaman.ialah_cikgu() then o.disekat is not null end,
   'kemajuan',(select coalesce(jsonb_object_agg(activity,value),'{}'::jsonb) from public.jawiz_progress where owner=o.id),
   'sejarah',(select coalesce(jsonb_agg(to_jsonb(x)-'owner'),'[]'::jsonb) from (select * from public.jawiz_sejarah where owner=o.id order by masa desc,id desc limit 60) x),
   'masuk',(select coalesce(jsonb_agg(jsonb_build_object('masa',x.masa,'peranti',x.peranti)),'[]'::jsonb) from (select * from jawiz_dalaman.log_masuk where owner=o.id order by id desc limit 20) x))
@@ -194,6 +202,37 @@ begin
  if n is null then raise exception 'Peserta tidak ditemui'; end if;
  delete from auth.users where id=p_id;
  insert into jawiz_dalaman.log_cikgu(emel,tindakan,butiran) values(v,'padam_peserta',n);
+end $$;
+-- SEKAT AKSES: semua cikgu berdaftar, sentiasa perlu log masuk walaupun dashboard terbuka
+create or replace function public.jawiz_dash_akses() returns jsonb
+language plpgsql stable security definer set search_path='' as $$
+declare v text := jawiz_dalaman.semak();
+begin
+ return jsonb_build_object('saya',v,'utama',(select utama from jawiz_dalaman.cikgu where emel=v),
+  'senarai',(select coalesce(jsonb_agg(to_jsonb(x) order by x.disekat desc nulls last, x.daftar desc),'[]'::jsonb) from (
+    select o.id,o.nama,o.watak,o.emel,o.daftar,o.aktif,o.disekat from jawiz_dalaman.orang o where not o.cikgu
+    union all
+    select null,null,null,s.emel,null,null,s.masa from jawiz_dalaman.sekatan s where not exists(select 1 from auth.users u where jawiz_dalaman.kunci_emel(u.email)=s.kunci)) x),
+  'cikgu',(select jsonb_agg(jsonb_build_object('emel',emel,'utama',utama) order by utama desc,ditambah) from jawiz_dalaman.cikgu));
+end $$;
+create or replace function public.jawiz_dash_sekat(p_emel text[]) returns jsonb
+language plpgsql security definer set search_path='' as $$
+declare v text := jawiz_dalaman.semak(); e text; n int := 0; c int := 0;
+begin
+ if coalesce(cardinality(p_emel),0) not between 1 and 500 then raise exception 'Masukkan 1 hingga 500 e-mel'; end if;
+ for e in select distinct lower(trim(x)) from unnest(p_emel) x loop
+  if exists(select 1 from jawiz_dalaman.cikgu where jawiz_dalaman.kunci_emel(emel)=jawiz_dalaman.kunci_emel(e)) then c := c+1; continue; end if;
+  insert into jawiz_dalaman.sekatan(kunci,emel,oleh) values(jawiz_dalaman.kunci_emel(e),e,v) on conflict (kunci) do nothing;
+  if found then n := n+1; insert into jawiz_dalaman.log_cikgu(emel,tindakan,butiran) values(v,'sekat',e); end if;
+ end loop;
+ return jsonb_build_object('disekat',n,'cikgu',c);
+end $$;
+create or replace function public.jawiz_dash_buka_sekatan(p_emel text) returns void
+language plpgsql security definer set search_path='' as $$
+declare v text := jawiz_dalaman.semak();
+begin
+ delete from jawiz_dalaman.sekatan where kunci=jawiz_dalaman.kunci_emel(p_emel);
+ if found then insert into jawiz_dalaman.log_cikgu(emel,tindakan,butiran) values(v,'buka_sekatan',lower(trim(p_emel))); end if;
 end $$;
 create or replace function public.jawiz_dash_catat_eksport() returns void
 language plpgsql security definer set search_path='' as $$
