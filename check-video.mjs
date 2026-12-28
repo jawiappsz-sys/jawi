@@ -21,10 +21,10 @@ if (process.env.URL) {
   const { build } = await import("vite"); // Cloudflare menggabungkan JSON; Vite melakukan perkara sama untuk ujian ini
   const hasil = await build({ configFile: false, logLevel: "silent", build: { write: false, ssr: "functions/video/[nama].js" } });
   const { onRequest } = await import("data:text/javascript;base64," + Buffer.from(hasil.output[0].code).toString("base64"));
-  const NAMA = "bab1-20261224.mp4", SAIZ = JSON.parse(fs.readFileSync("video-saiz.json", "utf8"))[NAMA];
+  const NAMA = "bab1-20261228.mp4", SAIZ = JSON.parse(fs.readFileSync("video-saiz.json", "utf8"))[NAMA];
   for (const u of Object.values(senarai)) { const f = u.split("/").pop(); assert.equal(JSON.parse(fs.readFileSync("video-saiz.json", "utf8"))[f], fs.statSync("public/video/" + f).size, f); }
   const isi = Buffer.from(Array.from({ length: SAIZ }, (_, i) => (i * 7) % 251));
-  const ASSETS = { fetch: async (r) => (r.url.endsWith("bab1-20261224.mp4") ? new Response(new ReadableStream({ start(c) { for (let i = 0; i < SAIZ; i += 65000) c.enqueue(new Uint8Array(isi.subarray(i, i + 65000))); c.close(); } }), { headers: { "content-type": "video/mp4" } }) : new Response("<html>", { headers: { "content-type": "text/html" } })) };
+  const ASSETS = { fetch: async (r) => (r.url.endsWith("bab1-20261228.mp4") ? new Response(new ReadableStream({ start(c) { for (let i = 0; i < SAIZ; i += 65000) c.enqueue(new Uint8Array(isi.subarray(i, i + 65000))); c.close(); } }), { headers: { "content-type": "video/mp4" } }) : new Response("<html>", { headers: { "content-type": "text/html" } })) };
   const minta = async (nama, range, method = "GET") => { const r = await onRequest({ request: new Request("https://x/video/" + nama, { method, headers: range ? { Range: range } : {} }), env: { ASSETS }, params: { nama } }); return [r.status, r.headers.get("content-range"), Buffer.from(await r.arrayBuffer())]; };
   const sama = async (q, s, cr, b) => { const r = await minta(...q); assert.equal(r[0], s); assert.equal(r[1], cr); if (b) assert(r[2].equals(b)); };
   await sama([NAMA], 200, null, isi);
