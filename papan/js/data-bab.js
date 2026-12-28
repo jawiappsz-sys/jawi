@@ -149,13 +149,13 @@ export const bab = [
  },
  {
   "id": 12,
-  "tajuk": "Hukum Ha dan A-Ha",
+  "tajuk": "Hukum A-Ha",
   "topik": [
-   "Hukum Ha",
-   "Dengar dan kira",
-   "Hukum A-Ha",
-   "Apabila ha di hujung",
-   "Harimau di halaman"
+   "Konsep Hukum A-Ha",
+   "Dua bunyi a, satu alif",
+   "Usaha dan berusaha",
+   "Bukan Hukum A-Ha",
+   "Amin rajin berusaha"
   ],
   "game": "Potong Tali"
  },
