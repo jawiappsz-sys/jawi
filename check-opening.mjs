@@ -1,9 +1,11 @@
+import { bukaTetamu } from "./uji-tetamu.mjs";
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const b=await chromium.launch({channel:'chrome'})
 try{
 for (const [width,height] of [[360,780],[320,568],[740,360]]){
  const p=await b.newPage({viewport:{width,height}})
+ await bukaTetamu(p)
  await p.clock.install({time:new Date("2026-12-22T10:00:00Z")})
  await p.clock.pauseAt(new Date("2026-12-22T10:00:10Z"))
  await p.goto(process.env.URL||'http://localhost:4612',{waitUntil:'domcontentloaded'})

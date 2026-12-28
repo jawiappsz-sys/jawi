@@ -1,4 +1,5 @@
 // npm test menjalankan semua bahagian serentak (2 hingga 4 proses, ikut beban komputer). Satu bahagian sahaja: node check.mjs kembali
+import { bukaTetamu } from "./uji-tetamu.mjs";
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -37,6 +38,7 @@ if (part === "data") {
 const browser = await chromium.launch({ channel: "chrome" });
 const width = part.startsWith("lebar") ? +part.split("-")[1] : 390;
 const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce", serviceWorkers: part === "luartalian" ? "allow" : "block" });
+await bukaTetamu(ctx);
 // Ujian tetamu: Supabase tiruan yang kosong. Log masuk Google diuji dalam check-akaun.mjs
 if (part !== "luartalian") {
   await ctx.route("**/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: 'window.JAWIZ_CONFIG={supabaseUrl:"https://contoh.supabase.co",supabaseKey:"kunci-ujian"}' }));

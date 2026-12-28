@@ -12,7 +12,7 @@ import {
   UserRound,
   Compass,
 } from "lucide-react";
-import { enabled } from "./cloud";
+import { enabled, wajibAkaun } from "./cloud";
 // Laman tanpa log masuk: semua petunjuk akaun Google tidak ditunjukkan
 const roles = [
   ["belajar", "Cara belajar", "Dari pilih bab sampai dapat pelekat", BookOpen],
@@ -51,9 +51,9 @@ const install = [
   ["Komputer", "Buka JawiZ dalam Chrome atau Edge.", "Klik ikon pasang di hujung bar alamat.", "Klik Pasang."],
 ];
 const faq = [
-  ["Kemajuan saya hilang. Kenapa?", enabled ? "Tanpa akaun, kemajuan disimpan dalam pelayar pada peranti itu sahaja. Masuk dengan Google supaya kemajuan disimpan dalam akaun dan muncul pada peranti lain." : "Kemajuan disimpan dalam pelayar pada peranti itu sahaja. Buka JawiZ dalam pelayar dan peranti yang sama, dan jangan kosongkan data pelayar."],
+  ["Kemajuan saya hilang. Kenapa?", wajibAkaun ? "Semak e-mel dalam Profil. Kemajuan disimpan mengikut akaun Google, jadi masuk dengan akaun yang sama seperti sebelum ini." : enabled ? "Tanpa akaun, kemajuan disimpan dalam pelayar pada peranti itu sahaja. Masuk dengan Google supaya kemajuan disimpan dalam akaun dan muncul pada peranti lain." : "Kemajuan disimpan dalam pelayar pada peranti itu sahaja. Buka JawiZ dalam pelayar dan peranti yang sama, dan jangan kosongkan data pelayar."],
   ["Bolehkah dua orang guna satu telefon?", "Boleh. Log keluar dalam Profil, kemudian masuk dengan akaun Google yang lain. Kemajuan setiap akaun berasingan."],
-  ["Sudah belajar tanpa akaun. Hilangkah jika log masuk?", "Tidak. Kemajuan pada peranti itu dipindahkan ke akaun Google yang pertama masuk."],
+  ["Dahulu belajar tanpa akaun. Hilangkah jika log masuk?", "Tidak. Kemajuan pada peranti itu dipindahkan ke akaun Google yang pertama masuk."],
   ["Google tidak membenarkan log masuk.", "Buka JawiZ dalam Chrome atau Safari. Google menyekat log masuk daripada pelayar dalam aplikasi seperti Instagram dan Facebook."],
   ["Kenapa butang “Dengar” tiada?", "Butang itu muncul jika peranti mempunyai suara Bahasa Melayu atau Bahasa Indonesia. Suara boleh ditambah dalam tetapan bahasa peranti."],
   ["Bagaimana mematikan muzik?", "Tekan butang not muzik di bahagian atas game, kuiz atau nota. JawiZ mengingati pilihan kamu untuk semua skrin."],

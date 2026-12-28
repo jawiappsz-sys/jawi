@@ -26,7 +26,7 @@ import { AksesDitutup } from "./sekat";
 import { Profile, Welcome } from "./profile";
 import { Home, List, menu } from "./home";
 import { Results, modeNames } from "./results";
-import { semakAkses, tertutup, client, currentAccount, googleLast, googleReady, hadir, loadCloud, saveCloud } from "./cloud";
+import { semakAkses, tertutup, wajibAkaun, client, currentAccount, googleLast, googleReady, hadir, loadCloud, saveCloud } from "./cloud";
 import { book, read, store, merge, diff, starsOf, gamesOf, markDay, spellable } from "./progress";
 import { url, parse, legacy } from "./rute";
 import { jaga, pesan } from "./jaga";
@@ -211,6 +211,7 @@ function App() {
     who = account?.id || "guest",
     ref = useRef(),
     loaded = useRef(0),
+    buka = useRef(0),
     synced = useRef(""),
     spot = useRef(history.state?.n || 0),
     undo = useRef(false),
@@ -250,13 +251,17 @@ function App() {
     const a = await currentAccount();
     if (!a) return;
     loaded.current = Date.now();
+    const giliran = ++buka.current;
     auth(a);
     write(read(a.id));
     setSekat(tertutup(a));
     try {
-      const [cloud, boleh] = await Promise.all([loadCloud(a), semakAkses(a)]);
-      setSekat(!boleh);
-      if (!boleh) return false;
+      const [cloud, akses] = await Promise.all([loadCloud(a), semakAkses(a)]),
+        tutup = akses == null ? tertutup(a) : !akses;
+      // Semakan lama yang lewat tiba tidak mengatasi semakan baharu
+      if (giliran !== buka.current) return !tertutup(a);
+      setSekat(tutup);
+      if (tutup) return false;
       const guest = read("guest"),
         // profil yang ditukar di luar talian mengatasi profil awan
         waiting = read("antri." + a.id).profile;
@@ -346,8 +351,8 @@ function App() {
           to = returned && sessionStorage.selepas;
         if (returned) delete sessionStorage.selepas;
         googleReady().then(setGoogle);
-        const { data: got } = await db.auth.getSession();
         if (returned) {
+          const { data: got } = await db.auth.getSession();
           history.replaceState(history.state, "", location.pathname);
           if (!got.session) pesan("Log masuk Google tidak selesai. Cuba sekali lagi.");
         }
@@ -514,13 +519,13 @@ function App() {
     day("baca");
   }
   const stars = starsOf(data);
-  const member = !!data.profile,
+  const member = !!data.profile && (!wajibAkaun || !!account),
     mode = p === "susun" && !spellable(c) ? "padan" : p,
     lagu = loading || !member || sekat ? null : laguSkrin(mode, c.id);
   useMuzik(lagu);
   const props = { go, data, c, videos, openLesson, finishTopic, finishTrace, s, p };
   // Peserta yang baru kembali dari Google: tunggu rekodnya, jangan tunjuk halaman pertama
-  if (loading || (!ready && !data.profile && awaiting))
+  if (loading || (!ready && awaiting && !member))
     return (
       <div className="splash" role="status">
         <Logo />
@@ -539,7 +544,8 @@ function App() {
         account={account}
         note={note}
         go={go}
-        naming={!!account || !!history.state?.nama}
+        naming={!!account || (!wajibAkaun && !!history.state?.nama)}
+        ada={!account && !!data.profile}
         step={() => {
           spot.current++;
           history.pushState({ ...history.state, n: spot.current, nama: true }, "");

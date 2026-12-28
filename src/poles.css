@@ -861,3 +861,10 @@ summary:focus-visible {
     display: none;
   }
 }
+.bukaluar {
+  margin: 0;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: #fff1bd;
+  color: #6b4205;
+}

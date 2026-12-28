@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { enabled, login, logout, removeAccount } from "./cloud";
+import { enabled, wajibAkaun, login, logout, removeAccount } from "./cloud";
 import {
   Camera,
   Check,
@@ -226,8 +226,10 @@ export function Profile({ account, google, pending, profile, save, install, go, 
     </section>
   );
 }
-// Halaman pertama: log masuk Google atau cuba tanpa akaun, kemudian nama dan watak
-export function Welcome({ enter, ready, google, account, note, go, naming, step, target }) {
+// Google menolak log masuk daripada pelayar di dalam aplikasi lain
+const dalamAplikasi = /FBAN|FBAV|Instagram|Barcelona|Threads|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(navigator.userAgent);
+// Halaman pertama: log masuk Google, kemudian nama dan watak. Tanpa akaun hanya jika mod tetamu dibuka.
+export function Welcome({ enter, ready, google, account, note, go, naming, step, target, ada }) {
   const [name, set] = useState(account?.nama || ""),
     [i, choose] = useState(1),
     [msg, say] = useState("");
@@ -247,7 +249,21 @@ export function Welcome({ enter, ready, google, account, note, go, naming, step,
             <img className="welcomeBrand" src="/jawiz.webp" alt="JawiZ by Teacher ila" />
           </h1>
           <p>Belajar Jawi dalam 22 bab dengan nota, game dan kuiz.</p>
-          {google ? (
+          {wajibAkaun ? (
+            <div className="pilih">
+              {dalamAplikasi && (
+                <p className="bukaluar">
+                  Buka halaman ini dalam <b>Chrome</b> atau <b>Safari</b> dahulu. Google tidak membenarkan log masuk dari dalam aplikasi ini.
+                </p>
+              )}
+              <Google disabled={!ready} path={location.pathname} say={say} />
+              <p className="fine">
+                {ada
+                  ? "Kemajuan kamu pada peranti ini masih ada. Masuk dengan Google untuk menyambungnya."
+                  : "Kemajuan disimpan dan boleh disambung di mana-mana peranti."}
+              </p>
+            </div>
+          ) : google ? (
             <div className="pilih">
               <Google disabled={!ready} path={location.pathname} say={say} />
               <p className="fine">Kemajuan disimpan dan boleh disambung di mana-mana peranti.</p>

@@ -11,11 +11,11 @@ PWA React + Vite dalam Bahasa Melayu. Gunakan Node 22.12+ dan npm ci, kemudian n
 - rujukan.md menerangkan sumber dan batas kandungan. Foto halaman pengajaran yang ada tidak meliputi keseluruhan buku. Sila semak dengan guru Jawi.
 - public/pdf ialah hasil cetakan. Setiap bab ada 9 atau 10 halaman lembaran kerja dan satu skema. Soalan ada dalam print/isi, ejaan Jawi dalam print/kamus.txt. Lihat print/README.md.
 - sw.mjs menjana pekerja perkhidmatan baharu setiap binaan. Aplikasi dan aset boleh digunakan di luar talian selepas pemasangan cache berjaya. PDF disimpan ketika diakses. Video menggunakan sambungan Internet.
-- Tetamu menggunakan satu profil bagi setiap pelayar. Apabila tetamu masuk dengan Google, kemajuannya dipindahkan ke akaun itu. Kemajuan setiap akaun berasingan. Foto tidak dihantar ke Supabase. Markah terbaik disimpan bersama markah terakhir dan bilangan percubaan. Markah penuh kuiz membuka pelekat.
+- JawiZ memerlukan akaun Google. Mod tetamu ditutup; untuk membukanya semula, letak `tetamu: true` dalam public/config.js. Kemajuan tetamu lama dipindahkan ke akaun yang pertama masuk pada peranti itu. Kemajuan setiap akaun berasingan. Foto tidak dihantar ke Supabase. Markah terbaik disimpan bersama markah terakhir dan bilangan percubaan. Markah penuh kuiz membuka pelekat.
 
 ## Google dan Supabase
 
-Ikut SAMBUNG-SUPABASE.md. Tiada mod ibu bapa, guru atau kod kelas. Butang Google muncul sendiri apabila Google dihidupkan dalam Supabase; sebelum itu aplikasi berjalan dalam mod tetamu. supabase.sql ialah pangkalan data penuh dan selamat dijalankan semula.
+Ikut SAMBUNG-SUPABASE.md. Tiada mod ibu bapa, guru atau kod kelas. Butang Google muncul sendiri apabila Google dihidupkan dalam Supabase. supabase.sql ialah pangkalan data penuh dan selamat dijalankan semula.
 
 ## Dashboard cikgu
 

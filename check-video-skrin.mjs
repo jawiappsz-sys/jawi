@@ -1,5 +1,6 @@
 // Uji halaman video dalam pelayar.  URL=http://127.0.0.1:8799 node check-video-skrin.mjs [bab,bab]
 // Alamat video dalam video.json (Cloudflare) dialihkan ke URL supaya boleh diuji sebelum terbit.
+import { bukaTetamu } from "./uji-tetamu.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import * as pw from "playwright";
@@ -8,6 +9,7 @@ const b = await pw[jenis].launch(process.env.PELAYAR ? {} : { channel: "chrome" 
 fs.mkdirSync("qa", { recursive: true });
 for (const [nama, w, h] of [["telefon", 360, 740], ["pc", 1280, 800]]) {
   const x = await b.newContext({ viewport: { width: w, height: h } }), p = await x.newPage(), ralat = [];
+  await bukaTetamu(p);
   await p.addInitScript(() => { if (location.protocol !== "about:") localStorage["jawiz.guest"] ||= JSON.stringify({ profile: { name: "Aina" } }); });
   p.on("pageerror", (e) => ralat.push(e.message));
   await p.route(/^https:\/\/jawi-7zt\.pages\.dev\/video\//, async (r) => { if (URL_.includes("jawi-7zt")) return r.continue(); const j = await fetch(r.request().url().replace("https://jawi-7zt.pages.dev", URL_), { headers: r.request().headers().range ? { Range: r.request().headers().range } : {} }); await r.fulfill({ status: j.status, headers: Object.fromEntries(j.headers), body: Buffer.from(await j.arrayBuffer()) }); });

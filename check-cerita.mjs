@@ -1,5 +1,6 @@
 // Uji bahagian Cerita Jawi dalam pelayar.  URL=http://127.0.0.1:8799 node check-cerita.mjs
 // Video dialihkan ke URL yang diuji supaya boleh disemak sebelum terbit.
+import { bukaTetamu } from "./uji-tetamu.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -8,6 +9,7 @@ const b = await chromium.launch({ channel: "chrome" });
 fs.mkdirSync("qa", { recursive: true });
 for (const [nama, w, h] of [["kecil", 320, 640], ["telefon", 390, 844], ["pc", 1280, 800]]) {
   const x = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" }), p = await x.newPage(), ralat = [];
+  await bukaTetamu(p);
   await p.addInitScript(() => { if (location.protocol !== "about:") localStorage["jawiz.guest"] ||= JSON.stringify({ profile: { name: "Aina" } }); });
   p.on("pageerror", (e) => ralat.push(e.message));
   await p.route(/^https:\/\/jawi-7zt\.pages\.dev\/video\//, async (r) => { const d = r.request().headers().range, j = await fetch(r.request().url().replace("https://jawi-7zt.pages.dev", U), { headers: d ? { Range: d } : {} }); await r.fulfill({ status: j.status, headers: Object.fromEntries(j.headers), body: Buffer.from(await j.arrayBuffer()) }); });

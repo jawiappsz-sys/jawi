@@ -75,14 +75,22 @@ async function device(dev, path = "/") {
 const goto = (p, x) => p.evaluate((x) => { history.pushState({}, "", x); dispatchEvent(new PopStateEvent("popstate")); }, x);
 const rows = async (sql, ...a) => { await lock.catch(() => {}); return (await db.query(sql, a)).rows; };
 const until = async (what, f) => { for (let i = 0; i < 80; i++) { if (await f()) return; await new Promise((ok) => setTimeout(ok, 100)); } throw Error("tidak berlaku: " + what); };
-const saved = (p) => p.locator(".account").getByText("Kemajuan disimpan dalam akaun").waitFor();
+const saved = async (p) => { try { await p.locator(".account").getByText("Kemajuan disimpan dalam akaun").waitFor(); } catch (e) { throw Error("belum disimpan: " + p.url() + " " + (await p.locator("body").innerText()).slice(0, 300)); } };
 
-// 1. Google belum dihidupkan: tiada butang mati
-const lama = await device({ google: false });
-await lama.locator(".tetamu").waitFor(); await lama.waitForTimeout(500);
-assert.equal(await lama.locator(".google").count(), 0);
+// 1. Akaun wajib: tiada jalan masuk tanpa akaun, termasuk melalui alamat terus, sejarah pelayar atau kemajuan tetamu lama
+const TETAMU = { profile: { name: "Tetamu", watak: 1 }, "baca3-0": true, "tarik-tali8": { id: 8, mode: "tarik-tali", hits: 5, total: 5, stars: 3, dapat: 3, tries: 1, date: Date.now() } };
+const bekas = (p) => p.evaluate((d) => (localStorage["jawiz.guest"] = JSON.stringify(d)), TETAMU);
+const lama = await device({ google: true });
+await lama.locator(".google").waitFor(); assert.equal(await lama.locator(".tetamu,.input").count(), 0);
+await bekas(lama); await lama.evaluate(() => history.replaceState({ nama: true }, ""));
+for (const u of ["/", "/bab/1/nota/1", "/permainan", "/lembaran", "/video", "/cerita", "/profil", "/hasil"]) {
+  await lama.goto(base + u); await lama.getByText("Kemajuan kamu pada peranti ini masih ada").waitFor(); assert.equal(await lama.locator(".kid,.dock,.input,nav").count(), 0, u);
+}
+await lama.screenshot({ path: (process.env.QA || "qa") + "/wajib-akaun.png" }).catch(() => {});
+await lama.goto(base + "/panduan"); await lama.getByText("Akaun Google").first().waitFor();
 await lama.context().close();
-console.log("1. Butang Google tersembunyi selagi Google belum dihidupkan");
+const ig = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Instagram 350.0" }), igp = await ig.newPage(); await igp.goto(base); await igp.locator(".bukaluar").waitFor(); await igp.screenshot({ path: (process.env.QA || "qa") + "/dalam-instagram.png" }).catch(() => {}); await ig.close();
+console.log("1. Akaun Google wajib; kemajuan tetamu lama menunggu log masuk");
 
 // 2. Batal di Google, kemudian masuk. Halaman yang dibuka dikekalkan, nama Google dicadangkan
 const dev = { google: true, who: null }, a = await device(dev, "/bab/7");
@@ -114,11 +122,9 @@ console.log("3. Belajar luar talian dihantar apabila Internet kembali");
 
 // 4. Peranti kedua sudah ada kemajuan tetamu: digabung ke akaun yang sama
 const b = await device({ google: true, who: "aina" });
-await b.locator(".tetamu").click(); await b.fill(".input", "Tetamu"); await b.locator(".welcome .lime").click(); await b.getByText("Langkau").click();
-await goto(b, "/bab/3/nota/1"); await b.locator(".dock .lime").click();
-await b.evaluate(() => { const d = JSON.parse(localStorage["jawiz.guest"]); d["tarik-tali8"] = { id: 8, mode: "tarik-tali", hits: 5, total: 5, stars: 3, dapat: 3, tries: 1, date: Date.now() }; localStorage["jawiz.guest"] = JSON.stringify(d); });
+await b.locator(".google").waitFor(); await bekas(b);
 await b.addInitScript(() => new MutationObserver(() => { if (document.querySelector(".masuksebagai")) sessionStorage.kelip = "1"; }).observe(document, { childList: true, subtree: true }));
-await b.reload(); await goto(b, "/profil"); await b.locator(".google").click();
+await b.goto(base + "/profil"); await b.locator(".google").click();
 await saved(b); assert.equal(await b.evaluate(() => sessionStorage.kelip), undefined); assert.equal(await b.evaluate(() => location.pathname + location.search), "/profil");
 assert.equal(await b.innerText(".kid span"), "Aina"); assert((await b.getAttribute(".kid img", "src")).endsWith("a2.webp"));
 assert.equal(await b.evaluate(() => localStorage["jawiz.guest"]), "{}");
@@ -136,14 +142,14 @@ assert.equal((await rows("select value from jawiz_progress where owner=$1 and ac
 console.log("5. Setiap permainan dicatat, bintang terbaik dikekalkan");
 
 // 6. Tukar pengguna pada peranti yang sama: rekod berasingan
-await goto(b, "/profil"); await b.getByText("Log keluar").click(); await b.locator(".tetamu").waitFor();
+await goto(b, "/profil"); await b.getByText("Log keluar").click(); await b.locator(".google").waitFor();
 await b.context().unroute("https://contoh.supabase.co/**"); await b.context().route("https://contoh.supabase.co/**", api({ google: true, who: "danish" }));
 await b.locator(".google").click(); await b.getByText("danish@example.com").waitFor(); await b.locator(".welcome .lime").click(); await b.getByText("Langkau").click();
 assert.equal(await b.innerText(".kid span"), "Danish"); assert((await b.innerText("header .pill")).includes("0"));
 console.log("6. Dua akaun pada satu peranti, kemajuan berasingan");
 
 // 7. Padam akaun
-await goto(b, "/profil"); await saved(b); await b.getByText("Padam akaun & semua rekod").click(); await b.locator(".tetamu").waitFor();
+await goto(b, "/profil"); await saved(b); await b.getByText("Padam akaun & semua rekod").click(); await b.locator(".google").waitFor();
 assert.equal((await rows("select * from auth.users")).length, 1); assert.equal((await rows("select * from jawiz_peserta")).length, 1);
 assert.equal(await b.evaluate((id) => localStorage["jawiz." + id] ?? null, uid("danish")), null);
 assert((await rows("select * from jawiz_progress where owner=$1", uid("aina"))).length > 4);
@@ -164,6 +170,13 @@ await rows("delete from jawiz_dalaman.sekatan"); await a.getByText("Semak semula
 // Akaun baharu yang sudah disekat sebelum mendaftar
 await tutup("danish@example.com"); const c = await device({ google: true, who: "danish" }); await c.locator(".google").click(); await c.getByText("Akses belum dibuka").waitFor(); assert.equal(await c.locator(".input").count(), 0);
 console.log("8. Akses ditutup dan dibuka semula mengikut e-mel");
+// 9. Murid yang sudah masuk tetap boleh belajar tanpa Internet walaupun sesinya sudah tamat tempoh
+await goto(a, "/profil"); await saved(a);
+await a.addInitScript(() => { Object.defineProperty(navigator, "onLine", { get: () => sessionStorage.luar !== "1" }); });
+await a.evaluate(() => { sessionStorage.luar = "1"; const k = Object.keys(localStorage).find((x) => x.endsWith("-auth-token")), v = JSON.parse(localStorage[k]); v.expires_at = 1; localStorage[k] = JSON.stringify(v); });
+await a.context().unroute("https://contoh.supabase.co/**"); await a.context().route("https://contoh.supabase.co/**", (r) => r.abort());
+const t9 = Date.now(); await a.goto(base + "/bab/1"); await a.waitForSelector(".topic.done"); assert(Date.now() - t9 < 5000); assert.equal(await a.innerText(".kid span").catch(() => "Aina"), "Aina");
+console.log("9. Belajar di luar talian dengan sesi lama");
 assert.deepEqual(errors, []);
 console.log("OK akaun");
 await browser.close();

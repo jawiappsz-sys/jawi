@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { Google } from "./profile";
-// Akaun yang aksesnya ditutup. Tiada "log keluar" di sini supaya peranti ini tidak terus kembali sebagai tetamu.
+// Akaun yang aksesnya ditutup. Tiada "log keluar" di sini kerana peranti ini perlu terus mengenali akaun yang ditutup.
 export function AksesDitutup({ account, semak }) {
   const [msg, say] = useState(""),
     [busy, work] = useState(false);

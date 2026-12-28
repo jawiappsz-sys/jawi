@@ -1,7 +1,9 @@
+import { bukaTetamu } from "./uji-tetamu.mjs";
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const b=await chromium.launch({channel:'chrome'})
 const p=await b.newPage({viewport:{width:360,height:780},reducedMotion:'reduce'})
+await bukaTetamu(p)
 await p.goto(process.env.URL||'http://localhost:4612')
 await p.waitForSelector('.readers')
 await p.waitForTimeout(600)

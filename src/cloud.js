@@ -3,6 +3,8 @@ const cfg = window.JAWIZ_CONFIG || {};
 const url = cfg.supabaseUrl || import.meta.env.VITE_SUPABASE_URL;
 const key = cfg.supabaseKey || import.meta.env.VITE_SUPABASE_ANON_KEY;
 export const enabled = !!(url && key);
+// JawiZ hanya untuk akaun Google. Untuk membuka semula mod tetamu, letak tetamu: true dalam public/config.js.
+export const wajibAkaun = enabled && !cfg.tetamu;
 export const client = enabled
   ? import("@supabase/supabase-js").then((m) =>
       m.createClient(url, key, { auth: { flowType: "pkce" } }),
@@ -46,14 +48,22 @@ export async function login(path = "") {
 }
 export const logout = async () =>
   (await client).auth.signOut({ scope: "local" });
+// Tanpa Internet, sesi yang tamat tempoh tidak dapat disegarkan. Akaun pada peranti ini masih dikenali.
+function tersimpan() {
+  try {
+    const k = Object.keys(localStorage).find((x) => /^sb-.*-auth-token$/.test(x));
+    return (k && JSON.parse(localStorage[k]).user) || null;
+  } catch {
+    return null;
+  }
+}
 // Akaun semasa { id, email, nama } atau null
 export async function currentAccount() {
-  const {
-    data: { session },
-  } = await (await client).auth.getSession();
-  if (!session) return null;
-  const u = session.user,
-    m = u.user_metadata || {};
+  // Di luar talian, getSession menunggu lama untuk menyegarkan sesi, jadi akaun tersimpan dipakai terus
+  const { data } = navigator.onLine ? await (await client).auth.getSession() : {};
+  const u = data?.session?.user || tersimpan();
+  if (!u) return null;
+  const m = u.user_metadata || {};
   return {
     id: u.id,
     email: u.email,
@@ -88,9 +98,10 @@ export async function removeAccount(a) {
 }
 // Akses boleh ditutup mengikut e-mel dalam dashboard. Jawapan terakhir disimpan supaya kekal tertutup di luar talian.
 export const tertutup = (a) => localStorage["jawiz.sekat." + a.id] === "1";
+// null: tiada jawapan, jadi keadaan terakhir pada peranti dipakai
 export async function semakAkses(a) {
   const { data, error } = await (await client).rpc("jawiz_akses");
-  if (error) return !tertutup(a);
+  if (error) return null;
   if (data === false) localStorage["jawiz.sekat." + a.id] = "1";
   else localStorage.removeItem("jawiz.sekat." + a.id);
   return data !== false;
