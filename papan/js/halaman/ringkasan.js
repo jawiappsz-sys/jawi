@@ -29,7 +29,7 @@ export default {
     <section class="panel"><div class="kepala"><h2>Siapa yang masuk</h2><a class="pautan" href="/log-masuk">Semua ${ikon("kanan", 18)}</a></div>
       ${siapa.length ? html`<ul class="hadir">${siapa.map((x) => html`<li class="${baharu.has(x.id) ? "baharu" : ""}">${muka(x)}<div class="isi"><a class="nama" href="/murid/${x.owner}">${x.nama}</a><small>${x.cikgu ? "Cikgu · " : ""}${x.peranti}</small></div><span class="tanda ${hidup(x) ? "hijau" : ""}">${hidup(x) ? "Dalam talian" : lalu(x.masa)}</span></li>`)}</ul>` : kosong("Nama muncul di sini sebaik sahaja seseorang masuk dengan Google.")}</section>
     <section class="panel"><div class="kepala"><h2>Aktiviti murid</h2>${pilihan("hari", [[7, "7 hari"], [14, "14 hari"], [30, "30 hari"]], hari)}</div>
-      ${r.baca + r.main + r.kuiz ? lajur(r.siri) : kosong("Carta muncul selepas murid mula belajar dengan akaun Google.")}</section>
+      ${r.baca + r.main + r.kuiz ? lajur(r.siri) : kosong("Carta muncul selepas murid log masuk dan mula belajar.")}</section>
     <div class="dua utama">
       <section class="panel"><div class="kepala"><h2>Terkini</h2><a class="pautan" href="/aktiviti">Semua ${ikon("kanan", 18)}</a></div>
         ${akt.length ? html`<ul class="senarai">${akt.slice(0, 7).map((x) => barisAktiviti(x))}</ul>` : kosong("Belum ada aktiviti.")}</section>
