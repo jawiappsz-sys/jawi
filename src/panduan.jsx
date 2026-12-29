@@ -12,11 +12,11 @@ import {
   UserRound,
   Compass,
 } from "lucide-react";
-import { enabled, wajibAkaun } from "./cloud";
+import { enabled, wajibAkaun, caraLast } from "./cloud";
 // Laman tanpa log masuk: semua petunjuk akaun Google tidak ditunjukkan
 const roles = [
   ["belajar", "Cara belajar", "Dari pilih bab sampai dapat pelekat", BookOpen],
-  ["akaun", "Akaun Google", "Simpan kemajuan dan sambung di peranti lain", UserRound],
+  ["akaun", "Akaun", "Simpan kemajuan dan sambung di peranti lain", UserRound],
   ["pasang", "Pasang di telefon", "Buka JawiZ seperti aplikasi biasa", Smartphone],
   ["soalan", "Soalan lazim", enabled ? "Kemajuan hilang, tiada bunyi, dua pengguna" : "Kemajuan hilang, tiada bunyi, pasang aplikasi", CircleHelp],
 ].filter(([k]) => enabled || k !== "akaun");
@@ -37,12 +37,12 @@ const guides = {
   akaun: {
     intro: "Akaun menyimpan bintang, pelekat dan topik yang sudah dibaca.",
     steps: [
-      ["masuk", "Masuk dengan Google", "Ketik butang Google di halaman pertama atau dalam Profil, kemudian pilih akaun kamu.", "Buka Profil", ["profil"]],
+      ["masuk", "Log masuk", "Guna e-mel yang sama semasa pembelian. Ketik butang Google di halaman pertama, kemudian pilih akaun kamu.", "Buka Profil", ["profil"]],
       ["nama", "Pilih watak dan nama", "Guna nama panggilan sahaja. Nama dan watak boleh ditukar pada bila-bila masa.", "Tukar nama atau watak", ["profil"]],
       ["akaun", "Semak simpanan", "Profil menunjukkan “Kemajuan disimpan dalam akaun”. Tanpa Internet, kemajuan menunggu dan dihantar kemudian.", "Semak Profil", ["profil"]],
-      ["hasil", "Sambung di peranti lain", "Masuk dengan akaun Google yang sama. Bintang, pelekat dan topik terakhir muncul semula.", "Lihat Hasil Saya", ["hasil"]],
+      ["hasil", "Sambung di peranti lain", "Masuk dengan e-mel yang sama. Bintang, pelekat dan topik terakhir muncul semula.", "Lihat Hasil Saya", ["hasil"]],
     ],
-    after: ["Apa yang disimpan?", "E-mel Google, nama panggilan, watak dan kemajuan belajar. Foto profil kekal pada peranti. Semua rekod boleh dipadam sendiri dalam Profil."],
+    after: ["Apa yang disimpan?", "E-mel, nama panggilan, watak dan kemajuan belajar. Foto profil kekal pada peranti. Semua rekod boleh dipadam sendiri dalam Profil."],
   },
 };
 const install = [
@@ -50,10 +50,16 @@ const install = [
   ["Android", "Buka JawiZ dalam Chrome.", "Ketik menu tiga titik.", "Pilih “Pasang aplikasi” atau “Tambah ke skrin utama”."],
   ["Komputer", "Buka JawiZ dalam Chrome atau Edge.", "Klik ikon pasang di hujung bar alamat.", "Klik Pasang."],
 ];
+// Ditunjukkan hanya apabila log masuk e-mel dihidupkan dalam Supabase
+const soalanEmel = [
+  ["E-mel saya bukan Gmail. Boleh log masuk?", "Boleh. Taip e-mel Yahoo, Outlook, iCloud atau e-mel lain di halaman log masuk, tekan “Hantar kod ke e-mel”, kemudian taip kod yang diterima. Tiada kata laluan diperlukan."],
+  ["Kod log masuk tidak sampai.", "Tunggu seminit, kemudian semak folder Spam atau Junk. Pastikan ejaan e-mel betul sebelum meminta kod baharu."],
+];
 const faq = [
-  ["Kemajuan saya hilang. Kenapa?", wajibAkaun ? "Semak e-mel dalam Profil. Kemajuan disimpan mengikut akaun Google, jadi masuk dengan akaun yang sama seperti sebelum ini." : enabled ? "Tanpa akaun, kemajuan disimpan dalam pelayar pada peranti itu sahaja. Masuk dengan Google supaya kemajuan disimpan dalam akaun dan muncul pada peranti lain." : "Kemajuan disimpan dalam pelayar pada peranti itu sahaja. Buka JawiZ dalam pelayar dan peranti yang sama, dan jangan kosongkan data pelayar."],
-  ["Bolehkah dua orang guna satu telefon?", "Boleh. Log keluar dalam Profil, kemudian masuk dengan akaun Google yang lain. Kemajuan setiap akaun berasingan."],
-  ["Dahulu belajar tanpa akaun. Hilangkah jika log masuk?", "Tidak. Kemajuan pada peranti itu dipindahkan ke akaun Google yang pertama masuk."],
+  ["E-mel mana yang perlu digunakan?", "Guna e-mel yang sama semasa pembelian JawiZ. E-mel lain dikira sebagai akaun yang berasingan."],
+  ["Kemajuan saya hilang. Kenapa?", wajibAkaun ? "Semak e-mel dalam Profil. Kemajuan disimpan mengikut e-mel, jadi masuk dengan e-mel yang sama seperti sebelum ini." : enabled ? "Tanpa akaun, kemajuan disimpan dalam pelayar pada peranti itu sahaja. Masuk dengan Google supaya kemajuan disimpan dalam akaun dan muncul pada peranti lain." : "Kemajuan disimpan dalam pelayar pada peranti itu sahaja. Buka JawiZ dalam pelayar dan peranti yang sama, dan jangan kosongkan data pelayar."],
+  ["Bolehkah dua orang guna satu telefon?", "Boleh. Log keluar dalam Profil, kemudian masuk dengan e-mel yang lain. Kemajuan setiap akaun berasingan."],
+  ["Dahulu belajar tanpa akaun. Hilangkah jika log masuk?", "Tidak. Kemajuan pada peranti itu dipindahkan ke akaun yang pertama masuk."],
   ["Google tidak membenarkan log masuk.", "Buka JawiZ dalam Chrome atau Safari. Google menyekat log masuk daripada pelayar dalam aplikasi seperti Instagram dan Facebook."],
   ["Kenapa butang “Dengar” tiada?", "Butang itu muncul jika peranti mempunyai suara Bahasa Melayu atau Bahasa Indonesia. Suara boleh ditambah dalam tetapan bahasa peranti."],
   ["Bagaimana mematikan muzik?", "Tekan butang not muzik di bahagian atas game, kuiz atau nota. JawiZ mengingati pilihan kamu untuk semua skrin."],
@@ -62,7 +68,7 @@ const faq = [
   ["Bagaimana mendapat pelekat?", "Jawab semua soalan kuiz bab dengan tepat pada cubaan pertama. Kuiz boleh diulang seberapa banyak kali."],
   ["Kenapa video belum ada?", "Video dimuat naik mengikut bab apabila siap. Sementara itu, setiap topik mempunyai kad bergerak."],
   ["Bagaimana menukar nama atau watak?", "Ketik gambar watak di penjuru atas, tukar nama atau watak, kemudian ketik “Simpan profil”."],
-].filter(([q]) => enabled || !/dua orang|log masuk/.test(q));
+].filter(([q]) => enabled || !/dua orang|log masuk|E-mel mana/.test(q));
 export function Panduan({ page, go, tour, install: prompt }) {
   const g = (enabled || page !== "akaun") && guides[page];
   if (g)
@@ -78,7 +84,7 @@ export function Panduan({ page, go, tour, install: prompt }) {
               <div>
                 <span className="nombor">{i + 1}</span>
                 <h2>{head}</h2>
-                <p>{text}</p>
+                <p>{pic === "masuk" && caraLast().emel ? "Guna e-mel yang sama semasa pembelian. Pilih akaun Google, atau taip e-mel lain seperti Yahoo dan masukkan kod yang dihantar." : text}</p>
                 <button className="soft" onClick={() => go(to[0], to[1], false, to[2])}>
                   {cta} <ArrowRight size={18} />
                 </button>
@@ -121,7 +127,7 @@ export function Panduan({ page, go, tour, install: prompt }) {
     return (
       <>
         <div className="faq">
-          {faq.map(([q, a]) => (
+          {[...faq.slice(0, 1), ...(caraLast().emel ? soalanEmel : []), ...faq.slice(1)].map(([q, a]) => (
             <details key={q} name="faq">
               <summary>
                 {q}

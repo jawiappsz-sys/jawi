@@ -26,6 +26,9 @@ export async function masuk() {
   if (error) throw error;
 }
 export const keluar = async () => (await sambung()).auth.signOut({ scope: "local" });
+// Adakah murid boleh masuk dengan kod e-mel (Yahoo, Outlook dan lain-lain)? Ikut suis Email dalam Supabase.
+export const kodEmel = async () =>
+  contoh.on || fetch(cfg.supabaseUrl + "/auth/v1/settings", { headers: { apikey: cfg.supabaseKey } }).then((r) => r.json()).then((x) => !!x.external?.email).catch(() => false);
 export async function panggil(nama, args = {}) {
   if (contoh.on) return (await import("./contoh.js")).jawab(nama, args);
   const s = await sesi().catch(() => null), kepala = { apikey: cfg.supabaseKey, "Content-Type": "application/json" };

@@ -37,6 +37,7 @@ async function buka(path = "/", o = {}) {
     if (u.pathname.endsWith("/authorize")) return r.fulfill({ contentType: "text/html", body: `<script>location.replace(${JSON.stringify(u.searchParams.get("redirect_to") + "?code=" + o.akaun)})</script>` });
     if (u.pathname.endsWith("/token")) { const n = +q.postDataJSON().auth_code, b = (x) => Buffer.from(JSON.stringify(x)).toString("base64url"), exp = Math.floor(Date.now() / 1000) + 36000; return hantar(200, { access_token: [b({ alg: "HS256" }), b({ sub: id(n), exp }), "x"].join("."), token_type: "bearer", expires_in: 36000, expires_at: exp, refresh_token: "r", user: { id: id(n), email: { 1: "utama@example.com", 4: "danish@example.com" }[n], user_metadata: {} } }); }
     if (u.pathname.endsWith("/logout")) return r.fulfill({ status: 204, headers: cors });
+    if (u.pathname.endsWith("/auth/v1/settings")) return hantar(200, { external: { google: true, email: !!o.emel } });
     if (u.pathname.includes("/auth/")) ralat.push("panggilan log masuk tidak dijangka: " + u.pathname);
     const t = (q.headers().authorization || "").split(".")[1];
     try { return hantar(200, await rpc(t ? JSON.parse(Buffer.from(t, "base64url")).sub : "", u.pathname.split("/").at(-1), q.postDataJSON() || {})); } catch (e) { return hantar(e.code === "42501" ? 403 : 400, { code: e.code, message: e.message }); }
@@ -89,6 +90,7 @@ await k.locator("[data-tapis=sekat]").click(); assert.equal(await k.locator(".ak
 await k.fill("[data-borang=cikgu] input", "baharu@example.com"); await k.locator("[data-borang=cikgu] button").click(); await k.locator("[data-buang='baharu@example.com']").click(); await k.getByText("Ya, buang").click(); await k.locator("[data-buang]").waitFor({ state: "detached" });
 await k.locator("nav a", { hasText: "Murid" }).click(); await k.locator(".orang .merah").waitFor(); assert.equal(await k.locator(".orang .merah").count(), 1); await k.locator(".orang", { hasText: "aina@" }).click(); await k.locator("[data-buka]").click(); await k.locator("[data-sekat]").waitFor(); assert.deepEqual(await sekatan(), ["siti@example.com"]);
 await k.goto(base + "/akses"); await k.locator("[data-keluar]").click(); await ada(k, "Sekat e-mel yang belum membeli"); assert.equal(await k.evaluate(() => Object.keys(localStorage).filter((x) => x.endsWith("auth-token")).length), 0);
+for (const [emel, ayat, lain] of [[true, "menerima kod melalui e-mel", "belum dihidupkan"], [false, "belum dihidupkan", "menerima kod melalui e-mel"]]) { const m = await buka("/akses", { akaun: 1, emel }); await m.locator("[data-google]").click(); await ada(m, "sama semasa pembelian"); await ada(m, ayat); assert.equal(await m.getByText(lain).count(), 0); if (emel) await m.screenshot({ path: (process.env.QA || "qa") + "/dash-akses.png", fullPage: true }).catch(() => {}); await m.context().close(); }
 console.log("5. Sekat akses: log masuk cikgu, satu dan banyak e-mel, buka semula, tambah cikgu, log keluar");
 
 await Promise.all([320, 390, 768, 1000, 1100, 1300, 1440, 1920, 2560].map(async (w) => {

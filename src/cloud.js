@@ -14,22 +14,26 @@ const ok = ({ data, error }) => {
   if (error) throw error;
   return data;
 };
-// Butang Google muncul sendiri sebaik sahaja Google dihidupkan dalam Supabase.
+// Butang Google dan ruang e-mel muncul sendiri sebaik sahaja kaedahnya dihidupkan dalam Supabase.
 // Jawapan terakhir disimpan supaya halaman pertama tidak bertukar rupa semasa memuat.
-export const googleLast = () => enabled && localStorage["jawiz.google"] === "1";
-export async function googleReady() {
-  if (!enabled) return false;
+export const caraLast = () => ({
+  google: enabled && localStorage["jawiz.google"] === "1",
+  emel: enabled && localStorage["jawiz.emel"] === "1",
+});
+export async function caraMasuk() {
+  if (!enabled) return caraLast();
   try {
     const r = await fetch(url + "/auth/v1/settings", {
       headers: { apikey: key },
       signal: AbortSignal.timeout(6000),
     });
-    const on = !!(await r.json()).external?.google;
-    localStorage["jawiz.google"] = on ? "1" : "0";
-    return on;
+    const { external } = await r.json();
+    localStorage["jawiz.google"] = external.google ? "1" : "0";
+    localStorage["jawiz.emel"] = external.email ? "1" : "0";
   } catch {
-    return googleLast();
+    // tiada jawapan: guna keadaan terakhir
   }
+  return caraLast();
 }
 // Selepas log masuk, peserta kembali ke halaman yang dibuka tadi.
 export async function login(path = "") {
@@ -46,6 +50,11 @@ export async function login(path = "") {
     }),
   );
 }
+// Log masuk dengan mana-mana e-mel: Supabase menghantar kod, tiada kata laluan. E-mel yang sama dengan akaun Google membuka akaun yang sama.
+export const hantarKod = async (email) =>
+  ok(await (await client).auth.signInWithOtp({ email, options: { shouldCreateUser: true } }));
+export const sahkanKod = async (email, token) =>
+  ok(await (await client).auth.verifyOtp({ email, token, type: "email" }));
 export const logout = async () =>
   (await client).auth.signOut({ scope: "local" });
 // Tanpa Internet, sesi yang tamat tempoh tidak dapat disegarkan. Akaun pada peranti ini masih dikenali.

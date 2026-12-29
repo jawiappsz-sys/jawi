@@ -14,6 +14,17 @@ Pangkalan data, alamat laman dan `public/config.js` sudah disediakan. Tinggal me
 
 Butang "Masuk dengan Google" muncul sendiri di JawiZ. Tidak perlu terbitkan semula.
 
+## Log masuk dengan e-mel selain Gmail
+
+Murid menaip e-mel, menerima kod 6 digit dan masuk tanpa kata laluan. Ruang e-mel muncul sendiri di JawiZ apabila Email dihidupkan, jadi buat ikut turutan ini:
+
+1. **Authentication → Emails → SMTP Settings**: hidupkan custom SMTP dahulu. Penghantar asal Supabase hanya menghantar kepada ahli projek.
+2. **Emails → Templates**: dalam **Confirm signup** dan **Magic Link**, paparkan `{{ .Token }}`. Tanpanya murid menerima pautan, bukan kod.
+3. **Sign In / Providers → Email**: hidupkan, tetapkan Email OTP Length kepada 6. Biarkan **Confirm email** hidup.
+4. **Rate Limits**: naikkan had e-mel sejam (asalnya 30).
+
+Sesi kata laluan ditolak oleh `jawiz_dalaman.sesi_sah()` kerana JawiZ tidak menggunakan kata laluan.
+
 ## Apa yang disimpan
 
 | Jadual | Isi |

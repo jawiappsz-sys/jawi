@@ -868,3 +868,60 @@ summary:focus-visible {
   background: #fff1bd;
   color: #6b4205;
 }
+
+/* Log masuk dengan e-mel selain Google */
+.beli {
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: #f0eaff;
+  color: #321958;
+  text-align: center;
+  line-height: 1.35;
+}
+.emel {
+  width: 100%;
+  text-align: left;
+}
+.emel .atau {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 10px;
+  color: #6b5b8a;
+  font-weight: 700;
+}
+.emel .atau::before,
+.emel .atau::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: #e4d9f8;
+}
+.emel label {
+  display: block;
+  font-weight: 800;
+}
+.emel .input {
+  width: 100%;
+  margin: 6px 0 12px;
+}
+.emel .kod {
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: 0.2em;
+}
+.emel .fine {
+  text-align: center;
+}
+.emel .kodke {
+  overflow-wrap: anywhere;
+}
+.emel .kodlain {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.emel .kodlain .link:disabled {
+  opacity: 0.6;
+}

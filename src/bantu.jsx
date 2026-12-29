@@ -77,7 +77,7 @@ export const tips = {
   ]],
   profil: ["Profil", enabled ? "akaun" : "soalan", [
     "Tukar nama, watak atau foto, kemudian ketik “Simpan profil”.",
-    ...(enabled ? ["Masuk dengan Google supaya kemajuan boleh disambung pada peranti lain."] : []),
+    ...(enabled ? ["Log masuk supaya kemajuan boleh disambung pada peranti lain."] : []),
     wajibAkaun ? "Semak “Kemajuan disimpan dalam akaun” sebelum bertukar peranti." : (enabled ? "Tanpa akaun, kemajuan" : "Kemajuan") + " disimpan dalam pelayar pada peranti ini sahaja.",
   ]],
 };

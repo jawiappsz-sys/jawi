@@ -26,7 +26,7 @@ import { AksesDitutup } from "./sekat";
 import { Profile, Welcome } from "./profile";
 import { Home, List, menu } from "./home";
 import { Results, modeNames } from "./results";
-import { semakAkses, tertutup, wajibAkaun, client, currentAccount, googleLast, googleReady, hadir, loadCloud, saveCloud } from "./cloud";
+import { semakAkses, tertutup, wajibAkaun, client, currentAccount, caraLast, caraMasuk, hadir, loadCloud, saveCloud } from "./cloud";
 import { book, read, store, merge, diff, starsOf, gamesOf, markDay, spellable } from "./progress";
 import { url, parse, legacy } from "./rute";
 import { jaga, pesan } from "./jaga";
@@ -59,7 +59,7 @@ const names = {
 };
 const guideNames = {
   belajar: "Cara belajar",
-  ...(client && { akaun: "Akaun Google" }),
+  ...(client && { akaun: "Akaun" }),
   pasang: "Pasang aplikasi",
   soalan: "Soalan lazim",
 };
@@ -195,7 +195,7 @@ function App() {
     [videos, video] = useState({}),
     [error, warn] = useState(""),
     [ready, setReady] = useState(!client),
-    [google, setGoogle] = useState(googleLast),
+    [{ google, emel }, setCara] = useState(caraLast),
     [pending, wait] = useState(false),
     [update, setUpdate] = useState(false),
     [leaving, ask] = useState(null),
@@ -350,11 +350,11 @@ function App() {
           returned = back.has("code") || back.has("error"),
           to = returned && sessionStorage.selepas;
         if (returned) delete sessionStorage.selepas;
-        googleReady().then(setGoogle);
+        caraMasuk().then(setCara);
         if (returned) {
           const { data: got } = await db.auth.getSession();
           history.replaceState(history.state, "", location.pathname);
-          if (!got.session) pesan("Log masuk Google tidak selesai. Cuba sekali lagi.");
+          if (!got.session) pesan("Log masuk tidak selesai. Cuba sekali lagi.");
         }
         await openAccount();
         if (returned && to) {
@@ -533,7 +533,7 @@ function App() {
         <b>Memuatkan dunia Jawi…</b>
       </div>
     );
-  if (sekat && account) return <AksesDitutup account={account} semak={openAccount} />;
+  if (sekat && account) return <AksesDitutup account={account} emel={emel} semak={openAccount} />;
   const open = ["panduan", "hilang"].includes(p);
   if (!member && !open) {
     return (
@@ -541,6 +541,7 @@ function App() {
         key={who}
         ready={ready}
         google={google}
+        emel={emel}
         account={account}
         note={note}
         go={go}
@@ -707,6 +708,7 @@ function App() {
               <Profile
                 account={account}
                 google={google}
+                emel={emel}
                 pending={pending}
                 profile={profile}
                 install={promptInstall}

@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { enabled, wajibAkaun, login, logout, removeAccount } from "./cloud";
+import React, { useEffect, useState } from "react";
+import { enabled, wajibAkaun, login, logout, hantarKod, sahkanKod, removeAccount } from "./cloud";
 import {
   Camera,
   Check,
@@ -41,7 +41,119 @@ export function Google({ disabled, path, say, label = "Masuk dengan Google" }) {
     </button>
   );
 }
-export function Profile({ account, google, pending, profile, save, install, go, wipe }) {
+// E-mel selain Google: taip e-mel, terima kod, taip kod
+const sebab = (e, kod) =>
+  !navigator.onLine || e?.name === "AuthRetryableFetchError"
+    ? "Tiada sambungan. Semak Internet dan cuba lagi."
+    : e?.status === 429
+      ? "Kod baru sahaja diminta. Tunggu sebentar, kemudian cuba lagi."
+      : kod
+        ? "Kod itu salah atau sudah tamat tempoh. Semak semula atau minta kod baharu."
+        : "Kod tidak dapat dihantar. Semak ejaan e-mel dan cuba lagi.";
+export function Emel({ disabled, ke }) {
+  const [emel, set] = useState(""),
+    [untuk, hantar] = useState(""),
+    [kod, isi] = useState(""),
+    [busy, work] = useState(false),
+    [tunggu, kira] = useState(0),
+    [msg, say] = useState("");
+  useEffect(() => {
+    if (!tunggu) return;
+    const t = setTimeout(() => kira(tunggu - 1), 1000);
+    return () => clearTimeout(t);
+  }, [tunggu]);
+  async function minta(e) {
+    e?.preventDefault();
+    const alamat = emel.trim().toLowerCase();
+    work(true);
+    say("");
+    try {
+      await hantarKod(alamat);
+      hantar(alamat);
+      isi("");
+      kira(60);
+    } catch (x) {
+      say(sebab(x));
+    }
+    work(false);
+  }
+  async function masuk(e) {
+    e.preventDefault();
+    work(true);
+    say("");
+    try {
+      await sahkanKod(untuk, kod);
+      ke ? location.replace(ke) : location.reload();
+    } catch (x) {
+      say(sebab(x, true));
+      work(false);
+    }
+  }
+  return (
+    <form className="emel" onSubmit={untuk ? masuk : minta}>
+      <p className="atau"><span>atau</span></p>
+      {untuk ? (
+        <>
+          <p className="kodke">
+            Kod sudah dihantar ke <b>{untuk}</b>. Tidak jumpa? Semak folder Spam.
+          </p>
+          <label>
+            Kod daripada e-mel
+            <input
+              key="kod"
+              className="input kod"
+              required
+              autoFocus
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6,10}"
+              title="Taip nombor dalam e-mel itu"
+              maxLength="10"
+              value={kod}
+              onChange={(e) => isi(e.target.value.replace(/\D/g, ""))}
+            />
+          </label>
+          <button className="lime wide" disabled={busy || kod.length < 6}>
+            {busy ? "Menyemak…" : "Masuk"}
+          </button>
+          <div className="kodlain">
+            <button type="button" className="link" disabled={busy || !!tunggu} onClick={() => minta()}>
+              {tunggu ? "Hantar semula (" + tunggu + ")" : "Hantar semula"}
+            </button>
+            <button type="button" className="link" disabled={busy} onClick={() => (hantar(""), say(""))}>
+              Tukar e-mel
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <label>
+            Guna e-mel lain
+            <input
+              key="emel"
+              className="input"
+              type="email"
+              required
+              maxLength="120"
+              autoComplete="email"
+              autoCapitalize="none"
+              spellCheck="false"
+              placeholder="nama@yahoo.com"
+              value={emel}
+              onChange={(e) => set(e.target.value)}
+            />
+          </label>
+          <button className="lime wide" disabled={disabled || busy || !emel.trim()}>
+            {busy ? "Menghantar…" : "Hantar kod ke e-mel"}
+          </button>
+          <p className="fine">Yahoo, Outlook, iCloud dan e-mel lain boleh digunakan. Tiada kata laluan diperlukan.</p>
+        </>
+      )}
+      <p className="fine" role="status">{msg}</p>
+    </form>
+  );
+}
+export function Profile({ account, google, emel, pending, profile, save, install, go, wipe }) {
   const [name, set] = useState(profile.name),
     [pic, select] = useState(profile.pic),
     [message, say] = useState("");
@@ -148,6 +260,7 @@ export function Profile({ account, google, pending, profile, save, install, go, 
               <Google path="/profil" say={say} />
             </>
           )}
+          {emel && <Emel />}
           <p className="fine">
             {enabled && "Tanpa akaun · "}Kemajuan disimpan dalam pelayar ini sahaja.
           </p>
@@ -229,7 +342,7 @@ export function Profile({ account, google, pending, profile, save, install, go, 
 // Google menolak log masuk daripada pelayar di dalam aplikasi lain
 const dalamAplikasi = /FBAN|FBAV|Instagram|Barcelona|Threads|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(navigator.userAgent);
 // Halaman pertama: log masuk Google, kemudian nama dan watak. Tanpa akaun hanya jika mod tetamu dibuka.
-export function Welcome({ enter, ready, google, account, note, go, naming, step, target, ada }) {
+export function Welcome({ enter, ready, google, emel, account, note, go, naming, step, target, ada }) {
   const [name, set] = useState(account?.nama || ""),
     [i, choose] = useState(1),
     [msg, say] = useState("");
@@ -253,13 +366,15 @@ export function Welcome({ enter, ready, google, account, note, go, naming, step,
             <div className="pilih">
               {dalamAplikasi && (
                 <p className="bukaluar">
-                  Buka halaman ini dalam <b>Chrome</b> atau <b>Safari</b> dahulu. Google tidak membenarkan log masuk dari dalam aplikasi ini.
+                  Untuk guna Google, buka halaman ini dalam <b>Chrome</b> atau <b>Safari</b> dahulu. Google tidak membenarkan log masuk dari dalam aplikasi ini.
                 </p>
               )}
+              <p className="beli">Log masuk dengan e-mel yang <b>sama semasa pembelian</b>.</p>
               <Google disabled={!ready} path={location.pathname} say={say} />
+              {emel && <Emel disabled={!ready} />}
               <p className="fine">
                 {ada
-                  ? "Kemajuan kamu pada peranti ini masih ada. Masuk dengan Google untuk menyambungnya."
+                  ? "Kemajuan kamu pada peranti ini masih ada. Log masuk untuk menyambungnya."
                   : "Kemajuan disimpan dan boleh disambung di mana-mana peranti."}
               </p>
             </div>

@@ -171,10 +171,16 @@ create table if not exists jawiz_dalaman.sekatan (
  masa timestamptz not null default now()
 );
 alter table jawiz_dalaman.sekatan enable row level security;
+-- JawiZ hanya menerima Google atau kod e-mel. Sesi kata laluan ditolak: sesiapa boleh mendaftar e-mel orang lain dengan kata laluan
+-- sebelum pemiliknya masuk, dan kata laluan itu mungkin kekal selepas pemilik sebenar mengesahkan e-melnya.
+create or replace function jawiz_dalaman.sesi_sah() returns boolean
+language sql stable set search_path='' as $$
+ select not coalesce(coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb->'amr' @> '[{"method":"password"}]'::jsonb,false)
+$$;
 -- true jika akaun yang sedang masuk boleh menggunakan JawiZ
 create or replace function public.jawiz_akses() returns boolean
 language sql stable security definer set search_path='' as $$
- select not exists(select 1 from auth.users u join jawiz_dalaman.sekatan s on s.kunci=jawiz_dalaman.kunci_emel(u.email) where u.id=auth.uid())
+ select jawiz_dalaman.sesi_sah() and not exists(select 1 from auth.users u join jawiz_dalaman.sekatan s on s.kunci=jawiz_dalaman.kunci_emel(u.email) where u.id=auth.uid())
 $$;
 revoke execute on function public.jawiz_akses() from public, anon, authenticated;
 grant execute on function public.jawiz_akses() to authenticated;

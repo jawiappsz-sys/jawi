@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { RefreshCw } from "lucide-react";
-import { Google } from "./profile";
+import { Emel, Google } from "./profile";
 // Akaun yang aksesnya ditutup. Tiada "log keluar" di sini kerana peranti ini perlu terus mengenali akaun yang ditutup.
-export function AksesDitutup({ account, semak }) {
+export function AksesDitutup({ account, emel, semak }) {
   const [msg, say] = useState(""),
     [busy, work] = useState(false);
   return (
@@ -13,7 +13,7 @@ export function AksesDitutup({ account, semak }) {
         <p>
           Akaun <b style={{ overflowWrap: "anywhere" }}>{account.email}</b> belum mempunyai akses JawiZ.
         </p>
-        <p>Sudah membeli? Hubungi Teacher Ila dan berikan e-mel ini. Kemajuan kamu masih disimpan.</p>
+        <p>Sudah membeli? Masuk dengan e-mel yang sama semasa pembelian, atau hubungi Teacher Ila dan berikan e-mel ini. Kemajuan kamu masih disimpan.</p>
         <div className="pilih">
           <button
             className="lime wide"
@@ -29,7 +29,8 @@ export function AksesDitutup({ account, semak }) {
           >
             <RefreshCw strokeWidth={3} /> {busy ? "Menyemak…" : "Semak semula"}
           </button>
-          <Google path="/" say={say} label="Guna akaun lain" />
+          <Google path="/" say={say} label="Guna akaun Google lain" />
+          {emel && <Emel ke="/" />}
         </div>
         <a className="link" href="https://teacherila.com">
           Lihat cara dapatkan JawiZ

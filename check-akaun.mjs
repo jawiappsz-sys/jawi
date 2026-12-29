@@ -13,8 +13,8 @@ create function auth.uid() returns uuid language sql stable as $$ select (auth.j
 grant usage on schema auth, public to anon, authenticated;`);
 await db.exec(fs.readFileSync("supabase.sql", "utf8"));
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
-const people = { aina: ["aina@example.com", "Nur Aina Binti Ali"], danish: ["danish@example.com", "Danish"] };
-const uid = (who) => "00000000-0000-4000-8000-" + String(Object.keys(people).indexOf(who) + 1).padStart(12, "0");
+const people = { yahoo: ["murid@yahoo.com", ""], aina: ["aina@example.com", "Nur Aina Binti Ali"], danish: ["danish@example.com", "Danish"] };
+const uid = (who) => "00000000-0000-4000-8000-" + String(["aina", "danish", "yahoo"].indexOf(who) + 1).padStart(12, "0");
 async function session(who) {
   const id = uid(who), [email, full_name] = people[who];
   await db.query("insert into auth.users values($1,$2) on conflict(id) do nothing", [id, email]);
@@ -36,12 +36,14 @@ const api = (dev) => async (route) => {
   const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
   const send = (status, body) => route.fulfill({ status, headers: cors, contentType: "application/json", body: JSON.stringify(body) });
   if (req.method() === "OPTIONS") return route.fulfill({ status: 200, headers: cors });
-  if (end === "settings") return send(200, { external: { google: dev.google } });
+  if (end === "settings") return send(200, { external: { google: dev.google, email: !!dev.emel } });
   if (end === "authorize") {
     assert.equal(u.searchParams.get("provider"), "google");
     const back = u.searchParams.get("redirect_to") + (dev.who ? "?code=" + dev.who : "?error=access_denied");
     return route.fulfill({ contentType: "text/html", body: `<script>location.replace(${JSON.stringify(back)})</script>` });
   }
+  if (end === "otp") { assert.equal(req.postDataJSON().email, "murid@yahoo.com"); dev.minta = (dev.minta || 0) + 1; return dev.sibuk ? send(429, { code: "over_email_send_rate_limit", msg: "tunggu" }) : send(200, {}); }
+  if (end === "verify") { const d = req.postDataJSON(); assert.equal(d.type, "email"); return d.token === "123456" ? send(200, await session("yahoo")) : send(403, { code: "otp_expired", msg: "salah" }); }
   if (end === "token") return send(200, await session(req.postDataJSON().auth_code || req.postDataJSON().refresh_token.slice(2)));
   if (end === "logout") return route.fulfill({ status: 204, headers: cors });
   const tok = (req.headers().authorization || "").split(" ")[1] || "";
@@ -87,7 +89,7 @@ for (const u of ["/", "/bab/1/nota/1", "/permainan", "/lembaran", "/video", "/ce
   await lama.goto(base + u); await lama.getByText("Kemajuan kamu pada peranti ini masih ada").waitFor(); assert.equal(await lama.locator(".kid,.dock,.input,nav").count(), 0, u);
 }
 await lama.screenshot({ path: (process.env.QA || "qa") + "/wajib-akaun.png" }).catch(() => {});
-await lama.goto(base + "/panduan"); await lama.getByText("Akaun Google").first().waitFor();
+await lama.goto(base + "/panduan"); await lama.getByText("Simpan kemajuan dan sambung di peranti lain").first().waitFor();
 await lama.context().close();
 const ig = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Instagram 350.0" }), igp = await ig.newPage(); await igp.goto(base); await igp.locator(".bukaluar").waitFor(); await igp.screenshot({ path: (process.env.QA || "qa") + "/dalam-instagram.png" }).catch(() => {}); await ig.close();
 console.log("1. Akaun Google wajib; kemajuan tetamu lama menunggu log masuk");
@@ -177,6 +179,17 @@ await a.evaluate(() => { sessionStorage.luar = "1"; const k = Object.keys(localS
 await a.context().unroute("https://contoh.supabase.co/**"); await a.context().route("https://contoh.supabase.co/**", (r) => r.abort());
 const t9 = Date.now(); await a.goto(base + "/bab/1"); await a.waitForSelector(".topic.done"); assert(Date.now() - t9 < 5000); assert.equal(await a.innerText(".kid span").catch(() => "Aina"), "Aina");
 console.log("9. Belajar di luar talian dengan sesi lama");
+// 10. E-mel selain Gmail: kod dihantar, kod salah ditolak, kemajuan disimpan, halaman yang dibuka dikekalkan
+const y = { google: true, emel: true, sibuk: true }, e = await device(y, "/bab/3"), gmbr = (n) => e.screenshot({ path: (process.env.QA || "qa") + "/emel-" + n + ".png", fullPage: true }).catch(() => {});
+await e.getByText("sama semasa pembelian").waitFor(); await e.locator(".emel .input").fill(" Murid@Yahoo.com "); await gmbr(1);
+await e.getByText("Hantar kod ke e-mel").click(); await e.getByText("Tunggu sebentar").waitFor(); y.sibuk = false;
+await e.getByText("Hantar kod ke e-mel").click(); await e.getByText("murid@yahoo.com").waitFor(); assert(await e.getByText("Hantar semula (").isDisabled());
+await e.locator(".kod").fill("999999"); await e.locator(".emel .lime").click(); await e.getByText("Kod itu salah").waitFor(); await gmbr(2);
+await e.locator(".kod").fill("12 34 56"); await e.locator(".emel .lime").click(); await e.locator(".masuksebagai").getByText("murid@yahoo.com").waitFor();
+await e.fill(".input", "Sofea"); await e.locator(".welcome .lime").click(); await e.waitForFunction(() => location.pathname.startsWith("/bab/3") && document.querySelector(".topic"));
+await until("profil e-mel", async () => (await rows("select nama from jawiz_peserta where id=$1", uid("yahoo")))[0]?.nama === "Sofea"); await goto(e, "/profil"); await saved(e); assert.equal(y.minta, 2);
+for (const w of [320, 1280]) { const h = await device({ google: true, emel: true }); await h.setViewportSize({ width: w, height: 700 }); await h.locator(".emel .input").waitFor(); assert(await h.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "melimpah " + w); await h.screenshot({ path: (process.env.QA || "qa") + "/emel-" + w + ".png", fullPage: true }).catch(() => {}); await h.context().close(); }
+console.log("10. Log masuk dengan e-mel selain Gmail");
 assert.deepEqual(errors, []);
 console.log("OK akaun");
 await browser.close();

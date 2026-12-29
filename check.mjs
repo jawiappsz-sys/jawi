@@ -222,7 +222,7 @@ if (part === "luartalian") {
   assert(await p.evaluate(async () => (await (await fetch("/pdf/1.pdf")).text()).startsWith("%PDF")));
 }
 if (part === "panduan") {
-  await p.goto(base); await p.getByText("Lihat cara guna dahulu").click(); await at("/panduan"); await p.getByText("Akaun Google").click(); await at("/panduan/akaun"); await click(".kembali"); await at("/panduan"); await click(".kembali"); await click(".tetamu"); await p.fill("input", "Hana"); await click(".welcome .lime"); await p.waitForSelector(".tur"); await p.getByText("Langkau").click(); await check();
+  await p.goto(base); await p.getByText("Lihat cara guna dahulu").click(); await at("/panduan"); await p.getByText("Simpan kemajuan dan sambung di peranti lain").click(); await at("/panduan/akaun"); await click(".kembali"); await at("/panduan"); await click(".kembali"); await click(".tetamu"); await p.fill("input", "Hana"); await click(".welcome .lime"); await p.waitForSelector(".tur"); await p.getByText("Langkau").click(); await check();
   // setiap butang dalam panduan membuka skrin yang dijanjikan
   for (const g of ["belajar", "akaun"]) {
     await goto("/panduan/" + g); await p.waitForSelector(".tutorial"); const n = await p.locator(".tutorial .soft").count(); assert(n >= 4);

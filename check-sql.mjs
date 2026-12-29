@@ -81,5 +81,11 @@ await as(1, "select jawiz_padam_akaun()").catch((e) => { if (!/auth/.test(e.mess
 assert.equal((await db.query("select * from auth.users where id=$1", [id(1)])).rows.length, 0);
 for (const t of ["peserta", "progress", "sejarah"]) assert.equal((await db.query(`select * from jawiz_${t} where ${t === "peserta" ? "id" : "owner"}=$1`, [id(1)])).rows.length, 0);
 assert.equal((await db.query("select * from auth.users where id=$1", [id(2)])).rows.length, 1);
+// Sesi kata laluan ditolak; Google dan kod e-mel diterima
+for (const [cara, boleh] of [["otp", true], ["oauth", true], ["password", false]]) {
+  await db.query("select set_config('request.jwt.claims',$1,false)", [JSON.stringify({ sub: id(2), amr: [{ method: cara, timestamp: 1 }] })]); await db.exec("set role authenticated");
+  const akses = (await db.query("select jawiz_akses() a")).rows[0].a, tulis = await db.query("insert into jawiz_progress(owner,activity,value) values($1,'baca2-0','true') on conflict(owner,activity) do update set value=excluded.value", [id(2)]).then(() => true, () => false);
+  await db.exec("reset role"); assert.deepEqual([akses, tulis], [boleh, boleh], cara);
+}
 console.log("4. Laporan pemilik dan padam akaun sendiri");
 process.exit(0);

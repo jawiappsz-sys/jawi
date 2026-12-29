@@ -55,7 +55,7 @@ language plpgsql stable security definer set search_path='' as $$
 declare v text;
 begin
  select c.emel into v from auth.users u join jawiz_dalaman.cikgu c on c.emel=lower(u.email)
-  where u.id=auth.uid() and u.email_confirmed_at is not null and (c.utama or not p_utama);
+  where u.id=auth.uid() and u.email_confirmed_at is not null and jawiz_dalaman.sesi_sah() and (c.utama or not p_utama);
  if v is null then raise exception 'Akses cikgu diperlukan' using errcode='42501'; end if;
  return v;
 end $$;
@@ -68,14 +68,14 @@ from public.jawiz_peserta p join auth.users u on u.id=p.id left join jawiz_dalam
 -- Status sekatan hanya untuk cikgu yang log masuk; pelawat dashboard terbuka mendapat null
 create or replace function jawiz_dalaman.ialah_cikgu() returns boolean
 language sql stable security definer set search_path='' as $$
- select exists(select 1 from auth.users u join jawiz_dalaman.cikgu c on c.emel=lower(u.email) where u.id=auth.uid() and u.email_confirmed_at is not null)
+ select exists(select 1 from auth.users u join jawiz_dalaman.cikgu c on c.emel=lower(u.email) where u.id=auth.uid() and u.email_confirmed_at is not null and jawiz_dalaman.sesi_sah())
 $$;
 
 create or replace function public.jawiz_dash_saya() returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare v jawiz_dalaman.cikgu;
 begin
- select c.* into v from auth.users u join jawiz_dalaman.cikgu c on c.emel=lower(u.email) where u.id=auth.uid() and u.email_confirmed_at is not null;
+ select c.* into v from auth.users u join jawiz_dalaman.cikgu c on c.emel=lower(u.email) where u.id=auth.uid() and u.email_confirmed_at is not null and jawiz_dalaman.sesi_sah();
  if v.emel is null then return jsonb_build_object('cikgu',false); end if;
  if not exists(select 1 from jawiz_dalaman.log_cikgu where emel=v.emel and tindakan='buka' and masa>now()-interval '30 minutes') then
   insert into jawiz_dalaman.log_cikgu(emel,tindakan) values(v.emel,'buka');
