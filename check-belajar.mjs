@@ -8,7 +8,7 @@ const b = await chromium.launch({ channel: "chrome", args: ["--mute-audio"] }), 
 const buka = async (w = 390, h = 844) => {
   const c = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", serviceWorkers: "block" }); await c.route("**/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: "window.JAWIZ_CONFIG={}" }));
   await c.addInitScript(() => { localStorage["jawiz.guest"] ||= JSON.stringify({ profile: { name: "Aina" } }); window.__peranti = 0; Object.defineProperty(speechSynthesis, "getVoices", { value: () => [{ lang: "ms-MY", name: "Ujian" }] }); Object.defineProperty(speechSynthesis, "speak", { value: () => window.__peranti++ }); });
-  const p = await c.newPage(), ralat = []; p.setDefaultTimeout(5000); p.on("pageerror", (e) => ralat.push(e.message)); p.on("response", (r) => r.status() >= 400 && ralat.push(r.url())); await p.goto(base + "/bab"); await p.waitForSelector("main h1"); return { c, p, ralat };
+  const p = await c.newPage(), ralat = []; p.setDefaultTimeout(process.env.URL ? 20000 : 5000); p.setDefaultNavigationTimeout(45000); p.on("pageerror", (e) => ralat.push(e.message)); p.on("response", (r) => r.status() >= 400 && ralat.push(r.url())); await p.goto(base + "/bab"); await p.waitForSelector("main h1"); return { c, p, ralat };
 };
 const pergi = async (p, x) => { await p.evaluate((x) => { history.pushState({}, "", "/bab"); dispatchEvent(new PopStateEvent("popstate")); }, x); await p.waitForTimeout(20); await p.evaluate((x) => { history.pushState({}, "", x); dispatchEvent(new PopStateEvent("popstate")); }, x); };
 let bunyi = 0, main = 0, gagal = 0; const senarai = [...book];
