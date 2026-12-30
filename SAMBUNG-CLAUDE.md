@@ -60,3 +60,4 @@ Satu video bagi setiap bab (22 video, suara Cikgu Ila), dimainkan pada `/bab/<n>
 - Video tidak disimpan oleh sw.js dan tidak disalin ke gh-pages (`terbit.mjs`).
 - Menukar video: guna nama fail bertarikh baharu, ubah `public/video.json`, padam fail lama. Jangan guna semula nama lama, pelayar menyimpannya setahun.
 - Uji: `npm run test:video` (selepas `npm run build:cloudflare`), `URL=https://jawi-7zt.pages.dev ASAL=public/video npm run test:video` untuk laman sebenar, dan `node check-video-skrin.mjs 1,2,3` untuk pelayar.
+- Uji papan menulis 37 huruf (Bab 1): `npm run test:tulis` dengan `node layan.mjs dist 4612` menyala, atau `URL=https://jawiz7495.teacherila.com npm run test:tulis`.
