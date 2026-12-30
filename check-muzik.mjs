@@ -99,7 +99,9 @@ const SEMUA = {
   },
   async sebutan() { // butang Dengar: muzik mengalah kepada suara
     const { c, p } = await buka(); await c.addInitScript(() => { const v = { lang: "ms-MY", name: "Ujian" }; Object.defineProperty(speechSynthesis, "getVoices", { value: () => [v] }); window.SpeechSynthesisUtterance = function (t) { this.text = t; }; Object.defineProperty(speechSynthesis, "speak", { value: (u) => { window.__u = u; } }); });
-    await p.goto(base + "/bab/2/main/cari-planet"); await p.locator(".panel h2").click(); await bunyi(p, "cari-planet"); await p.getByRole("button", { name: "Dengar" }).click(); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat < 0.13); await p.evaluate(() => __u.onend()); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat > 0.25); await c.close(); lulus("muzik perlahan semasa perkataan disebut");
+    // huruf tunggal (Bab 1): rakaman nama huruf dalam aplikasi, bukan suara peranti
+    await p.goto(base + "/bab/1/main/cari-planet"); await p.locator(".panel h2").click(); await bunyi(p, "cari-planet"); await p.getByRole("button", { name: "Dengar" }).click(); await p.waitForFunction(() => window.JAWIZ_SEBUT === 1 && JAWIZ_MUZIK.keadaan().kuat < 0.2); assert.equal(await p.evaluate(() => typeof __u), "undefined"); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat > 0.25);
+    await p.goto(base + "/bab/7/main/cari-planet"); await p.locator(".panel h2").click(); await bunyi(p, "cari-planet"); await p.getByRole("button", { name: "Dengar" }).click(); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat < 0.13); await p.evaluate(() => __u.onend()); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat > 0.25); await c.close(); lulus("muzik perlahan semasa perkataan disebut");
   },
   async lebarbelajar() {
     await Promise.all([[320, 568], [360, 740], [375, 667], [390, 844], [430, 932], [768, 1024], [1280, 800], [844, 390]].map(async ([w, h]) => { const { c, p } = await buka(w, h);

@@ -27,7 +27,7 @@ import {
 import lembaran from "./lembaran.json";
 import { jumlahCerita } from "./cerita.jsx";
 export const menu = [
-  ["edu", "Edu Games", "Belajar 22 bab & kuiz"],
+  ["edu", "Nota Interaktif", "Belajar 22 bab & kuiz"],
   ["fun", "Fun Games", "22 game, satu setiap bab"],
   ["pdf", "Koleksi Bundle", "Cetak lembaran kerja"],
   ["video", "Video Jawi", "Video pengajaran"],

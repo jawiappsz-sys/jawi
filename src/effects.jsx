@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import { X, Volume2, ArrowLeft, ArrowRight } from "lucide-react";
 import { art, pickArt } from "./illustrations";
 import { cakap } from "./muzik";
+import { adaBunyi, sebutHuruf, senyap } from "./bunyi";
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const colours = ["#c3fa56", "#ffd84a", "#ff8ad4", "#7fe3ff", "#b88bff"];
 // Taburan bintang ketika berjaya
@@ -77,9 +78,11 @@ export function speak(text) {
   cakap(true);
   synth.speak(u);
 }
-export function Speak({ text }) {
-  return useVoice() ? (
-    <button className="soft" onClick={() => speak(text)}>
+// jawi: jika hanya huruf tunggal, guna rakaman nama huruf; suara peranti selalu tersalah sebut
+export function Speak({ text, jawi }) {
+  const suara = useVoice(), huruf = adaBunyi(jawi);
+  return huruf || suara ? (
+    <button className="soft" onClick={() => (huruf ? sebutHuruf(jawi) : speak(text))}>
       <Volume2 />
       Dengar
     </button>
@@ -93,7 +96,7 @@ export function Zoom({ items, index, move, close }) {
   useEffect(() => {
     const d = ref.current;
     d.showModal();
-    return () => synth?.cancel();
+    return () => (synth?.cancel(), senyap());
   }, []);
   return (
     <dialog
@@ -116,7 +119,7 @@ export function Zoom({ items, index, move, close }) {
           {jawi}
         </b>
         <h2>{rumi}</h2>
-        <Speak text={rumi} />
+        <Speak text={rumi} jawi={jawi} />
         <div className="line">
           <button
             className="round"

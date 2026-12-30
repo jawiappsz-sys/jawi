@@ -23,7 +23,7 @@ Versi asas ialah revisi Claude dengan aset produksi index-CTGtN1UX.js. Kekalkan 
 
 ## Mula di sini
 
-- npm ci kemudian npm run dev. Pilih Edu Games → Bab 1 → Teroka topik. Cuba Bab 5 dan 6 topik 2 untuk Teknik Hari Hujan dan Bab 20 untuk angka. Untuk ujian produksi, npm run build, npx vite preview --port 4612 dan npm test dalam terminal berasingan.
+- npm ci kemudian npm run dev. Pilih Nota Interaktif → Bab 1 → Teroka topik. Cuba Bab 5 dan 6 topik 2 untuk Teknik Hari Hujan dan Bab 20 untuk angka. Untuk ujian produksi, npm run build, npx vite preview --port 4612 dan npm test dalam terminal berasingan.
 - src/main.jsx mengurus laluan hash, butang kembali, kemajuan dan komponen Chapter. src/montaj.jsx mengandungi Story untuk pembuka bab, Montage untuk nota dan Demo untuk Remotion Player. src/pencil.jsx menggunakan Three.js dan SVG untuk goresan alif, ba, ta, sa, ra dan zai. Gerakan dimainkan dalam aplikasi tanpa MP4. src/montaj.css mengawal rupa.
 - src/illustrations.js memetakan gambar, contoh dan petunjuk. public/montaj berisi bab1–22.webp dan obj1–112.webp. Bab 23 dan 24 ialah dua gambar bonus, bukan bab tambahan. Lihat Montaj.png. art/montaj mengandungi imej induk dan png/montaj ialah potongan PNG. node cut.mjs menjana semula aset baharu.
 - Keutamaan seterusnya ialah memudahkan pilihan topik selepas pembuka bab, menyelaraskan butang kembali, menguji semula pilihan kad dan menambah demonstrasi goresan lain jika diminta. Kekalkan mod kurang gerakan. Data pelajaran dalam src/awal.json dan src/akhir.json. Semak ejaan dengan guru Jawi, khususnya Bab 12–22 yang tidak mempunyai foto lengkap.

@@ -124,16 +124,7 @@ export const propsByChapter = [
 ];
 // Short oral demonstrations for the pictured scene. Each cue carries its own teaching point.
 export const cues = [
-  [
-    [1, "Alif", "ا", "Tarik pensel dari atas hingga ke garisan."],
-    [
-      2,
-      "Ba",
-      "ب",
-      "Lengkungkan badan huruf dahulu. Letakkan satu titik di bawah.",
-    ],
-    [3, "Ta", "ت", "Bentuknya seperti ba. Dua titik ta duduk di atas."],
-  ],
+  [], // Bab 1 menggunakan papan menulis 37 huruf (tulis.jsx)
   [
     [4, "singa", "ڠ", "Sebut si-nga. Dua huruf ng menghasilkan satu bunyi."],
     [6, "nyamuk", "ڽ", "Dalam nya, bunyi ny diwakili satu huruf Jawi."],

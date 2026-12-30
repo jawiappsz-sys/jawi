@@ -40,7 +40,7 @@ tukar(0);
 // Video Bab 1 dimuat hanya apabila ditekan
 $(".tonton").onclick = (e) => {
   const v = document.createElement("video");
-  Object.assign(v, { src: LP.pautanApp + "video/bab1-20261228.mp4", controls: true, playsInline: true, autoplay: true, poster: "img/video-bab1.webp" });
+  Object.assign(v, { src: LP.pautanApp + "video/bab1-20261230.mp4", controls: true, playsInline: true, autoplay: true, poster: "img/video-bab1.webp" });
   e.currentTarget.replaceWith(v); v.focus();
 };
 

@@ -160,37 +160,165 @@
       },
       {
         "title": "Menulis di atas garisan",
-        "text": "Lukis satu garisan. Untuk alif, tarik satu garis dari atas ke bawah hingga menyentuh garisan. Untuk ba, mulakan di kanan, bawa lengkung ke kiri dan tambah satu titik di bawah. Badan huruf duduk di atas garisan walaupun titiknya di bawah. Bentuk lam-alif ialah gabungan dua huruf.",
+        "text": "Garisan ialah garis ungu tempat huruf duduk. Ada 18 huruf yang duduk di atas garisan. Badannya menyentuh garisan, tetapi tidak turun melepasinya. Titik ba dan ya terletak di bawah garisan, namun badannya masih di atas. Lam alif ialah gabungan dua huruf dan juga duduk di atas garisan.",
         "examples": [
           [
-            "Kumpulan 1",
-            "ا ب ت ث د ذ"
+            "Alif",
+            "ا"
           ],
           [
-            "Kumpulan 2",
-            "ف ڤ ک ݢ ل ط"
+            "Ba",
+            "ب"
           ],
           [
-            "Kumpulan 3",
-            "ظ ه ء ي لا"
+            "Ta",
+            "ت"
+          ],
+          [
+            "Ta marbutah",
+            "ة"
+          ],
+          [
+            "Sa",
+            "ث"
+          ],
+          [
+            "Dal",
+            "د"
+          ],
+          [
+            "Zal",
+            "ذ"
+          ],
+          [
+            "Ta tebal",
+            "ط"
+          ],
+          [
+            "Za",
+            "ظ"
+          ],
+          [
+            "Fa",
+            "ف"
+          ],
+          [
+            "Pa",
+            "ڤ"
+          ],
+          [
+            "Kaf",
+            "ک"
+          ],
+          [
+            "Ga",
+            "ݢ"
+          ],
+          [
+            "Lam",
+            "ل"
+          ],
+          [
+            "Ha bulat",
+            "ه"
+          ],
+          [
+            "Hamzah",
+            "ء"
+          ],
+          [
+            "Ya",
+            "ي"
+          ],
+          [
+            "Ye atau alif maqsurah",
+            "ى"
+          ],
+          [
+            "Lam alif",
+            "لا"
           ]
         ]
       },
       {
         "title": "Menulis di bawah garisan",
-        "text": "Sebahagian huruf mempunyai ekor atau lengkung yang turun melepasi garisan. Cuba tulis ra dengan gerakan melengkung turun ke kiri. Bentukkan badan jim dahulu, kemudian lengkungkan ekornya di bawah garisan dan tambah titik.",
+        "text": "Ada 19 huruf yang turun melepasi garisan. Mulakan huruf di atas garisan, kemudian bawa ekor atau perutnya ke bawah garisan. Ra, zai, wau dan va mempunyai ekor yang melengkung ke kiri. Mim mempunyai ekor yang lurus. Huruf lain mempunyai perut yang bulat di bawah garisan.",
         "examples": [
           [
-            "Kumpulan 1",
-            "ص ض ع غ ڠ ق"
+            "Jim",
+            "ج"
           ],
           [
-            "Kumpulan 2",
-            "ج ح خ چ م و"
+            "Ca",
+            "چ"
           ],
           [
-            "Kumpulan 3",
-            "ر ز س ش ۏ ن"
+            "Ha pedas",
+            "ح"
+          ],
+          [
+            "Kha",
+            "خ"
+          ],
+          [
+            "Ra",
+            "ر"
+          ],
+          [
+            "Zai",
+            "ز"
+          ],
+          [
+            "Sin",
+            "س"
+          ],
+          [
+            "Syin",
+            "ش"
+          ],
+          [
+            "Sad",
+            "ص"
+          ],
+          [
+            "Dad",
+            "ض"
+          ],
+          [
+            "Ain",
+            "ع"
+          ],
+          [
+            "Ghain",
+            "غ"
+          ],
+          [
+            "Nga",
+            "ڠ"
+          ],
+          [
+            "Qaf",
+            "ق"
+          ],
+          [
+            "Mim",
+            "م"
+          ],
+          [
+            "Nun",
+            "ن"
+          ],
+          [
+            "Wau",
+            "و"
+          ],
+          [
+            "Va",
+            "ۏ"
+          ],
+          [
+            "Nya",
+            "ڽ"
           ]
         ]
       },
@@ -218,7 +346,7 @@
       },
       {
         "title": "Bentuk serupa, titik berbeza",
-        "text": "Bandingkan badan huruf dalam setiap kumpulan. Lihat bilangan dan kedudukan titik. Jim bertitik satu di bawah, ca bertitik tiga di bawah, ha pedas tiada titik dan kha bertitik satu di atas.",
+        "text": "Setiap kad di bawah menunjukkan huruf yang badannya sama. Lihat bilangan dan kedudukan titik. Jim bertitik satu di bawah, ca bertitik tiga di bawah, ha pedas tiada titik dan kha bertitik satu di atas.",
         "examples": [
           [
             "Ba, ta, sa",
@@ -288,7 +416,7 @@
           "26",
           "29"
         ],
-        "why": "Jumlah empat kumpulan titik ialah 15 + 12 + 4 + 6."
+        "why": "15 huruf tanpa titik, 12 bertitik satu, 4 bertitik dua dan 6 bertitik tiga. Jumlahnya 37."
       },
       {
         "q": "Cari ba yang bertitik satu di bawah.",

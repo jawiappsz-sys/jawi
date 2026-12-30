@@ -568,7 +568,7 @@ function Hunt({ item, pairs, next }) {
   return (
     <div className="hunt">
       <h2>Cari “{item[0]}”</h2>
-      <Speak text={item[0]} />
+      <Speak text={item[0]} jawi={item[1]} />
       <p>Ketik planet dengan tulisan Jawi yang betul.</p>
       <div className="sky">
         {choices.map((pair, i) => (

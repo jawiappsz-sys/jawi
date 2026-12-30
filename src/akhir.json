@@ -247,31 +247,23 @@
       },
       {
         "title": "Baca dan bandingkan",
-        "text": "Sebut le-wat dan de-wan. Wat dan wan ditutup oleh konsonan, jadi kedua-duanya mengikut Hukum E-Wa. Sekarang sebut de-wa, se-wa, ke-ce-wa dan is-ti-me-wa. Suku kata akhirnya terbuka, jadi kata ini bukan Hukum E-Wa. Ji-wa juga terbuka, jadi jiwa bukan Hukum I-Wa.",
+        "text": "Sebut le-wat dan de-wan. Bunyi sebelum wa ialah e taling, jadi kata ini mengikut Hukum E-Wa. Sekarang sebut ji-wang dan i-wak. Bunyi sebelum wa ialah i, jadi kata ini mengikut Hukum I-Wa. Kedua-dua hukum menggunakan urutan huruf yang sama, iaitu ya, wau dan alif. Bacalah kata penuh untuk memilih bunyi e atau i.",
         "examples": [
           [
             "lewat",
             "ليوات"
           ],
           [
+            "jiwang",
+            "جيواڠ"
+          ],
+          [
             "dewan",
             "ديوان"
           ],
           [
-            "dewa",
-            "ديوا"
-          ],
-          [
-            "sewa",
-            "سيوا"
-          ],
-          [
-            "kecewa",
-            "کچيوا"
-          ],
-          [
-            "istimewa",
-            "ايستيميوا"
+            "iwak",
+            "ايواق"
           ]
         ]
       },
@@ -374,14 +366,14 @@
         "why": "Nga mewakili dua huruf Rumi yang berbunyi sebagai satu bunyi."
       },
       {
-        "q": "Yang manakah bukan Hukum E-Wa?",
+        "q": "Yang manakah mengikut Hukum I-Wa?",
         "options": [
           "mewah",
-          "dewa",
+          "jiwang",
           "lewat"
         ],
         "answer": 1,
-        "why": "Suku kata wa dalam dewa terbuka. Hukum E-Wa memerlukan suku kata akhir yang tertutup."
+        "why": "Sebut ji-wang. Bunyi sebelum wa ialah i. Dalam mewah dan lewat, bunyinya e taling."
       },
       {
         "q": "Pilih ejaan mewah.",

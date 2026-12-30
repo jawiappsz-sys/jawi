@@ -1136,6 +1136,16 @@ nav button {
   padding: 7px 2px;
   min-height: 56px;
 }
+nav button span {
+  width: 100%;
+  white-space: normal;
+  display: grid;
+  place-items: center;
+  min-height: 2.1em;
+  line-height: 1.05;
+  font-size: clamp(11.5px, 3.3vw, 13px);
+  text-align: center;
+}
 nav .active {
   color: #2f5503;
   background: linear-gradient(#d6ff85, #aef04e);

@@ -35,6 +35,7 @@ export const tips = {
   ]],
   nota: ["Cara membaca nota", "belajar", [
     "Lihat kad bergerak. Ketik “Uji ingatan” untuk mencuba sendiri.",
+    "Dalam Bab 1, tarik pensel dengan jari untuk menulis huruf.",
     "Ketik kad contoh untuk membesarkannya.",
     "Sudah faham? Ketik butang hijau di bawah untuk topik seterusnya.",
   ]],
@@ -115,7 +116,7 @@ export function Tips({ p, go, close }) {
 const stops = [
   [".hero .lime", "Mula di sini", "Butang hijau membawa kamu ke pelajaran seterusnya. Tak pasti nak buat apa? Ketik ini."],
   [".missions", "Misi hari ini", "Baca, main dan jawab kuiz. Siap satu, tandanya bertukar hijau."],
-  [".menu", "Pilih aktiviti", "Edu Games untuk belajar ikut bab. Fun Games untuk terus bermain. Koleksi Bundle untuk dicetak."],
+  [".menu", "Pilih aktiviti", "Nota Interaktif untuk belajar ikut bab. Fun Games untuk terus bermain. Koleksi Bundle untuk dicetak."],
   [".app > nav", "Menu utama", "Ada di setiap halaman. Tersesat? Ketik Utama. Perlu bantuan? Ketik Panduan."],
 ];
 export function Tour({ close }) {

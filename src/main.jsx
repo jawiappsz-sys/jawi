@@ -68,7 +68,7 @@ const activity = ["nota", "kuiz", "cari", "padan", "susun", "tekap", ...arked.ma
 const inChapter = ["bab", "main", "tonton", ...activity];
 const nav = [
   ["home", "Utama", House, []],
-  ["edu", "Edu Games", BookOpen, inChapter],
+  ["edu", "Nota Interaktif", BookOpen, inChapter],
   ["hasil", "Hasil Saya", Trophy, []],
   ["panduan", "Panduan", Compass, []],
   ["profil", "Profil", UserRound, []],
@@ -752,7 +752,7 @@ function App() {
                 onClick={() => go(k)}
               >
                 <Icon strokeWidth={2.4} />
-                {text}
+                <span>{text}</span>
               </button>
             );
           })}

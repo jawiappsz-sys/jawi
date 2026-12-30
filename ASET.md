@@ -9,7 +9,7 @@ Lihat gallery.png untuk helaian ikon. Folder png mengandungi 44 potongan PNG ber
 | a0–a3 | Avatar |
 | tiger | Maskot skrin memuatkan |
 | pose0–pose3 | Membaca, memeluk bintang, berfikir dan meraikan kejayaan |
-| menu0–menu3 | Edu Games, Fun Games, Koleksi Bundle dan Video Jawi |
+| menu0–menu3 | Nota Interaktif, Fun Games, Koleksi Bundle dan Video Jawi |
 | ch1–ch22 | Ilustrasi dan pelekat mengikut nombor bab |
 | ch23–ch28 | Roket, mahkota, hadiah, pingat, satelit dan piring terbang |
 

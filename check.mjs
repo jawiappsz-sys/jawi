@@ -76,7 +76,7 @@ if (part === "alur") {
   assert((await p.locator(".hero").evaluate((e) => getComputedStyle(e).backgroundImage)).includes("lelaki"));
   // carian kekal selepas kembali
   await click(".c0"); await p.fill(".search input", "kata majmuk"); await click(".stack .row");
-  assert.equal(await backLabel(), "Kembali ke Edu Games");
+  assert.equal(await backLabel(), "Kembali ke Nota Interaktif");
   await click(".kembali"); await p.waitForSelector(".search"); assert.equal(await p.inputValue(".search input"), "kata majmuk");
   await p.fill(".search input", "zzz"); await p.getByText("Tunjuk semua bab").click(); assert.equal(await p.locator(".stack .row").count(), 22);
   await p.locator(".filters button").nth(4).click(); assert.equal(await p.locator(".stack .row").count(), 4);
@@ -131,8 +131,8 @@ if (part === "kembali") {
   for (const r of ["/", "/profil", "/hasil", "/panduan", "/panduan/belajar", "/panduan/akaun", "/panduan/soalan"]) { await goto(r); await check(); assert.doesNotMatch(await p.locator("body").innerText(), /ibu bapa|guru|cikgu|kod kelas|\banak\b/i); }
   // jejak halaman dan kedudukan skrol
   await p.goto(base + "/bab"); await p.waitForSelector(".stack .row"); const row = p.locator(".stack .row").nth(17); await row.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY); await row.click(); await at("/bab/18*"); assert.equal(await p.evaluate(() => scrollY), 0); await p.goBack(); await p.waitForFunction((y) => Math.abs(scrollY - y) < 4, y);
-  await p.goto(base + B3 + "/main"); await p.locator(".jejak button", { hasText: "Edu Games" }).click(); await at("/bab");
-  assert.equal(await p.title(), "Edu Games • JawiZ");
+  await p.goto(base + B3 + "/main"); await p.locator(".jejak button", { hasText: "Nota Interaktif" }).click(); await at("/bab");
+  assert.equal(await p.title(), "Nota Interaktif • JawiZ");
 }
 if (part.startsWith("skrin")) {
   await seed(); await p.goto(base); await p.waitForSelector(".hero"); let n = 0;

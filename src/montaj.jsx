@@ -2,7 +2,8 @@ import React, { useState, useSyncExternalStore } from "react";
 import { Player } from "@remotion/player";
 import { useCurrentFrame, spring, interpolate } from "remotion";
 import { RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
-import { Write } from "./pencil";
+import { Tulis } from "./tulis";
+import { semua, topikHuruf } from "./huruf";
 import { art, scene, cues, pickArt } from "./illustrations";
 import { tone } from "./play";
 const pref = matchMedia("(prefers-reduced-motion: reduce)");
@@ -21,34 +22,6 @@ const bounce = (frame, delay) =>
     fps: 30,
     config: { damping: 14, stiffness: 122 },
   });
-const handwriting = [
-  [
-    ["ا", "Alif", "Tarik satu garisan dari atas ke bawah."],
-    [
-      "ب",
-      "Ba",
-      "Bentuk badan dari kanan ke kiri, kemudian tambah titik di bawah.",
-    ],
-    ["ت", "Ta", "Badan seperti ba. Tambah dua titik di atas."],
-  ],
-  [
-    ["ا", "Alif", "Berhenti apabila hujung pensel menyentuh garisan."],
-    ["ب", "Ba", "Badan duduk di atas garisan. Titiknya di bawah."],
-  ],
-  [
-    ["ر", "Ra", "Mulakan di kanan dan lengkungkan ekor ke bawah garisan."],
-    ["ز", "Zai", "Lukis seperti ra, kemudian tambah satu titik di atas."],
-  ],
-  [
-    ["ب", "Satu titik", "Ba mempunyai satu titik di bawah."],
-    ["ت", "Dua titik", "Ta mempunyai dua titik di atas."],
-    ["ث", "Tiga titik", "Sa mempunyai tiga titik di atas."],
-  ],
-  [
-    ["ر", "Ra", "Huruf ra tidak bertitik."],
-    ["ز", "Zai", "Titik di atas membezakan zai daripada ra."],
-  ],
-];
 const rain = {
   5: [
     ["j", "ج"],
@@ -60,10 +33,9 @@ const rain = {
     ["m", "م"],
   ],
 };
-function Motion({ id, writing, drop, card, still }) {
+function Motion({ id, drop, card, still }) {
   const frame = useCurrentFrame(),
     f = still ? 88 : frame;
-  if (writing) return <Write frame={f} letter={writing} />;
   const [icon, label, word] = card;
   if (drop)
     return (
@@ -177,12 +149,12 @@ function Motion({ id, writing, drop, card, still }) {
     </div>
   );
 }
-function Demo({ id, writing, drop, card }) {
+function Demo({ id, drop, card }) {
   const reduced = useSyncExternalStore(listen, () => pref.matches);
   const [replay, rerun] = useState(0);
   const still = reduced && !replay;
   return (
-    <div className={"screen " + (writing ? "lined" : "")}>
+    <div className="screen">
       <div aria-hidden="true">
         <Player
           key={replay + "-" + still}
@@ -196,7 +168,7 @@ function Demo({ id, writing, drop, card }) {
           controls={false}
           clickToPlay={false}
           doubleClickToFullscreen={false}
-          inputProps={{ id, writing, drop, card, still }}
+          inputProps={{ id, drop, card, still }}
           style={{ width: "100%", aspectRatio: "600/244" }}
         />
       </div>
@@ -210,16 +182,19 @@ function Demo({ id, writing, drop, card }) {
     </div>
   );
 }
-export function Montage({ c, section, lesson }) {
+export function Montage(props) {
+  const { c, section } = props;
+  // Bab 1: papan menulis dengan pensel yang boleh ditarik, satu senarai huruf bagi setiap topik
+  if (c.id === 1) return <Tulis senarai={topikHuruf[section]} garisan={["", "atas", "bawah"][section]} uji />;
+  return <Kad {...props} />;
+}
+function Kad({ c, section, lesson }) {
   const id = c.id,
     [index, set] = useState(0),
     [attempt, answer] = useState(null);
-  const writing = id === 1 ? handwriting[section] : null;
   const drop = (id === 5 || id === 6) && section === 1;
 
-  const cards = writing
-    ? writing.map(([word, label, hint]) => [1, label, word, hint])
-    : lesson.examples
+  const cards = lesson.examples
         .slice(0, 6)
         .map(([label, word], i) => [
           id === 2 && label === "ng"
@@ -255,13 +230,7 @@ export function Montage({ c, section, lesson }) {
     <div className="workshop">
       <div className="workhead">
         <b>
-          {writing
-            ? "Ikut pensel"
-            : drop
-              ? "Ikut anak panah"
-              : game
-                ? "Cuba ingat"
-                : "Kad bergerak"}
+          {drop ? "Ikut anak panah" : game ? "Cuba ingat" : "Kad bergerak"}
         </b>
         {!drop && (
           <span>
@@ -304,18 +273,12 @@ export function Montage({ c, section, lesson }) {
           <Demo
             key={index}
             id={id}
-            writing={writing && card[2]}
             drop={drop}
             card={card}
           />
           <div className="sr" aria-live="polite">
             {card[1]} {card[2]}
           </div>
-          {writing && (
-            <p className="instruction">
-              <strong>{card[1]}.</strong> {card[3]}
-            </p>
-          )}
           {drop && (
             <p className="instruction">
               {id === 5
@@ -360,6 +323,10 @@ export function Story({ c, children }) {
       <div className="storybody">
         <h2>{c.title}</h2>
         <span dir="rtl">{c.jawi}</span>
+        {c.id === 1 ? (
+          <Tulis senarai={semua} />
+        ) : (
+          <>
         <div className="objects">
           {items.map(([n, label], i) => (
             <button
@@ -370,9 +337,7 @@ export function Story({ c, children }) {
                 tone();
               }}
             >
-              {c.id === 1 ? (
-                <b dir="rtl">{items[i][2]}</b>
-              ) : c.id === 20 ? (
+              {c.id === 20 ? (
                 <div className="starsCount">
                   {Array.from({ length: i + 1 }, (_, k) => (
                     <img key={k} src={art(n)} alt="" />
@@ -386,13 +351,11 @@ export function Story({ c, children }) {
           ))}
         </div>
         <div className="clue" aria-live="polite" key={index}>
-          {c.id === 1 ? (
-            <Demo writing={item[2]} card={item} id={1} />
-          ) : (
-            <b dir="rtl">{item[2]}</b>
-          )}
+          <b dir="rtl">{item[2]}</b>
           <span>{item[3]}</span>
         </div>
+          </>
+        )}
         {children}
       </div>
     </section>
