@@ -1,10 +1,11 @@
 // Kad game bab dan pemain bingkai penuh
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Star } from "lucide-react";
+import { ArrowLeft, ChevronDown, Star } from "lucide-react";
 import { gameBab, arkedNames } from "./arked";
 import { useJaga } from "./jaga";
 import { redup, sentuh } from "./muzik";
 import { SuisMuzik, useMuzik } from "./suis";
+import { PilihTahap, TAHAP } from "./tahap";
 const Bintang = ({ n = 0 }) => (
   <span className="mini" role="img" aria-label={n + " daripada 3 bintang"}>
     {[1, 2, 3].map((i) => (
@@ -20,7 +21,13 @@ export function GameBab({ list, go, data }) {
         const [k, name] = gameBab(b.id);
         return (
           <button key={k} className="arkedkad" onClick={() => go(k, b.id)}>
-            <img src={"/g/" + k + "/kulit.webp"} alt="" width="480" height="360" loading="lazy" />
+            <img
+              src={"/g/" + k + "/kulit.webp"}
+              alt=""
+              width="480"
+              height="360"
+              loading="lazy"
+            />
             <small>BAB {b.id}</small>
             <h3>{b.title}</h3>
             <span>{name}</span>
@@ -46,10 +53,11 @@ export function GameUtama({ id, go, data }) {
     </button>
   );
 }
-export function ArkedMain({ slug, c, data, finish, back }) {
+export function ArkedMain({ slug, c, data, finish, back, guarded }) {
   const frame = useRef(),
     [playing, play] = useState(false),
     [ready, setReady] = useState(false),
+    [tahap, setTahap] = useState(null),
     now = useRef();
   now.current = finish;
   useJaga(playing);
@@ -62,7 +70,11 @@ export function ArkedMain({ slug, c, data, finish, back }) {
   useMuzik(slug);
   useEffect(() => {
     const hear = (e) => {
-      if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
+      if (
+        e.origin !== location.origin ||
+        e.source !== frame.current?.contentWindow
+      )
+        return;
       const m = e.data;
       if (m?.sumber !== "arked-jawi") return;
       if (m.jenis === "mula") {
@@ -94,30 +106,66 @@ export function ArkedMain({ slug, c, data, finish, back }) {
           <ArrowLeft strokeWidth={3} />
           Kembali
         </button>
-        <b>
-          {arkedNames[slug]}
-          <small>Bab {c.id}</small>
-        </b>
+        {tahap === null ? (
+          <b>
+            {arkedNames[slug]}
+            <small>Bab {c.id}</small>
+          </b>
+        ) : (
+          <button
+            className="tukartahap"
+            aria-label={
+              arkedNames[slug] + ", tahap " + TAHAP[tahap][1] + ". Tukar tahap"
+            }
+            onClick={() =>
+              guarded(() => {
+                play(false);
+                setReady(false);
+                setTahap(null);
+              })
+            }
+          >
+            <b>
+              {arkedNames[slug]}
+              <small>
+                Tahap <b>{TAHAP[tahap][1]}</b>
+              </small>
+            </b>
+            <ChevronDown size={18} strokeWidth={3} aria-hidden="true" />
+          </button>
+        )}
         <div className="arkedkanan">
           <Bintang n={data[slug + c.id]?.stars} />
           <SuisMuzik teks selepas={() => frame.current?.focus()} />
         </div>
       </div>
       <div className="arkedskrin">
-        {!ready && <p role="status">Memuatkan permainan…</p>}
-        <iframe
-          ref={frame}
-          src={"/g/" + slug + "/?bab=" + c.id}
-          title={arkedNames[slug]}
-          allow="fullscreen; autoplay; gyroscope; accelerometer"
-          onLoad={() => {
-            setReady(true);
-            // Sentuhan pertama dalam game juga membuka bunyi pada iPhone
-            const w = frame.current?.contentWindow;
-            ["pointerdown", "pointerup", "keydown"].forEach((n) => w?.addEventListener(n, sentuh, true));
-            frame.current?.focus();
-          }}
-        />
+        {tahap === null ? (
+          <PilihTahap
+            game={slug}
+            nama={"Bab " + c.id + " · " + c.title}
+            pilih={setTahap}
+          />
+        ) : (
+          <>
+            {!ready && <p role="status">Memuatkan permainan…</p>}
+            <iframe
+              ref={frame}
+              src={"/g/" + slug + "/?bab=" + c.id + "&aras=" + TAHAP[tahap][0]}
+              title={arkedNames[slug]}
+              allow="fullscreen; autoplay; gyroscope; accelerometer"
+              onLoad={() => {
+                setReady(true);
+                // Sentuhan pertama dalam game juga membuka bunyi pada iPhone
+                const w = frame.current?.contentWindow;
+                ["pointerdown", "pointerup", "keydown"].forEach((n) =>
+                  w?.addEventListener(n, sentuh, true),
+                );
+                frame.current?.focus();
+              }}
+            />
+          </>
+        )}
       </div>
     </section>
   );

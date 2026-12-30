@@ -8,12 +8,12 @@
       kotak: ['Kotak Kadbod', 'Kotak Kain'], butuh: 'Perlu ★ ', cara: [['Leret untuk memotong', 'Leret jari melintasi tali. Gula-gula jatuh, berayun, terbang.'], ['Hantar kepada Rimau', 'Rimau lapar! Gula-gula mesti masuk ke mulutnya.'], ['Soalan Bintang ★', 'Gula-gula sentuh bintang = soalan muncul. Betul = bintang milik kamu.'], ['Gelembung & bantal', 'Ketik gelembung untuk pecahkan, ketik bantal untuk meniup gula-gula.']],
       mula: 'Main ▶', jeda: 'Rehat', lanjut: 'Sambung ▶', ulang: 'Ulang ↻', keMenu: 'Menu', bunyiOn: 'Bunyi: hidup', bunyiOff: 'Bunyi: mati',
       soalBintang: 'Soalan bintang', benar: 'Betul! Bintang untuk kamu ★', salah: 'Bintangnya retak… Jawapan: ', soalBenar: 'Soalan betul', totalBintang: 'Jumlah bintang',
-      nyam: 'Nyam!', menangTag: 'Rimau kenyang', menang: ['Boleh tahan!', 'Bagus!', 'Hebat!', 'Sempurna!'], next: 'Seterusnya ▶', tamat: 'Semua tahap selesai! Kamu pakar memotong tali', lagiBintang: 'Cuba lagi untuk 3 bintang!', penuh: 'Tiga bintang! Rimau bangga.',
+      nyam: 'Nyam!', menangTag: 'Rimau kenyang', menang: ['Boleh tahan!', 'Bagus!', 'Hebat!', 'Sempurna!'], next: 'Seterusnya ▶', tamat: 'Semua kotak selesai! Kamu pakar memotong tali', lagiBintang: 'Cuba lagi untuk 3 bintang!', penuh: 'Tiga bintang! Rimau bangga.',
       jatuh: 'Gula-gulanya jatuh…', pecah: 'Gula-gulanya pecah!', hilang: 'Gula-gulanya terbang jauh…', terkunci: 'Kumpul bintang untuk membuka kotak ini',
       hint: { 0: 'Leret untuk memotong tali!', 1: 'Potong tali yang betul dahulu', 3: 'Gula-gula dalam gelembung terapung naik', 5: 'Masuk bulatan = tali melekat sendiri', 6: 'Ketik bantal untuk meniup!', 7: 'Ketik gelembung untuk memecahkannya' }
     }
   };
-  var G = { state: 'menu', lang: 'ms', lvl: 'mudah', level: 0, box: 0, t: 0, muted: false };
+  var G = { state: 'menu', lang: 'ms', lvl: JAWI.nilai('mudah', 'sederhana', 'sukar'), level: 0, box: 0, t: 0, muted: false };
   function tx() { return TX[G.lang]; }
 
   /* ---------- level: papan 320×480 ----------
@@ -211,7 +211,7 @@
   var S = null, fx = [], trail = [], banners = [], Q = null, qStar = null, accum = 0, cv = document.getElementById('cv'), SC = 1, OX = 0, OY = 0, DPR = 1;
   var save = { stars: LEVELS.map(function () { return 0; }), lang: 'ms', lvl: 'mudah' };
   try { var sv = JSON.parse(localStorage.getItem('potong-tali-jawi') || 'null'); if (sv && sv.stars) { for (var si = 0; si < LEVELS.length; si++) save.stars[si] = sv.stars[si] || 0; save.lang = 'ms'; save.lvl = sv.lvl === 'sedang' ? 'sedang' : 'mudah'; } } catch (e) {}
-  G.lang = save.lang; G.lvl = save.lvl;
+  G.lang = save.lang;
   function persist() { try { localStorage.setItem('potong-tali-jawi', JSON.stringify(save)); } catch (e) {} }
   function totalStars() { return save.stars.reduce(function (a, b) { return a + b; }, 0); }
   var BOX_NEED = [0, 8];
@@ -248,7 +248,7 @@
   function ri(n) { return Math.floor(Math.random() * n); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = ri(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function makeQ() {
-    return JAWI.soal(G.lvl, 3);
+    return JAWI.soal(G.lvl, JAWI.nilai(2, 3, 6));
   }
   function askQ() {
     G.state = 'soal'; Q = makeQ(); G.soal++; $('sQ').innerHTML = (Q.gambar ? '<img class="gbr" src="' + Q.gambar + '" alt="">' : '') + JAWI.tanya(Q); $('sF').textContent = ''; var box = $('sA'); box.innerHTML = '';
@@ -320,7 +320,7 @@
   function update(dt) {
     G.t += dt;
     if (G.state === 'main') {
-      accum += dt;
+      accum += dt * JAWI.nilai(0.62, 0.85, 1); // tahap Senang: gula-gula berayun lebih perlahan
       while (accum >= DT && G.state === 'main') { accum -= DT; step(S, E); if (qStar) { askQ(); break; } }
     }
     if (!S) return;

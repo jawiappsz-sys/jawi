@@ -14,13 +14,13 @@
   }
   PENTAS({
     tajuk: 'Menara Imbuhan', sub: 'Setiap perkataan yang betul menjadi satu tingkat menara.', cara: 'Pilih ejaan, kemudian jatuhkan blok tepat di tengah.', jumlah: 8, nyawa: 4, warnaPercik: ['#ffce3a', '#fff', '#ff7a45'],
-    soal: function () { return JAWI.soal('mudah', 3, { arah: 'jawi' }); },
+    soal: function () { return JAWI.soal('mudah', JAWI.nilai(3, 3, 6), { arah: 'jawi' }); },
     menu: function () { S = { susun: [{ x: 0, w: 190, t: '', c: '#59618f' }, { x: 4, w: 128, t: 'جالن', c: WARNA[0] }, { x: -5, w: 128, t: 'برجالن', c: WARNA[1] }, { x: 3, w: 128, t: 'ڤرجالنن', c: WARNA[2] }], kam: 0, at: 0 }; }, mula: function () { S = { susun: [{ x: 0, w: 200, t: '', c: '#59618f' }], kam: 0, lebar: 128, fasa: 'soal', at: 0 }; },
     soalan: function (g) { S.fasa = 'soal'; g.bawah.innerHTML = ''; g.q.opts.forEach(function (v) { var b = document.createElement('button'); b.innerHTML = JAWI.html(v); b.dataset.v = v; b.onclick = function () { pilih(g, b, v); }; g.bawah.appendChild(b); }); [].forEach.call(g.bawah.children, function (b) { var j = b.firstChild, s = 27; j.style.whiteSpace = 'nowrap'; j.style.display = 'inline-block'; while (s > 15 && j.offsetWidth > b.clientWidth - 8) j.style.fontSize = --s + 'px'; }); g.ukurAtas(); },
     tekan: jatuh, kekunci: function (g, k) { if (S.fasa === 'ayun' && (k === ' ' || k === 'Enter' || k === 'ArrowDown')) jatuh(g); if (S.fasa === 'soal') { var b = g.bawah.children[+k - 1]; if (b) b.click(); } },
     langkah: function (g, dt) {
       S.at += dt; if (S.angin > 0) S.angin -= dt; if (S.hentak > 0) S.hentak -= dt; var perlu = Math.max(0, S.susun.length * BH - (g.keadaan === 'main' ? g.had((g.dasar - g.atas) / g.u - 216, 58, 230) : 400)); S.kam += (perlu - S.kam) * Math.min(1, dt * 3);
-      if (S.fasa === 'ayun') S.blok.x = Math.sin(S.at * (1.5 + g.ke * 0.07)) * 105; if (S.fasa === 'jatuh') { S.blok.v += 1500 * dt; S.blok.y += S.blok.v * dt; if (S.kaitY + (S.blok.y + BH) * g.u >= S.puncakY) mendarat(g); }
+      if (S.fasa === 'ayun') S.blok.x = Math.sin(S.at * (1.5 + g.ke * 0.07) * JAWI.laju) * JAWI.nilai(80, 95, 105); if (S.fasa === 'jatuh') { S.blok.v += 1500 * dt; S.blok.y += S.blok.v * dt; if (S.kaitY + (S.blok.y + BH) * g.u >= S.puncakY) mendarat(g); }
     },
     lukis: function (g, c) {
       var W = g.W, H = g.H, u = g.u, main = g.keadaan === 'main', dasar = main ? g.dasar : W < 760 ? H * 0.56 : H, i, n = S.susun.length, X = main || W < 760 ? W / 2 : W * 0.72, k = Math.min(1, S.kam / 260);

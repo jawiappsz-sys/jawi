@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import { X, Volume2, ArrowLeft, ArrowRight } from "lucide-react";
 import { art, pickArt } from "./illustrations";
 import { cakap } from "./muzik";
-import { adaBunyi, sebutHuruf, senyap } from "./bunyi";
+import { adaBunyi, adaSuku, sebutHuruf, sebutSuku, senyap } from "./bunyi";
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const colours = ["#c3fa56", "#ffd84a", "#ff8ad4", "#7fe3ff", "#b88bff"];
 // Taburan bintang ketika berjaya
@@ -78,11 +78,11 @@ export function speak(text) {
   cakap(true);
   synth.speak(u);
 }
-// jawi: jika hanya huruf tunggal, guna rakaman nama huruf; suara peranti selalu tersalah sebut
+// Rakaman dahulu: suku kata atau perkataan, kemudian nama huruf. Suara peranti selalu tersalah sebut (ca, ga, ka), jadi pilihan terakhir sahaja
 export function Speak({ text, jawi }) {
-  const suara = useVoice(), huruf = adaBunyi(jawi);
-  return huruf || suara ? (
-    <button className="soft" onClick={() => (huruf ? sebutHuruf(jawi) : speak(text))}>
+  const suara = useVoice(), kata = adaSuku(text), huruf = !kata && adaBunyi(jawi);
+  return kata || huruf || suara ? (
+    <button className="soft" onClick={() => (kata ? sebutSuku(text) : huruf ? sebutHuruf(jawi) : speak(text))}>
       <Volume2 />
       Dengar
     </button>

@@ -139,7 +139,7 @@
   }
 
   /* ---------- state ---------- */
-  var state = 'menu', diff = 'mudah', time = 0;
+  var state = 'menu', diff = JAWI.nilai('mudah', 'sedang', 'sulit'), HATI = JAWI.nilai(5, 4, 3), time = 0;
   var qIndex = 0, hearts = 3, score = 0, streak = 0, bestStreak = 0, correctCount = 0;
   var cur = null, blocks = [], enemies = [], coins = [], parts = [], texts = [], splats = [], props = [];
   var shake = 0, flash = 0, flashCol = INK, hitstop = 0, celebrate = false;
@@ -182,7 +182,7 @@
     for (var e = 0; e < n; e++) {
       var ex, tries = 0;
       do { ex = ri(30, W - 70); tries++; } while (Math.abs(ex - player.x) < 120 && tries < 20);
-      enemies.push({ x: ex, y: GROUND - 22, w: 30, h: 22, dir: Math.random() < 0.5 ? -1 : 1, sp: Math.min(58, 30 + qIndex * 3 + (diff === 'sulit' ? 8 : 0)), dead: 0, t: Math.random() * 3 });
+      enemies.push({ x: ex, y: GROUND - 22, w: 30, h: 22, dir: Math.random() < 0.5 ? -1 : 1, sp: Math.min(66, 30 + qIndex * 3) * JAWI.nilai(0.5, 0.8, 1.2), dead: 0, t: Math.random() * 3 });
     }
     coins = [];
     var cx = ri(130, 350);
@@ -223,9 +223,9 @@
   function hudUpdate() {
     $('hQ').textContent = 'Soalan ' + Math.min(qIndex + 1, TOTAL) + '/' + TOTAL;
     var h = '';
-    for (var i = 0; i < 3; i++) h += '<span class="' + (i < hearts ? 'on' : 'off') + '">♥</span>';
+    for (var i = 0; i < HATI; i++) h += '<span class="' + (i < hearts ? 'on' : 'off') + '">♥</span>';
     $('hH').innerHTML = h;
-    $('hH').setAttribute('aria-label', 'Nyawa ' + hearts + ' dari 3');
+    $('hH').setAttribute('aria-label', 'Nyawa ' + hearts + ' daripada ' + HATI);
     $('hS').textContent = 'Markah ' + score;
     $('hC').textContent = 'Berturut ' + streak;
   }
@@ -233,8 +233,8 @@
   /* ---------- alur ---------- */
   function show(id) { ['menu', 'game', 'end'].forEach(function (s) { $(s).hidden = s !== id; }); }
   function startGame(d) {
-    diff = d; audioInit();
-    qIndex = 0; hearts = 3; score = 0; streak = 0; bestStreak = 0; correctCount = 0; JAWI.mula();
+    audioInit();
+    qIndex = 0; hearts = HATI; score = 0; streak = 0; bestStreak = 0; correctCount = 0; JAWI.mula();
     parts = []; texts = []; shake = 0; flash = 0; between = 0; afterBetween = null;
     player.x = 40; player.y = GROUND - player.h; player.vx = 0; player.vy = 0; player.inv = 0; player.stun = 0; player.spin = 0; player.sq = 0; player.onGround = true;
     state = 'play';
@@ -259,7 +259,7 @@
     for (var i = 0; i < 3; i++) sh += '<span class="' + (i < stars ? '' : 'off') + '">★</span>';
     $('eStars').innerHTML = sh;
     $('eStars').setAttribute('aria-label', stars + ' dari 3 bintang');
-    $('eTag').textContent = 'Tahap ' + ({mudah:'Mudah',sedang:'Sederhana',sulit:'Sukar'})[diff];
+    $('eTag').textContent = 'Tahap ' + JAWI.namaAras;
     $('eh').textContent = done ? 'Tahap selesai' : 'Nyawa habis';
     $('eMsg').innerHTML = done
       ? (acc >= 0.9 ? 'Hebat! Hampir semua jawapan awak betul.' : acc >= 0.6 ? 'Bagus! Sikit lagi sempurna.' : 'Selesai! Cuba lagi untuk markah yang lebih tinggi.')
@@ -267,12 +267,13 @@
     $('eScore').textContent = score;
     $('eOk').textContent = correctCount + '/' + TOTAL;
     $('eStreak').textContent = bestStreak;
-    $('eBest').textContent = rec ? 'Rekod baharu untuk tahap ' + ({mudah:'Mudah',sedang:'Sederhana',sulit:'Sukar'})[diff] + '!' : 'Rekod tahap ' + ({mudah:'Mudah',sedang:'Sederhana',sulit:'Sukar'})[diff] + ': ' + prev;
+    $('eBest').textContent = rec ? 'Rekod baharu untuk tahap ' + JAWI.namaAras + '!' : 'Rekod tahap ' + JAWI.namaAras + ': ' + prev;
     JAWI.tamat(Math.max(1, stars));
     sfx(done ? 'win' : 'over');
     show('end');
     refreshBest();
   }
+  JAWI.satuButang('.lv', 'data-d', diff);
   function refreshBest() {
     [['bm', 'mudah'], ['bs', 'sedang'], ['bh', 'sulit']].forEach(function (p) {
       var v = store('lompat-jawi-' + p[1]);
@@ -598,7 +599,7 @@
     /* label dunia kecil di kiri atas */
     ctx.globalAlpha = 0.75; ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.font = '500 6.5px "IBM Plex Mono", monospace';
-    ctx.fillText('SOALAN ' + Math.min(qIndex + 1, TOTAL) + '-' + TOTAL + ' · ' + ({mudah:'Mudah',sedang:'Sederhana',sulit:'Sukar'})[diff].toUpperCase(), 9, 8);
+    ctx.fillText('SOALAN ' + Math.min(qIndex + 1, TOTAL) + '-' + TOTAL + ' · ' + JAWI.namaAras.toUpperCase(), 9, 8);
     ctx.globalAlpha = 1;
     ctx.restore();
     if (flash > 0) { ctx.globalAlpha = Math.min(0.22, flash * 0.4); ctx.fillStyle = flashCol; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }

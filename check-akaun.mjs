@@ -136,7 +136,7 @@ await b.reload(); await b.waitForSelector(".topic.done"); assert((await b.innerT
 console.log("4. Kemajuan tetamu digabung, dan sama pada peranti kedua");
 
 // 5. Main game sebenar: hasil bingkai game dicatat
-await goto(b, "/bab/5/main"); await b.locator(".arkedkad").click();
+await goto(b, "/bab/5/main"); await b.locator(".arkedkad").click(); await b.locator('[data-tahap="senang"]').click();
 const f = await (await b.waitForSelector(".arkedmain iframe")).contentFrame(); await f.waitForFunction(() => window.JAWI?.bab === 5);
 for (const bintang of [2, 1]) await f.evaluate((bintang) => parent.postMessage({ sumber: "arked-jawi", jenis: "tamat", bintang, betul: 4, jumlah: 5 }, location.origin), bintang);
 await until("dua permainan dicatat", async () => (await rows("select bintang from jawiz_sejarah where owner=$1 and bab=5 and jenis='main' order by id", uid("aina"))).map((x) => x.bintang).join() === "2,1");

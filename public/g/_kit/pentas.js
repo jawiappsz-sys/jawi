@@ -40,12 +40,13 @@
   var had = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   window.PENTAS = function (K) {
+    if (K.nyawa) K.nyawa += JAWI.nilai(1, 0, 0); // tahap Senang: satu nyawa tambahan
     document.title = K.tajuk;
     var app = document.createElement('div'); app.id = 'app';
     app.innerHTML = '<canvas id="cv" aria-label="' + K.tajuk + '"></canvas>' +
       '<header id="hud" hidden><div class="hbaris"><button class="hb" id="bMenu" aria-label="Berhenti dan ke menu">' + ik('kembali') + '</button><div id="titik" role="img"></div><div id="nyawa" role="img"></div><button class="hb" id="bBunyi"></button></div><div id="tanya" aria-live="polite"></div></header>' +
       '<div id="info" role="status" hidden></div><div id="bawah"></div>' +
-      '<section id="menu"><div class="kad"><small>' + JAWI.namaBab + '</small><h1>' + K.tajuk + '</h1><p>' + K.sub + '</p><button class="utama" id="bMula">' + ik('main') + 'Main</button><p class="cara">' + K.cara + '</p></div></section>' +
+      '<section id="menu"><div class="kad"><small>' + JAWI.namaBab + ' · ' + JAWI.namaAras + '</small><h1>' + K.tajuk + '</h1><p>' + K.sub + '</p><button class="utama" id="bMula">' + ik('main') + 'Main</button><p class="cara">' + K.cara + '</p></div></section>' +
       '<section id="tamat" hidden><div class="kad"><div id="tRimau"></div><h2 id="tTajuk"></h2><div id="tBintang"></div><p id="tKata"></p><div id="tUlang"></div><div class="butang"><button class="utama" id="bLagi">' + ik('ulang') + 'Main lagi</button><button id="bMenu2">Menu</button></div></div></section>';
     document.body.appendChild(app);
     var cv = $('#cv'), c = cv.getContext('2d');

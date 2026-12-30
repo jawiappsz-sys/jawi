@@ -9,17 +9,17 @@
   function pilih(g, alif) {
     if (g.kunci || g.keadaan !== 'main') return; g.kunci = true; var ok = alif === g.q.alif;
     [].forEach.call(g.bawah.children, function (b, i) { b.className = (i === 1) === g.q.alif ? 'ya' : 'tidak'; });
-    if (ok) { S.tuju -= 0.27; g.betul(g.W * 0.3, S.y - 90 * g.u, 'Tarik!'); g.info(JAWI.html(g.q.jawi) + '<small>' + g.q.terang + '</small>', 1500); } else { S.tuju += 0.2; g.salah(g.W * 0.7, S.y - 80 * g.u); }
+    if (ok) { S.tuju -= 0.27; g.betul(g.W * 0.3, S.y - 90 * g.u, 'Tarik!'); g.info(JAWI.html(g.q.jawi) + '<small>' + g.q.terang + '</small>', 1500); } else { S.tuju += JAWI.nilai(0.12, 0.17, 0.22); g.salah(g.W * 0.7, S.y - 80 * g.u); }
     S.sentak = 0.7; g.desir(0.25, { f: 500, kuat: 0.16 }); g.nanti(ok ? 1.5 : 2.6, function () { if (S.tuju >= 0.95) g.tamat(false); else if (S.tuju <= -0.95) g.tamat(true); else g.lanjut(); });
   }
   PENTAS({
     tajuk: 'Tarik Tali Jawi', sub: 'Pilih ejaan yang betul. Pasukan Rimau akan menarik!', cara: 'Awas, Si Comot juga menarik tali perlahan-lahan.', jumlah: 10, tanyaSendiri: true, pesan: true, warnaPercik: ['#ffe27a', '#fff', '#1d5fa8'],
-    soal: function () { if (!giliran.length) giliran = JAWI.acak(kata); var k = giliran.shift(); return Object.assign({ how: k.rumi + ' = ' + k.jawi }, k); },
+    soal: function () { if (!giliran.length) giliran = JAWI.acak(JAWI.ikutAras(kata, 10)); var k = giliran.shift(); return Object.assign({ how: k.rumi + ' = ' + k.jawi }, k); },
     menu: function () { S = { p: 0, tuju: 0 }; }, mula: function () { giliran = []; S = { p: 0, tuju: 0, sentak: 0 }; },
     soalan: function (g) {
       g.tanya('Eja <b>' + g.q.rumi + '</b>'); g.bawah.innerHTML = ''; [false, true].forEach(function (a) { var b = document.createElement('button'); b.innerHTML = JAWI.html(a === g.q.alif ? g.q.jawi : g.q.silap) + (a ? 'Ada alif di hujung' : 'Tanpa alif di hujung'); b.onclick = function () { pilih(g, a); }; g.bawah.appendChild(b); }); g.ukurAtas();
     },
-    langkah: function (g, dt) { S.p += (S.tuju - S.p) * Math.min(1, dt * 3.2); if (S.sentak > 0) S.sentak -= dt; if (g.keadaan === 'main' && !g.kunci) { S.tuju += dt * 0.016; if (S.tuju >= 1) { g.kunci = true; g.tamat(false); } } },
+    langkah: function (g, dt) { S.p += (S.tuju - S.p) * Math.min(1, dt * 3.2); if (S.sentak > 0) S.sentak -= dt; if (g.keadaan === 'main' && !g.kunci) { S.tuju += dt * JAWI.nilai(0.006, 0.011, 0.018); if (S.tuju >= 1) { g.kunci = true; g.tamat(false); } } },
     lukis: function (g, c) {
       var W = g.W, H = g.H, main = g.keadaan === 'main', dasar = main ? g.dasar : W < 760 ? H * 0.54 : H * 0.92, u = Math.min(W >= 760 ? 1.5 : g.u, W / 390 * 0.94, (dasar - g.atas) / 262), X = !main && W >= 760 ? W * 0.7 : W / 2, y = S.y = g.atas + (dasar - g.atas) * 0.72, i;
       c.fillStyle = '#a9dff0'; c.fillRect(0, 0, W, H); c.fillStyle = '#c9ecf6'; for (i = 0; i < 12; i++) { c.beginPath(); c.moveTo(W / 2, y - 60 * u); c.arc(W / 2, y - 60 * u, W + H, i * 0.5236 + g.t * 0.03, i * 0.5236 + 0.2618 + g.t * 0.03); c.fill(); }

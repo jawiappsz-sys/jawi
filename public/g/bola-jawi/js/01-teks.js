@@ -12,7 +12,7 @@ HB.TEKS = {
     lv1: 'Mudah', lv1d: 'Huruf dan suku kata',
     lv2: 'Sederhana', lv2d: 'Perkataan harian',
     lv3: 'Mencabar', lv3d: 'Perkataan panjang dan hukum ejaan',
-    menuNote: 'Pilih tahap untuk mula dari Trek 1.',
+    menuNote: 'Ketik Main untuk mula dari Trek 1.',
     track: 'Trek', locked: 'Berkunci', best: 'Terbaik',
     tr: [
       { n: 'Taman Biji', f: 'Trek latihan. Laluan lebar, sedikit lantunan. Rasa bagaimana bola bergolek dan berhenti.', g: 'Golek ke bendera penamat dan jawab 2 soalan.' },
@@ -35,7 +35,7 @@ HB.TEKS = {
     winMsg: function (s) { return s === 3 ? 'Hebat! Hampir semua soalan betul pada percubaan pertama.' : s === 2 ? 'Bagus! Cuba lagi untuk 3 bintang: jawab betul pada percubaan pertama.' : 'Syabas kerana tamat! Main lagi dan baca soalan dengan teliti.'; },
     loseTag: 'Nyawa habis', loseH: 'Bola terjatuh terlalu kerap',
     loseMsg: 'Golek perlahan di tepi trek dan brek awal di lantai ais. Anda boleh cuba lagi dari trek ini.',
-    again: 'Main lagi', retry: 'Cuba lagi trek ini', menu: 'Tukar tahap',
+    again: 'Main lagi', retry: 'Cuba lagi trek ini', menu: 'Menu',
     bestOf: function (p) { return 'Markah terbaik tahap ini: ' + p; },
     lvName: { mudah: 'Mudah', sederhana: 'Sederhana', mencabar: 'Mencabar' },
         clear: 'Trek selesai!'

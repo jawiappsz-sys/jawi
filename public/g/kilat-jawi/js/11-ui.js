@@ -25,8 +25,7 @@ export function renderMenu(misi) {
     '<div><div class="lbl"><span class="ttl">' + T.hero + '</span></div>' +
     '<button class="herobaris" data-uji="buka-hero" id="mHero" style="width:100%;text-align:left">' +
     '<span class="sw" style="background:' + H.col + '">' + clawdMini(H.col, 30) + '</span><span class="tx"><b>' + H.nama[ib()] + '</b><span>' + H.pasif[ib()] + '</span></span>' + ic('next', 18) + '</button></div>' +
-    '<div><div class="lbl"><span class="ttl">' + T.tingkat + '</span></div><div class="seg" id="mTingkat">' +
-    ['mudah', 'sedang', 'sulit'].map((k) => '<button data-k="' + k + '" data-uji="tingkat-' + k + '" aria-pressed="' + (D.tingkat === k) + '">' + T[k] + '<small>' + T[k + 'T'] + '</small></button>').join('') + '</div></div>' +
+    '<p class="chip" id="mTingkat">' + T.tingkat + ' <b>' + window.JAWI.namaAras + '</b></p>' +
     '<div><div class="lbl"><span class="ttl">' + T.grafik + '</span></div><div class="seg" id="mGrafik"><button data-k="tinggi" aria-pressed="' + (D.grafik === 'tinggi') + '">' + T.tinggi + '</button><button data-k="ringan" aria-pressed="' + (D.grafik === 'ringan') + '">' + T.ringan + '</button></div></div>' +
     '<button class="gbtn" id="mMain" data-uji="main">' + ic('play', 18) + T.main + '</button>' +
     '<div class="statbaris"><span class="chip">' + ic('trophy', 15) + T.rekor + ' <b>' + D.rekor + '</b></span><span class="chip">' + ic('star', 15) + T.koin + ' <b>' + D.koin + '</b></span>' +
@@ -36,7 +35,6 @@ export function renderMenu(misi) {
     '<div class="tautan"><a class="bbtn" href="referensi/" data-uji="referensi">' + ic('book', 16) + T.referensi + '</a></div>';
   $('mMain').onclick = () => aksi.main();
   $('mHero').onclick = () => bukaHero();
-  $('mTingkat').onclick = (e) => { const b = e.target.closest('button'); if (b) { D.tingkat = b.dataset.k; aksi.simpan(); renderMenu(misi); } };
   $('mGrafik').onclick = (e) => { const b = e.target.closest('button'); if (b) { D.grafik = b.dataset.k; aksi.simpan(); aksi.grafik(); renderMenu(misi); } };
   $('mSuara').onclick = () => { D.suara = !D.suara; aksi.simpan(); aksi.suara(); renderMenu(misi); };
 }

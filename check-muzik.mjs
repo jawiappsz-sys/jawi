@@ -31,6 +31,7 @@ const sebelumSentuh = async (c, p, alamat) => {
   await c.addInitScript(() => { if (self !== top) return; window.__catat = []; const t = setInterval(() => { if (navigator.userActivation.hasBeenActive) return clearInterval(t); if (window.JAWIZ_MUZIK) __catat.push(JAWIZ_MUZIK.keadaan()); }, 50); });
   await p.goto(base + alamat); await new Promise((r) => setTimeout(r, 2500)); const x = await p.evaluate(() => __catat); assert(x.length > 10, "catatan " + x.length); assert(x.at(-1).slug, "lagu sedia menunggu"); return x.some((y) => y.bunyi);
 };
+const senang = (p) => p.locator('[data-tahap="senang"]').click();
 const pilih = process.argv[2]; let ok = 0; const lulus = (s) => { ok++; console.log("LULUS", s); };
 const SEMUA = {
   async game() {
@@ -100,8 +101,9 @@ const SEMUA = {
   async sebutan() { // butang Dengar: muzik mengalah kepada suara
     const { c, p } = await buka(); await c.addInitScript(() => { const v = { lang: "ms-MY", name: "Ujian" }; Object.defineProperty(speechSynthesis, "getVoices", { value: () => [v] }); window.SpeechSynthesisUtterance = function (t) { this.text = t; }; Object.defineProperty(speechSynthesis, "speak", { value: (u) => { window.__u = u; } }); });
     // huruf tunggal (Bab 1): rakaman nama huruf dalam aplikasi, bukan suara peranti
-    await p.goto(base + "/bab/1/main/cari-planet"); await p.locator(".panel h2").click(); await bunyi(p, "cari-planet"); await p.getByRole("button", { name: "Dengar" }).click(); await p.waitForFunction(() => window.JAWIZ_SEBUT === 1 && JAWIZ_MUZIK.keadaan().kuat < 0.2); assert.equal(await p.evaluate(() => typeof __u), "undefined"); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat > 0.25);
-    await p.goto(base + "/bab/7/main/cari-planet"); await p.locator(".panel h2").click(); await bunyi(p, "cari-planet"); await p.getByRole("button", { name: "Dengar" }).click(); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat < 0.13); await p.evaluate(() => __u.onend()); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat > 0.25); await c.close(); lulus("muzik perlahan semasa perkataan disebut");
+    await p.goto(base + "/bab/1/main/cari-planet"); await senang(p); await p.locator(".panel h2").click(); await bunyi(p, "cari-planet"); await p.getByRole("button", { name: "Dengar" }).click(); await p.waitForFunction(() => window.JAWIZ_SEBUT === 1 && JAWIZ_MUZIK.keadaan().kuat < 0.2); assert.equal(await p.evaluate(() => typeof __u), "undefined"); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat > 0.25);
+    // suku kata dan perkataan: rakaman JawiZ juga, bukan suara peranti
+    await p.goto(base + "/bab/7/main/cari-planet"); await senang(p); await p.locator(".panel h2").click(); await bunyi(p, "cari-planet"); await p.getByRole("button", { name: "Dengar" }).click(); await p.waitForFunction(() => window.JAWIZ_SEBUT === 1 && JAWIZ_MUZIK.keadaan().kuat < 0.2); assert.equal(await p.evaluate(() => typeof __u), "undefined"); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat > 0.25); await c.close(); lulus("muzik perlahan semasa perkataan disebut");
   },
   async lebarbelajar() {
     await Promise.all([[320, 568], [360, 740], [375, 667], [390, 844], [430, 932], [768, 1024], [1280, 800], [844, 390]].map(async ([w, h]) => { const { c, p } = await buka(w, h);
@@ -123,14 +125,14 @@ const SEMUA = {
     assert.equal(ralat.length, 0, ralat.join()); await c.close(); lulus("suis hidup/mati, ingatan, bisu, keluar masuk pantas");
   },
   async sentuhan() { // pautan terus: tiada sentuhan lagi, mula apabila game disentuh
-    const { c, p } = await buka(); const awal = await sebelumSentuh(c, p, "/bab/5/main/hujan-jawi"); assert.equal(awal, false); const f = await (await p.waitForSelector(".arkedmain iframe")).contentFrame(); await f.waitForSelector("#bMula"); await f.locator("#bMula").click(); await bunyi(p, "hujan-jawi");
+    const { c, p } = await buka(); const awal = await sebelumSentuh(c, p, "/bab/5/main/hujan-jawi"); assert.equal(awal, false); await senang(p); const f = await (await p.waitForSelector(".arkedmain iframe")).contentFrame(); await f.waitForSelector("#bMula"); await f.locator("#bMula").click(); await bunyi(p, "hujan-jawi");
     const penuh = (await k(p)).kuat; await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat > 0.4); await f.evaluate(async () => { const g = __game; for (let i = 0; i < 400 && !(window.__arked || []).some((m) => m.jenis === "tamat"); i++) { g.jawabUji(true); g.langkah(0.4); await new Promise((r) => setTimeout(r, 5)); } });
     await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat < 0.2); await f.locator("#bLagi").click(); await p.waitForFunction(() => JAWIZ_MUZIK.keadaan().kuat > 0.38); await c.close(); lulus("sentuhan pertama dalam game membuka muzik (sebelum itu " + awal + "), perlahan di skrin keputusan, naik semula");
   },
   async lama() { // muzik sintesis asal tidak bertindih; masih ada jika game dibuka sendirian
     const { c, p } = await buka(); const MULA = { "lastik-jawi": "document.querySelector('#menu button:not([disabled])')", "pengembaraan-jawi": "document.querySelector('[data-d]')", "bola-jawi": "document.querySelector('[data-d]')", "labirin-jawi": "document.querySelector('[data-lv]')" };
-    for (const s of ["kilat-jawi", "turbo-jawi", "pinball-jawi"]) { const i = arked.findIndex((a) => a[0] === s); await p.goto(base + "/bab/" + (i + 1) + "/main/" + s); const f = await (await p.waitForSelector(".arkedmain iframe")).contentFrame(); await f.waitForFunction(() => window.__game && document.readyState === "complete"); await f.locator("body").click({ position: { x: 5, y: 5 } }); await p.waitForTimeout(1200); const n = await f.evaluate(() => __osc); await p.waitForTimeout(1500); assert((await f.evaluate(() => __osc)) - n < 6, s + " masih memainkan muzik lama"); }
-    for (const s of Object.keys(MULA)) { const i = arked.findIndex((a) => a[0] === s); await p.goto(base + "/bab/" + (i + 1) + "/main/" + s); const f = await (await p.waitForSelector(".arkedmain iframe")).contentFrame(); await f.waitForLoadState(); assert.equal(await f.evaluate(() => JAWI.muzikLuar), true); }
+    for (const s of ["kilat-jawi", "turbo-jawi", "pinball-jawi"]) { const i = arked.findIndex((a) => a[0] === s); await p.goto(base + "/bab/" + (i + 1) + "/main/" + s); await senang(p); const f = await (await p.waitForSelector(".arkedmain iframe")).contentFrame(); await f.waitForFunction(() => window.__game && document.readyState === "complete"); await f.locator("body").click({ position: { x: 5, y: 5 } }); await p.waitForTimeout(1200); const n = await f.evaluate(() => __osc); await p.waitForTimeout(1500); assert((await f.evaluate(() => __osc)) - n < 6, s + " masih memainkan muzik lama"); }
+    for (const s of Object.keys(MULA)) { const i = arked.findIndex((a) => a[0] === s); await p.goto(base + "/bab/" + (i + 1) + "/main/" + s); await senang(p); const f = await (await p.waitForSelector(".arkedmain iframe")).contentFrame(); await f.waitForLoadState(); assert.equal(await f.evaluate(() => JAWI.muzikLuar), true); }
     await p.goto(base + "/g/hujan-jawi/?bab=5"); assert.equal(await p.evaluate(() => JAWI.muzikLuar), false); await c.close(); lulus("muzik sintesis lama tidak bertindih");
   },
   async irama() {

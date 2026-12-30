@@ -28,7 +28,7 @@
     kekunci: function (g, k) { var l = { ArrowLeft: 0, ArrowDown: 1, ArrowUp: 1, ArrowRight: 2, 1: 0, 2: 1, 3: 2 }[k]; if (l != null) ketik(g, l); },
     langkah: function (g, dt) {
       S.tekan = S.tekan.map(function (t) { return Math.max(0, t - dt); }); if (S.lampu > 0) S.lampu -= dt; var k = Math.floor(detik(g) / 0.42); if (k !== S.ketuk) { S.ketuk = k; if (lagu() == null) dentum(g, k); }
-      if (g.keadaan !== 'main') return; var v = (g.H - g.atas) / (4.3 - Math.min(1.3, g.ke * 0.12)) * (S.rehat ? 1.25 : 1); S.not.forEach(function (n) { if (n.kena) { n.kena -= dt; } else if (!n.mati) n.y += v * dt; });
+      if (g.keadaan !== 'main') return; var v = JAWI.laju * (g.H - g.atas) / (4.3 - Math.min(1.3, g.ke * 0.12)) * (S.rehat ? 1.25 : 1); S.not.forEach(function (n) { if (n.kena) { n.kena -= dt; } else if (!n.mati) n.y += v * dt; });
       if (g.kunci) return; var y = garis(g); if (S.rehat) { S.not.forEach(function (n) { if (n.y > y + 90 * g.u) n.mati = true; }); if (S.not.every(function (n) { return n.mati; })) { S.rehat = false; g.lanjut(); } }
       else if (S.not.length && S.not[0].y > y + 70 * g.u && !S.not[0].mati) { S.not.forEach(function (n) { n.mati = true; }); g.kunci = true; g.salah(g.W / 2, y); g.nanti(1.7, function () { hiasan(g); }); }
     },

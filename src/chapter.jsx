@@ -15,6 +15,7 @@ import {
 import { Story, Montage } from "./montaj";
 import { art, pickArt, scene } from "./illustrations";
 import { Trace, tone } from "./play";
+import { SuisTahap, tahapAkhir } from "./tahap";
 import { Zoom, Meter, confetti } from "./effects";
 import { pesan } from "./jaga";
 import { GameUtama } from "./arked.jsx";
@@ -241,13 +242,15 @@ function Games({ c, go, data }) {
 function Tracing({ c, finishTrace }) {
   const pairs = c.id === 1 ? c.sections[0].examples : c.pairs,
     [selected, choose] = useState(0),
-    [r, j] = pairs[selected];
+    [r, j] = pairs[selected],
+    [tahap, tukar] = useState(() => Math.max(0, tahapAkhir("tekap")));
   return (
     <section className="panel center">
+      <SuisTahap game="tekap" tahap={tahap} tukar={tukar} />
       {pickArt(r) && <img className="gamePic" src={art(pickArt(r))} alt="" />}
       <h2>{r}</h2>
       <p>Ikut tulisan pudar dengan jari, dari kanan ke kiri.</p>
-      <Trace key={selected} word={j} done={() => finishTrace(c.id)} />
+      <Trace key={selected + "-" + tahap} word={j} tahap={tahap} done={() => finishTrace(c.id)} />
       <div className="line pager">
         <button
           className="round"

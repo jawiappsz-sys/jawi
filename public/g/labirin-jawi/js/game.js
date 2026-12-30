@@ -135,7 +135,9 @@
   var voices = [];
   function loadVoices() { try { voices = speechSynthesis.getVoices().filter(function (v) { return /^(ms|id)/i.test(v.lang); }); } catch (e) {} }
   try { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
-  function speak(w) {
+  /* rakaman JawiZ dahulu; suara peranti hanya jika tiada rakaman */
+  function speak(w) { if (!muted) JAWI.sebut(w, function () { suaraPeranti(w); }); }
+  function suaraPeranti(w) {
     if (muted || !voices.length || w.length < 2) return;
     try {
       speechSynthesis.cancel();
@@ -321,7 +323,7 @@
   function kad(q, n) { return q.gambar ? '<img class="gbr" src="' + q.gambar + '" alt="">' : n || ''; }
   /* tiga peti soalan bacaan, kemudian satu ejaan Jawi di pintu keluar */
   function mkQuestions(ri, lv) {
-    var had = lv === 'sukar' ? 5 : 4, qs = [];
+    var had = JAWI.nilai(3, 4, 5), qs = [];
     for (var i = 0; i < 3; i++) { var q = JAWI.soal(lv, lv === 'sukar' ? 4 : 3); q.type = 'pilih'; qs.push(q); }
     var e = JAWI.soal(lv, 3, { arah: 'jawi', saring: function (k) { return EJA.test(k.jawi) && k.jawi.length >= 3 && k.jawi.length <= had; } });
     var tambah = lv === 'sukar' ? shuffle('بتنرسدکݢچڠ'.split('').filter(function (x) { return e.jawi.indexOf(x) < 0; })).slice(0, 2) : [];
@@ -329,6 +331,8 @@
     return qs;
   }
 
+  var HATI = JAWI.nilai(5, 4, 3);
+  JAWI.satuButang('.lv', 'data-lv', JAWI.nilai('mudah', 'mudah', 'sukar'));
   function newGame(lv) {
     G = { lv: lv, room: 0, score: 0, first: 0, asked: 0, hits: 0, dict: [], state: 'intro', power: 0 };
     var start = +(QS.get('bilik') || 1) - 1; if (start > 0 && start < ROOMS.length) G.room = start;
@@ -336,11 +340,11 @@
   }
   function loadRoom() {
     var m = parseRoom(G.room);
-    G.m = m; G.hearts = 3; G.keys = 0; G.qs = mkQuestions(G.room, G.lv); G.escaped = false; G.escT = 0; G.power = 0; G.lampT = 0;
+    G.m = m; G.hearts = HATI; G.keys = 0; G.qs = mkQuestions(G.room, G.lv); G.escaped = false; G.escT = 0; G.power = 0; G.lampT = 0;
     JAWI.mula(); G.roomFirst = 0; G.roomHits = 0; G.modeT = 0; G.inv = 0;
     G.dotsLeft = Object.keys(m.dots).length;
-    var nG = G.lv === 'sukar' ? 3 : 2;
-    var sp = (G.lv === 'sukar' ? 3.9 + G.room * 0.2 : 3.0 + G.room * 0.15);
+    var nG = JAWI.nilai(1, 2, 3);
+    var sp = JAWI.nilai(1.8 + G.room * 0.08, 2.8 + G.room * 0.15, 3.9 + G.room * 0.2);
     G.p = { r: m.start.r, c: m.start.c, d: null, want: null, prog: 0, sp: 4.7, face: 0, look: '', t: 0, mood: '', moodT: 0 };
     G.gh = m.gs.slice(0, nG).map(function (s, i) { return { i: i, r: s.r, c: s.c, sr: s.r, sc: s.c, d: null, prog: 0, sp: sp, state: 'chase', wait: 1.6 + i * 2.6, frozen: 0, dx: 0, dy: 1 }; });
     mazeCache = buildMaze(G.room);
@@ -444,7 +448,7 @@
       else if (g.i === 1 && p.d) { tr = p.r + DIRS[p.d][1] * 3; tc = p.c + DIRS[p.d][0] * 3; }
       else if (g.i === 2 && Math.hypot(g.r - p.r, g.c - p.c) < 5) { tr = ROWS; tc = 0; }
       else { tr = p.r; tc = p.c; }
-      if (Math.random() < (G.lv === 'sukar' ? 0.08 : 0.22)) { g.d = opts[Math.floor(Math.random() * opts.length)]; setGD(g); return; }
+      if (Math.random() < JAWI.nilai(0.4, 0.22, 0.08)) { g.d = opts[Math.floor(Math.random() * opts.length)]; setGD(g); return; }
     }
     var bestD = opts[0], bd = 1e9;
     opts.forEach(function (d) { var nr = g.r + DIRS[d][1], nc = g.c + DIRS[d][0], dd = (nr - tr) * (nr - tr) + (nc - tc) * (nc - tc); if (dd < bd) { bd = dd; bestD = d; } });
@@ -455,7 +459,7 @@
   function arrive() {
     var p = G.p, m = G.m, k = p.r + ',' + p.c, px = (p.c + 0.5) * T, py = (p.r + 0.5) * T;
     if (m.dots[k]) { delete m.dots[k]; G.dotsLeft--; addScore(10); sfx('chomp'); burst(px, py, 4, 'dot'); if (!G.dotsLeft) { addScore(500); floatText(px, py - 20, 'Semua titik! +500', GOLD); sfx('win'); } }
-    if (m.pens[k]) { delete m.pens[k]; addScore(50); G.power = G.lv === 'sukar' ? 6 : 8; G.combo = 0; sfx('power'); burst(px, py, 14, 'star'); G.gh.forEach(function (g) { if (g.state === 'chase') { g.state = 'scared'; if (g.d && g.prog > 0) reverse(g); } }); floatText(px, py - 22, 'Pemadam!', PINK); p.mood = 'happy'; p.moodT = 0.8; }
+    if (m.pens[k]) { delete m.pens[k]; addScore(50); G.power = JAWI.nilai(11, 8, 6); G.combo = 0; sfx('power'); burst(px, py, 14, 'star'); G.gh.forEach(function (g) { if (g.state === 'chase') { g.state = 'scared'; if (g.d && g.prog > 0) reverse(g); } }); floatText(px, py - 22, 'Pemadam!', PINK); p.mood = 'happy'; p.moodT = 0.8; }
     m.chests.forEach(function (c) { if (!c.open && c.r === p.r && c.c === p.c) openChest(c); });
     if (m.exit.open && p.r === m.exit.r && p.c === m.exit.c && !G.escaped) openSpell();
     hud();
@@ -818,7 +822,7 @@
   function hud() {
     if (!G) return;
     document.getElementById('hRoom').textContent = 'Bilik ' + (G.room + 1) + ' · ' + ROOMS[G.room].nama;
-    document.getElementById('hHearts').innerHTML = [0, 1, 2].map(function (i) { return '<span class="' + (i < G.hearts ? 'on' : 'off') + '">♥</span>'; }).join('');
+    document.getElementById('hHearts').innerHTML = Array.from({ length: HATI }, function (_, i) { return i; }).map(function (i) { return '<span class="' + (i < G.hearts ? 'on' : 'off') + '">♥</span>'; }).join('');
     document.getElementById('hKeys').innerHTML = [1, 2, 3].map(function (i) { return KEYSVG.replace('kX', 'k' + i + (G.keys >= i ? ' on' : '')); }).join('');
     document.getElementById('hScore').textContent = G.score;
   }
@@ -850,7 +854,7 @@
   var bMute = document.getElementById('bMute');
   function muteLabel() { bMute.textContent = muted ? 'Bunyi: mati' : 'Bunyi: hidup'; }
   muteLabel();
-  bMute.onclick = function () { muted = !muted; try { localStorage.setItem('labirin-jawi-mute', muted ? '1' : '0'); } catch (e) {} muteLabel(); if (muted) { musicStop(); try { speechSynthesis.cancel(); } catch (e) {} } else { audioInit(); if (G && G.state === 'main') musicStart(); } };
+  bMute.onclick = function () { muted = !muted; try { localStorage.setItem('labirin-jawi-mute', muted ? '1' : '0'); } catch (e) {} muteLabel(); if (muted) { musicStop(); JAWI.diam(); try { speechSynthesis.cancel(); } catch (e) {} } else { audioInit(); if (G && G.state === 'main') musicStart(); } };
   document.querySelectorAll('[data-lv]').forEach(function (b) {
     b.onclick = function () { audioInit(); document.getElementById('menu').hidden = true; document.getElementById('end').hidden = true; document.getElementById('game').hidden = false; newGame(b.getAttribute('data-lv')); window.scrollTo({ top: 0 }); };
   });

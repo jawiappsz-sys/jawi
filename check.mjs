@@ -159,12 +159,13 @@ if (part === "main") {
   await quiz(book[0]); await p.getByText("Pelekat baharu!").waitFor(); await p.getByText("Lihat bab").click(); await at(B1);
   await goto("/bab/3/kuiz"); await p.waitForSelector(".option"); await quiz(book[2], 1); await p.getByText("Semak semula 1 soalan").waitFor(); assert.equal(await p.locator(".bigstars .on").count(), 2);
   await p.getByText("Cuba kuiz sekali lagi").click(); await p.getByText("Soalan 1 / 6").waitFor(); await quiz(book[2], 0, true);
+  const tahap = (x) => click('[data-tahap="' + x + '"]');
   // padan bermula dengan kad Jawi
-  await goto("/bab/2/main/padan-bintang"); await p.waitForSelector(".matches");
+  await goto("/bab/2/main/padan-bintang"); await tahap("pertengahan"); await p.waitForSelector(".matches");
   for (let i = 0; i < 5; i++) { const left = p.locator(".matches button:nth-child(odd)").nth(i), v = await left.textContent(), jawi = book[1].pairs.find((a) => a[0] === v)[1], right = p.locator(".matches").getByText(jawi, { exact: true }); if (i % 2) { await right.click(); await left.click(); } else { await left.click(); await right.click(); } }
   await p.waitForSelector(".win");
   // susun: satu silap, kemudian betul
-  await goto("/bab/5/main/susun-huruf"); await p.waitForSelector(".tiles");
+  await goto("/bab/5/main/susun-huruf"); await tahap("pertengahan"); await p.waitForSelector(".tiles");
   const spell = async (w) => { for (const x of w) await p.locator(".tiles").getByText(x, { exact: true }).and(p.locator(":enabled")).first().click(); await click(".panel .primary"); };
   for (let i = 0; i < 5; i++) {
     const h = await p.textContent(".panel h2"), w = book[4].pairs.find((a) => h.includes("“" + a[0] + "”"))[1];
@@ -172,11 +173,11 @@ if (part === "main") {
     await click(".feedback .primary");
   }
   await p.waitForSelector(".win");
-  await goto("/bab/6/main/cari-planet"); await p.waitForSelector(".sky");
+  await goto("/bab/6/main/cari-planet"); await tahap("pertengahan"); await p.waitForSelector(".sky"); assert.equal(await p.locator(".sky button").count(), 4);
   for (let i = 0; i < 5; i++) { const h = await p.textContent(".hunt h2"), w = book[5].pairs.find((a) => h.includes("“" + a[0] + "”"))[1]; await p.locator(".sky").getByText(w, { exact: true }).click(); await click(".feedback .primary"); }
   await p.waitForSelector(".win");
   // tekap: kosong, separuh, penuh
-  await goto("/bab/9/main/tekap-jawi"); await p.waitForSelector(".paper"); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
+  await goto("/bab/9/main/tekap-jawi"); await tahap("pertengahan"); await p.waitForSelector(".paper"); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
   await click(".panel .primary"); await p.getByText("Tulis dahulu").waitFor();
   let box = await p.locator(".paper").boundingBox();
   await p.mouse.move(box.x + 30, box.y + 30); await p.mouse.down(); await p.mouse.move(box.x + 60, box.y + 34); await p.mouse.up(); await click(".panel .primary"); await p.getByText("belum ditekap").waitFor(); await click(".panel .soft");
@@ -203,7 +204,7 @@ if (part.startsWith("game-")) {
   assert.equal(await p.locator(".arkedkad h3").allInnerTexts().then((a) => a.join("|")), book.map((b) => b.title).join("|"));
   const semua = new Set(), k = +part.split("-")[1];
   for (let i = k * 8; i < Math.min(22, k * 8 + 8); i++) {
-    const id = i + 1; await p.locator(".arkedkad").nth(i).click(); const src = await p.locator(".arkedmain iframe").getAttribute("src"), slug = src.split("/")[2]; assert(src.endsWith("?bab=" + id)); assert(!semua.has(slug)); semua.add(slug);
+    const id = i + 1; await p.locator(".arkedkad").nth(i).click(); await check(); assert.equal(await p.locator(".tahap button").allInnerTexts().then((a) => a.map((x) => x.trim().split("\n")[0]).join()), "Senang,Pertengahan,Susah"); const aras = ["senang", "pertengahan", "susah"][i % 3]; await click('[data-tahap="' + aras + '"]'); const src = await p.locator(".arkedmain iframe").getAttribute("src"), slug = src.split("/")[2]; assert(src.endsWith("?bab=" + id + "&aras=" + aras)); assert(!semua.has(slug)); semua.add(slug);
     const f = await (await p.waitForSelector(".arkedmain iframe")).contentFrame(); await f.waitForFunction((n) => window.JAWI?.bab === n && document.readyState === "complete", id, { timeout: 20000 });
     await p.evaluate(() => postMessage({ sumber: "arked-jawi", jenis: "tamat", bintang: 3, betul: 9, jumlah: 9 }, "*"));
     await f.evaluate(() => parent.postMessage({ sumber: "arked-jawi", jenis: "tamat", bintang: 2, betul: 4, jumlah: 5 }, location.origin));

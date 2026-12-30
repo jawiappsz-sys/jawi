@@ -3,21 +3,21 @@
   'use strict';
   var NAMA = { 'أ': 'hamzah di atas alif', 'ء': 'hamzah setara', 'إ': 'hamzah di bawah alif', 'ؤ': 'hamzah di atas wau', 'ئ': 'hamzah di atas rumah ya' }, S = {}, giliran = [];
   var kata = JAWI.semua.filter(function (k) { return k.bab === 16 && /[أءإؤئ]/.test(k.jawi); });
-  function gate(g) { S.pintu = { x: g.W + 90 * g.u, henti: Math.max(1.1, 2.4 - g.ke * 0.13), o: g.q.opts.slice() }; }
+  function gate(g) { S.pintu = { x: g.W + 90 * g.u, henti: Math.max(1.1, 2.4 - g.ke * 0.13) / JAWI.nilai(0.45, 0.75, 1), o: g.q.opts.slice() }; }
   function lorong(g, i) { var a = g.atas + 16 * g.u, b = g.H - 50 * g.u; return a + (b - a) * (i + 0.5) / 3; }
   function lalu(g, i) {
     var p = S.pintu; p.lepas = i; g.kunci = true; if (p.o[i] === g.q.ans) { g.betul(S.x, S.y, 'Betul!'); S.pusing = 0.7; g.info(JAWI.html(g.q.jawi) + '<small>' + g.q.terang + '</small>', 1800); } else g.salah(S.x, S.y); g.nanti(1.5, function () { S.tunggu = true; });
   }
   PENTAS({
     tajuk: 'Terbang Hamzah', sub: 'Terbang masuk ke gelung yang hamzahnya betul.', cara: 'Tekan skrin untuk naik, lepaskan untuk turun.', jumlah: 8, nyawa: 4, tanyaSendiri: true, warnaPercik: ['#f05a4a', '#ffc94d', '#4c8fc0', '#fff'],
-    soal: function () { if (!giliran.length) giliran = JAWI.acak(kata); var k = giliran.shift(), h = k.jawi.match(/[أءإؤئ]/)[0], lain = JAWI.acak(['أ', 'ء', 'إ', 'ؤ'].filter(function (x) { return x !== h; })).slice(0, 2); return { rumi: k.rumi, jawi: k.jawi, ans: k.jawi, opts: JAWI.acak([k.jawi].concat(lain.map(function (x) { return k.jawi.replace(h, x); }))), how: k.rumi + ' = ' + k.jawi, terang: 'Ini ' + NAMA[h] }; },
+    soal: function () { if (!giliran.length) giliran = JAWI.acak(JAWI.ikutAras(kata, 8)); var k = giliran.shift(), h = k.jawi.match(/[أءإؤئ]/)[0], lain = JAWI.acak(['أ', 'ء', 'إ', 'ؤ'].filter(function (x) { return x !== h; })).slice(0, 2); return { rumi: k.rumi, jawi: k.jawi, ans: k.jawi, opts: JAWI.acak([k.jawi].concat(lain.map(function (x) { return k.jawi.replace(h, x); }))), how: k.rumi + ' = ' + k.jawi, terang: 'Ini ' + NAMA[h] }; },
     menu: function (g) { S = { y: g.H * 0.3, v: 0 }; }, mula: function (g) { giliran = []; S = { y: g.H * 0.45, v: 0, naik: false }; },
     soalan: function (g) { g.tanya('Eja <b>' + g.q.rumi + '</b>'); S.tunggu = false; gate(g); },
     tekan: function () { S.naik = true; }, lepas: function () { S.naik = false; }, kekunci: function (g, k) { if (k === ' ' || k === 'ArrowUp') S.naik = true; }, lepasKunci: function () { S.naik = false; },
     langkah: function (g, dt) {
       S.jalan = (S.jalan || 0) + dt * 150; if (S.pusing > 0) S.pusing -= dt; if (g.keadaan !== 'main') return; S.x = Math.min(g.W * 0.27, 300);
-      if (S.auto != null) { S.y += (lorong(g, S.auto) - S.y) * Math.min(1, dt * 7); S.v = 0; } else { S.v += (S.naik ? -760 : 620) * g.u * dt; S.v = g.had(S.v, -265 * g.u, 265 * g.u); S.y += S.v * dt; } var a = g.atas + 30 * g.u, b = g.H - 40 * g.u; if (S.y < a) { S.y = a; S.v = 0; } if (S.y > b) { S.y = b; S.v = 0; }
-      var p = S.pintu; if (!p) return; var baca = g.W - 158 * g.u; if (p.lepas == null && p.x > baca) p.x = Math.max(baca, p.x - 640 * g.u * dt); else if (p.lepas == null && p.henti > 0) p.henti -= dt; else p.x -= (g.W * 0.16 + 70 * g.u + g.ke * 5) * dt * (p.lepas != null ? 1.7 : 1); if (p.lepas == null && p.x < S.x + 12 * g.u) { var i = [0, 1, 2].sort(function (m, n) { return Math.abs(lorong(g, m) - S.y) - Math.abs(lorong(g, n) - S.y); })[0]; S.auto = null; lalu(g, i); } if (S.tunggu && p.x < -80 * g.u) g.lanjut();
+      if (S.auto != null) { S.y += (lorong(g, S.auto) - S.y) * Math.min(1, dt * 7); S.v = 0; } else { S.v += (S.naik ? -760 : 620) * JAWI.laju * g.u * dt; S.v = g.had(S.v, -265 * JAWI.laju * g.u, 265 * JAWI.laju * g.u); S.y += S.v * dt; } var a = g.atas + 30 * g.u, b = g.H - 40 * g.u; if (S.y < a) { S.y = a; S.v = 0; } if (S.y > b) { S.y = b; S.v = 0; }
+      var p = S.pintu; if (!p) return; var baca = g.W - 158 * g.u; if (p.lepas == null && p.x > baca) p.x = Math.max(baca, p.x - 640 * g.u * dt); else if (p.lepas == null && p.henti > 0) p.henti -= dt; else p.x -= (g.W * 0.16 + 70 * g.u + g.ke * 5) * dt * (p.lepas != null ? 1.7 : JAWI.laju); if (p.lepas == null && p.x < S.x + 12 * g.u) { var i = [0, 1, 2].sort(function (m, n) { return Math.abs(lorong(g, m) - S.y) - Math.abs(lorong(g, n) - S.y); })[0]; S.auto = null; lalu(g, i); } if (S.tunggu && p.x < -80 * g.u) g.lanjut();
     },
     lukis: function (g, c) {
       var W = g.W, H = g.H, u = g.u, i, main = g.keadaan === 'main', j = S.jalan || 0; c.fillStyle = '#cfeaf4'; c.fillRect(0, 0, W, H); c.strokeStyle = '#b4dbe9'; c.lineWidth = 1; c.beginPath(); for (i = -10; i < (W + H) / 46; i++) { c.moveTo(i * 46, 0); c.lineTo(i * 46 + H, H); } c.stroke();

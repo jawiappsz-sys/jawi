@@ -12,6 +12,7 @@ const $ = (id) => document.getElementById(id);
 const T = () => TEKS[SET.bhs] || TEKS.ms;
 const uji = /[?&]uji=1/.test(location.search);
 
+const ARAS = JAWI.nilai('mudah', 'sedang', 'sulit');
 let mode = 'muat', game = null, bot = buatBot(), waktu = 0, autopilot = false, demoJeda = 0;
 const dmd = new DMD($('dmd'));
 
@@ -22,10 +23,7 @@ function pasangTeks() {
   document.querySelectorAll('[data-ic]').forEach((e) => { e.innerHTML = ic(e.dataset.ic, 20); });
   $('bSuara').innerHTML = ic(SET.suara ? 'sound' : 'mute', 16) + `<span>${SET.suara ? t.nyala : t.mati}</span>`;
   $('menuRekor').textContent = SET.rekor ? `${t.rekor}: ${SET.rekor.toLocaleString('ms-MY')}` : '';
-  segmen($('segLevelMenu'), ['mudah', 'sedang', 'sulit'].map((k) => [k, t[k]]), SET.level, (v) => { SET.level = v; simpan(); pasangTeks(); });
-  segmen($('segLevel'), ['mudah', 'sedang', 'sulit'].map((k) => [k, t[k]]), SET.level, (v) => { SET.level = v; simpan(); pasangTeks(); });
   segmen($('segSuara'), [[true, t.nyala], [false, t.mati]], SET.suara, (v) => { SET.suara = v; simpan(); Bunyi.set(v); pasangTeks(); });
-  $('ketLevelMenu').textContent = $('ketLevel').textContent = t.levelKet[SET.level];
   $('isiBantuan').innerHTML = t.bantuanIsi.map((s) => `<li>${s}</li>`).join('');
   $('petaTembak').innerHTML = t.tembakan.map((n, i) => `<div><i style="background:${WARNA_JAWAB[i]}"></i>${n}</div>`).join('');
   $('ketKontrol').textContent = sentuh() ? t.kontrolHP : t.kontrol;
@@ -72,7 +70,7 @@ function gambarDMD() {
 
 /* ---------- game ---------- */
 function gameBaru(demo) {
-  game = new Permainan({ level: SET.level, teks: T(), lapor: peristiwa });
+  game = new Permainan({ level: ARAS, teks: T(), lapor: peristiwa });
   game.demo = demo; bot = buatBot(); if (demo) bot.kuat = 0.4 + Math.random() * 0.5;
   kunciPilihan = ''; perbaruiPilihan(true);
 }
@@ -210,7 +208,7 @@ function loop(now) {
   const dt = Math.min(0.05, (now - akhir) / 1000); akhir = now; waktu += dt;
   if (game && (mode === 'main' || mode === 'menu' || mode === 'hasil')) {
     if (game.demo || autopilot) botLangkah(game, bot, dt, game.demo ? 'acak' : (autopilot === true ? 'benar' : autopilot));
-    if (mode !== 'hasil') game.langkah(dt);
+    if (mode !== 'hasil') game.langkah(dt * JAWI.nilai(0.62, 0.82, 1)); // bola lebih perlahan pada tahap Senang
     if (game.demo && (game.fase === 'selesai' || game.t > 240)) { demoJeda -= dt; if (demoJeda <= 0) gameBaru(true); }
   }
   if (game) {

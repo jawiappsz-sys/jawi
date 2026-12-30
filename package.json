@@ -10,6 +10,7 @@
     "build:cloudflare": "npm run build && node cloudflare.mjs",
     "test:video": "node check-video.mjs",
     "test:muzik": "node check-muzik.mjs",
+    "test:tahap": "node check-tahap.mjs && node check-tamat.mjs && node check-belajar.mjs",
     "test:tulis": "node check-tulis.mjs",
     "test:sql": "node check-sql.mjs",
     "test:akaun": "node check-akaun.mjs",

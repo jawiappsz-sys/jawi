@@ -11,6 +11,7 @@ import { $, isiIkon, terapkanTeks, tampil, aktif, cerita, lanjutCerita, lewatiCe
 import { ic } from './00-ikon.js';
 
 /* ===== keadaan ===== */
+const ARAS = JAWI.nilai('mudah', 'sedang', 'sulit'), LAJU = JAWI.nilai(0.6, 0.8, 1); // kereta lebih perlahan pada tahap Senang
 let mode = 'muat';          // muat | menu | cerita | hitung | balap | jeda | hasil
 let arenaKe = 0, duniaG = null, waktuSelesai = 0, hitungT = 0, loopDiumumkan = false, hasilTampil = false;
 const fr = bingkaiBaru();
@@ -43,7 +44,7 @@ function muatArena(i, demo) {
   // gerbang angka
   for (const f of def.gerbang) { const s = trek.aman(f, 20); const gb = buatGerbang(trek, s); duniaG.add(gb.g); G.gerbang.push(gb); }
   G.gerbang.sort((a, b) => a.s - b.s);
-  for (let k = 0; k < G.putaran; k++) G.gerbang.forEach((gb, gi) => { G.gerbangAbs.push({ s: k * trek.L + gb.s, gi }); G.soal.push(buatSoal(SET.level)); });
+  for (let k = 0; k < G.putaran; k++) G.gerbang.forEach((gb, gi) => { G.gerbangAbs.push({ s: k * trek.L + gb.s, gi }); G.soal.push(buatSoal(ARAS)); });
   // kotak item (4 sebaris)
   for (const f of def.kotak) { const s = trek.aman(f, 8); for (const x of [-5.1, -1.7, 1.7, 5.1]) { const b = buatKotak(trek, s, x); duniaG.add(b.mesh); G.kotak.push(b); } }
   // pembalap: 5 lawan + pemain
@@ -57,14 +58,14 @@ function muatArena(i, demo) {
     const mobil = buatMobil({ col: L.col, c2: L.c2, supir: 'comot', raja });
     duniaG.add(mobil.akar);
     const [x, s] = grid[gi++];
-    G.pembalap.push(buatPembalap({ id: n + 1, nama: L.nama, warna: L.col, mobil, s, x, berat: raja ? 1.6 : 1, st: { v: (raja ? 66 : 64) + (SET.level === 'sulit' ? 1.5 : 0), a: 0.9, g: 15 },
-      ai: { skill: L.skill * (SET.level === 'mudah' ? 0.95 : 1), akur: L.akur, fase: Math.random() * 6, bias: (Math.random() - 0.5) * 3, tItem: 2, keputusan: -1, lajur: 1, lajurBenar: false, raja, tBom: 6 } }));
+    G.pembalap.push(buatPembalap({ id: n + 1, nama: L.nama, warna: L.col, mobil, s, x, berat: raja ? 1.6 : 1, st: { v: ((raja ? 66 : 64) + JAWI.nilai(0, 0, 1.5)) * LAJU, a: 0.9, g: 15 },
+      ai: { skill: L.skill * JAWI.nilai(0.86, 0.94, 1), akur: L.akur, fase: Math.random() * 6, bias: (Math.random() - 0.5) * 3, tItem: 2, keputusan: -1, lajur: 1, lajurBenar: false, raja, tBom: 6 } }));
   });
   if (!demo) {
     const M = MOBIL[SET.mobil] || MOBIL[0];
     const mobil = buatMobil({ col: M.col, c2: M.c2, supir: 'clawd' }); duniaG.add(mobil.akar);
     const [x, s] = grid[slotPemain];
-    const pm = buatPembalap({ id: 0, nama: 'Rimau', warna: '#ffffff', mobil, s, x, berat: M.b, st: { v: M.v, a: M.a, g: M.g }, pemain: true });
+    const pm = buatPembalap({ id: 0, nama: 'Rimau', warna: '#ffffff', mobil, s, x, berat: M.b, st: { v: M.v * LAJU, a: M.a, g: M.g }, pemain: true });
     G.pembalap.push(pm); G.pemain = pm;
   } else {
     G.pemain = G.pembalap[0];

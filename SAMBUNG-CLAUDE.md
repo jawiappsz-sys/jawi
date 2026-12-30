@@ -61,3 +61,10 @@ Satu video bagi setiap bab (22 video, suara Cikgu Ila), dimainkan pada `/bab/<n>
 - Menukar video: guna nama fail bertarikh baharu, ubah `public/video.json`, padam fail lama. Jangan guna semula nama lama, pelayar menyimpannya setahun.
 - Uji: `npm run test:video` (selepas `npm run build:cloudflare`), `URL=https://jawi-7zt.pages.dev ASAL=public/video npm run test:video` untuk laman sebenar, dan `node check-video-skrin.mjs 1,2,3` untuk pelayar.
 - Uji papan menulis 37 huruf (Bab 1): `npm run test:tulis` dengan `node layan.mjs dist 4612` menyala, atau `URL=https://jawiz7495.teacherila.com npm run test:tulis`.
+
+## Tahap permainan dan sebutan (30 Disember 2026)
+
+- Setiap permainan bermula dengan pilihan **Senang, Pertengahan, Susah** (`src/tahap.jsx`). Pilihan terakhir setiap game diingati dalam `localStorage["jawiz.tahap"]`. Kuiz tidak bertahap. Rekod bintang masih satu untuk setiap game, bukan satu untuk setiap tahap.
+- 22 game bab menerima `?bab=…&aras=senang|pertengahan|susah`. Dalam game, guna `JAWI.nilai(senang, pertengahan, susah)`, `JAWI.laju` dan `JAWI.namaAras` (`public/g/_kit/jawi.js`). Jangan tambah pilihan tahap lain dalam menu game.
+- Sebutan: `public/suku/` mengandungi 611 rakaman suku kata dan perkataan, senarainya `src/suku.json`; nama huruf di `public/huruf/`. Suara peranti hanya digunakan jika tiada rakaman. Jika merakam semula "ca" atau "co", tulis "Cha" dan "Choh" pada penjana suara; tulisan "Ca" keluar sebagai "ka".
+- Uji semasa `npm run serve` berjalan: `npm run test:tahap` (22 game × 3 tahap, sampai habis, kelajuan, dan permainan belajar dalam 22 bab).

@@ -9,6 +9,7 @@ const files = fs
       !["_headers", "_redirects", "netlify.toml", "BACA-SAYA.txt", "robots.txt", "sitemap.xml", "404.html", "privasi.html"].includes(f) && // tidak perlu disimpan; 404 membatalkan pemasangan
       f !== "sw.js" &&
       !f.startsWith("poster/") && !f.startsWith("video/") && // video memerlukan Internet, terlalu besar untuk disimpan semasa pemasangan
+      !f.startsWith("suku/") && // sebutan disimpan apabila didengar
       !f.startsWith("g/"), // arked disimpan apabila dimainkan, bukan semasa pemasangan
   )
   .map((f) => "/" + f);
@@ -43,6 +44,6 @@ self.onfetch=e=>{
  if(u.pathname==='/config.js'){e.respondWith(fresh(req,'/config.js'));return}
  if(u.pathname.endsWith('.pdf')){
  e.respondWith(fetch(req).then(res=>keep(req,res)).catch(async()=>await caches.match(req,{ignoreVary:true})||new Response("Sambung ke Internet untuk memuat turun lembaran kali pertama.",{headers:{'Content-Type':'text/plain;charset=utf-8'}})))
- }else e.respondWith(caches.match(req,{ignoreVary:true}).then(hit=>hit||fetch(req)))
+ }else e.respondWith(caches.match(req,{ignoreVary:true}).then(hit=>hit||fetch(req).then(res=>u.pathname.startsWith('/suku/')?keep(req,res):res)))
 }`,
 );

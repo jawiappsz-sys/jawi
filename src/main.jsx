@@ -731,7 +731,7 @@ function App() {
             ) : p === "hasil" ? (
               <Results go={go} data={data} />
             ) : isArked(p) ? (
-              <ArkedMain key={p + num} slug={p} c={c} data={data} finish={finish} back={back} />
+              <ArkedMain key={p + num} slug={p} c={c} data={data} finish={finish} back={back} guarded={guarded} />
             ) : modeNames[p] ? (
               <Play chapter={c} mode={mode} finish={finish} go={go} />
             ) : (
