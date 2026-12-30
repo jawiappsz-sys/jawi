@@ -24,11 +24,11 @@
   }
   PENTAS({
     tajuk: 'Kedai Serba Ada', sub: 'Hantar pesanan pelanggan sebelum mereka penat menunggu.', cara: 'Baca pesanan, kemudian ketik dulang yang ejaannya betul.', jumlah: 10, nyawa: 4, warnaPercik: ['#f2a63b', '#e9573f', '#fff'],
-    soal: function (g) { return JAWI.soal('sederhana', g.ke > 5 ? 6 : 4, { arah: 'jawi' }); },
+    soal: function (g) { return JAWI.soal('sederhana', JAWI.nilai(g.ke > 5 ? 4 : 3, g.ke > 5 ? 6 : 4, 6), { arah: 'jawi' }); },
     menu: function (g) { g0 = g; S = { dulang: [], jalan: 0, beratur: [1, 3, 5] }; }, mula: function (g) { g0 = g; S = { dulang: [], jalan: 0, beratur: JAWI.acak([0, 1, 2, 3, 4, 5, 6]) }; },
     soalan: function (g) { if (g.ke > 1) S.beratur.push(S.beratur.shift()); S.masuk = 1; S.pergi = false; S.mood = ''; S.sabar = 1; S.hantar = null; var n = g.q.opts.length, k = Math.ceil(n / 2); S.dulang = g.q.opts.map(function (o, i) { return { j: o, b: i < k ? 0 : 1, p: (i < k ? i / k : (i - k) / (n - k)) + 0.12, w: WARNA[(i + g.ke) % 5] }; }); S.pesan = 1; },
     tekan: function (g, x, y) { var h = dulang(g).filter(function (k) { return Math.abs(k.x - x) < 78 * g.u && Math.abs(k.y - y) < 46 * g.u; })[0]; if (h) pilih(g, h.d, h.x, h.y); },
-    langkah: function (g, dt) { S.jalan += (34 + g.ke * 2.500) * g.u * dt; if (S.hantar) S.hantar.t += dt * 2.200; if (S.masuk > 0) S.masuk = Math.max(0, S.masuk - dt * 2.600); if (g.keadaan === 'main' && !g.kunci) { S.sabar -= dt / Math.max(13, 21 - g.ke * 0.7); if (S.sabar <= 0) { g.kunci = true; S.mood = 'marah'; g.salah(S.px, S.py); g.nanti(1.7, function () { S.pergi = true; }); g.nanti(2.2, g.lanjut); } } S.kx = (S.kx || 0) + ((S.pergi ? 1 : 0) - (S.kx || 0)) * Math.min(1, dt * (S.pergi ? 5 : 60)); },
+    langkah: function (g, dt) { S.jalan += (34 + g.ke * 2.500) * JAWI.laju * g.u * dt; if (S.hantar) S.hantar.t += dt * 2.200; if (S.masuk > 0) S.masuk = Math.max(0, S.masuk - dt * 2.600); if (g.keadaan === 'main' && !g.kunci) { S.sabar -= dt * JAWI.laju / Math.max(13, 21 - g.ke * 0.7); if (S.sabar <= 0) { g.kunci = true; S.mood = 'marah'; g.salah(S.px, S.py); g.nanti(1.7, function () { S.pergi = true; }); g.nanti(2.2, g.lanjut); } } S.kx = (S.kx || 0) + ((S.pergi ? 1 : 0) - (S.kx || 0)) * Math.min(1, dt * (S.pergi ? 5 : 60)); },
     lukis: function (g, c) {
       var W = g.W, H = g.H, u = g.u, i, main = g.keadaan === 'main', lebar = W >= 760; c.fillStyle = '#f8e2b6'; c.fillRect(0, 0, W, H); c.fillStyle = '#f3d59c'; for (i = 0; i < W / 54; i++) if (i % 2) c.fillRect(i * 54, 0, 54, H);
       var kaunter = main ? g.atas + (H - g.atas) * 0.47 : H * (lebar ? 0.66 : 0.47), rak = g.atas + 58 * u;

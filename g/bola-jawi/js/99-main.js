@@ -71,7 +71,7 @@
   function mulaGame(tahap, trek) {
     if (!DEMO) JAWI.mula();
     audioInit();
-    G = { tahap: tahap, trek: trek || 0, nyawa: 5, biji: 0, markah: 0, masa: 0, masaJumlah: 0, soal: [], soalAktif: [], soalIdx: 0, jatuh: 0 };
+    G = { tahap: tahap, trek: trek || 0, nyawa: HB.NYAWA, biji: 0, markah: 0, masa: 0, masaJumlah: 0, soal: [], soalAktif: [], soalIdx: 0, jatuh: 0 };
     HB.show('game'); ukur();
     masukTrek(G.trek);
   }
@@ -159,7 +159,7 @@
     if (state === 'main' || state === 'selesai') {
       var a = state === 'main' ? (DEMO ? autopilot(dt) : HB.arah()) : { x: 0, y: 0 };
       if (state === 'main') { G.masa += dt; if (a.x || a.y) HB.hint(''); }
-      HB.langkah(dt, a.x, a.y);
+      HB.langkah(dt * JAWI.nilai(0.7, 0.88, 1), a.x, a.y);
       camUpdate(dt, false);
       if (state === 'selesai') { clearT += dt; if (clearT > 1.8) trekSeterusnya(); }
       rollHum(state === 'main' && ball.fall <= 0 ? ball.speed : 0);

@@ -3,7 +3,7 @@
   'use strict';
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const H = HARIMAU, J = JAWI, PUSING = 5, CUBA = 4;
-  const PANJANG = { mudah: [2, 4], sederhana: [4, 5], sukar: [5, 7] };
+  const PANJANG = { mudah: [2, 4], sederhana: [4, 5], sukar: [5, 7] }, ARAS = J.nilai('mudah', 'sederhana', 'sukar');
   const HURUF = [...'ابتجچدرسشکݢلمنوهيڤڠڽفقعح'];
   const S = { skrin: 'menu', tahap: 'mudah', ke: 0, q: null, baris: 0, cur: '', kunci: false, status: {}, rekod: [], petunjuk: 0 };
   const huruf = (k) => /^[\u0621-\u064A\u0679-\u06D3\u0750-\u077F]+$/.test(k.jawi);
@@ -34,7 +34,7 @@
     $('#titik').innerHTML = Array.from({ length: PUSING }, (_, i) => '<i class="' + (S.rekod[i] ? (S.rekod[i].ok ? 'ok' : 'no') : i === S.ke ? 'kini' : '') + '"></i>').join('');
     const g = $('#grid'), n2 = q.jawi.length; g.className = 'grid'; g.style.setProperty('--n', n2);
     g.innerHTML = Array.from({ length: CUBA * n2 }, (_, i) => '<div class="sel jw" id="s' + Math.floor(i / n2) + '-' + (i % n2) + '" style="--i:' + (i % n2) + '"></div>').join('');
-    const set = [...new Set(q.jawi)]; for (const h of J.acak(HURUF)) { if (set.length >= (n2 > 5 ? 12 : 10)) break; if (!set.includes(h)) set.push(h); }
+    const set = [...new Set(q.jawi)]; for (const h of J.acak(HURUF)) { if (set.length >= J.nilai(6, n2 > 5 ? 12 : 10, 12)) break; if (!set.includes(h)) set.push(h); }
     $('#kbd').innerHTML = J.acak(set).map((h) => '<button type="button" class="key jw" data-k="' + h + '">' + h + '</button>').join('');
     muka('senang'); kata('Eja dalam Jawi. ' + n2 + ' huruf, mula dari kanan.'); lukis();
   }
@@ -76,7 +76,7 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.k) return taip(b.dataset.k);
-    if (b.dataset.tahap) { BUNYI.klik(); return mula(b.dataset.tahap); }
+    if (b.id === 'btnMula') { BUNYI.klik(); return mula(ARAS); }
     if (b.id === 'bPadam') padam(); else if (b.id === 'bSemak') semak(); else if (b.id === 'btnHint') petunjuk();
     else if (b.id === 'btnSnd') { BUNYI.tukar(); bunyiIkon(); }
     else if (b.id === 'btnBack' || b.id === 'hMenu') { clearTimeout(S.t); BUNYI.klik(); tunjuk('menu'); }
@@ -84,6 +84,7 @@
   });
   document.addEventListener('keydown', (e) => { if (S.skrin !== 'main' || !$('#sheetHasil').hidden) return; if (e.key === 'Backspace') padam(); else if (e.key === 'Enter' && !e.target.closest('button')) semak(); else if (HURUF.includes(e.key)) taip(e.key); });
   $('#btnBack').innerHTML = H.ikon('kembali'); $('#btnHint').innerHTML = H.ikon('petunjuk'); $('#bPadam').innerHTML = H.ikon('padam', 20) + 'Padam'; $('#bSemak').innerHTML = H.ikon('semak', 20) + 'Semak';
+  $('#ketAras').textContent = J.namaAras + ' · ' + J.nilai('2 hingga 4', '4 hingga 5', '5 hingga 7') + ' huruf';
   $('#mMenu').innerHTML = H.svg('gembira'); bunyiIkon(); tunjuk('menu');
   window.__game = { get keadaan() { return !$('#sheetHasil').hidden ? 'hasil' : S.skrin; }, get jawapan() { return S.q && S.q.jawi; }, get ke() { return S.ke; }, get sibuk() { return S.kunci; },
     jawabUji(ok) { if (S.kunci || S.skrin !== 'main') return false; S.cur = ok ? S.q.jawi : HURUF.find((h) => !S.q.jawi.includes(h)).repeat(S.q.jawi.length); lukis(); semak(); return true; } };

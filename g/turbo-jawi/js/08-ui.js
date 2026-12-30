@@ -121,8 +121,6 @@ export function renderAtur(ulang) {
     const box = $(id); box.innerHTML = '';
     for (const [v, lbl] of opsi) { const b = document.createElement('button'); b.textContent = lbl; b.className = v === nilai ? 'on' : ''; b.dataset.uji = id + '-' + v; b.onclick = () => { set(v); simpan(); Bunyi.sfx('klik'); ulang(); }; box.appendChild(b); }
   };
-  seg('segLevel', [['mudah', t('mudah')], ['sedang', t('sedang')], ['sulit', t('sulit')]], SET.level, (v) => { SET.level = v; });
-  $('ketLevel').textContent = t('levelKet')[SET.level];
   seg('segSuara', [[true, t('nyala')], [false, t('mati')]], SET.suara, (v) => { SET.suara = v; Bunyi.set(v); });
 }
 export function renderBantuan() {

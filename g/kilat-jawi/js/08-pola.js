@@ -42,7 +42,7 @@ const BOBOT = { koinLurus: 3, koinZigzag: 2, pagarSatu: 4, pagarDua: 2, pagarTig
 /* pilih pola sesuai jarak (tingkat 2 setelah 500 m, kolam hanya zona Kota Tinta/setelah 1500 m) */
 export function pilihPola(c) {
   const daftar = Object.keys(POLA).filter((k) => !(k === 'kolam' && c.zona !== 2 && c.dist < 2400));
-  const maksTk = c.dist < 250 ? 0 : c.dist < 600 ? 1 : 2;
+  const maksTk = c.dist < c.pola[0] ? 0 : c.dist < c.pola[1] ? 1 : 2;
   let tot = 0; const calon = [];
   for (const k of daftar) { const p = POLA[k](c); if (p.tingkat > maksTk) continue; const w = BOBOT[k] * (c.zona === 2 && k === 'kolam' ? 2 : 1); calon.push([p, w]); tot += w; }
   let x = Math.random() * tot; for (const [p, w] of calon) { x -= w; if (x <= 0) return p; }

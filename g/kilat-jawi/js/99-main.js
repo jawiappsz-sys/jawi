@@ -1,6 +1,6 @@
 /* Rimau Kilat: keadaan game, gelung utama, gerak pemain, tabrakan, gerbang angka, bos, bangkit, hasil + kait uji window.__game */
 import * as THREE from 'three';
-import { HEROES, TINGKAT, muat, simpan } from './01-data.js';
+import { HEROES, TINGKAT, ARAS, muat, simpan } from './01-data.js';
 import { buatSoal } from './02-soal.js';
 import { Bunyi } from './03-bunyi.js';
 import { R, siapkanRender, ubahKualitas, gambar, LENGKUNG } from './04-render.js';
@@ -60,10 +60,10 @@ let hitungT = 0;
 function mulaiLari() {
   JAWI.mula();
   Bunyi.buka(); tutupSemua(); hapusObjek(); Bos.selesai(); UI.bosBar(-1); UI.panelSoal(null);
-  const TK = TINGKAT[D.tingkat], H = HEROES[D.hero];
+  const TK = TINGKAT[ARAS], H = HEROES[D.hero];
   Object.assign(G, { keadaan: 'hitung', dist: 0, skor: 0, bonus: 0, koin: 0, koinDiambil: 0, mult: 1, benar: 0, salah: 0, beruntun: 0, beruntunMaks: 0, adapt: 0, musuh: 0, meter: 0, kilat: 0, pakaiKilat: 0,
     kilatMaks: D.hero === 'pahlawan' ? 6 : 4, magnet: 0, magnetMaks: D.hero === 'pemanah' ? 14 : 8, perisai: D.hero === 'perisai' ? 1 : 0, kebal: 0, boost: 0, dip: 1, lompatan: 0,
-    kursor: 40, gerbangBerikut: 220, bosBerikut: 1200, zona: 0, soal: null, bangkitSisa: D.hero === 'penyembuh' ? 2 : 1, catatan: [], misi: menuMisi, rekorLewat: false, bosMenang: 0, laju: TK.lajuAwal, lajuDasar: TK.lajuAwal });
+    kursor: 40, gerbangBerikut: window.JAWI.nilai(110, 160, 220), bosBerikut: 1200, zona: 0, soal: null, bangkitSisa: (D.hero === 'penyembuh' ? 2 : 1) + window.JAWI.nilai(2, 1, 0), catatan: [], misi: menuMisi, rekorLewat: false, bosMenang: 0, laju: TK.lajuAwal, lajuDasar: TK.lajuAwal });
   G.misi.forEach((m) => { m.nilai = 0; m.ok = false; });
   Object.assign(P, { lajur: 0, x: 0, y: 0, vy: 0, diUdara: false, guling: 0, gulingNanti: false, squash: 0, lompatSisa: 0, bufLompat: 0 });
   aturZonaLangsung(0); resetDunia(0);
@@ -127,21 +127,21 @@ function spawn(tipe, l, w, opsi = {}) {
   G.objek.push(o); return o;
 }
 function isiJalur() {
-  const TK = TINGKAT[D.tingkat];
+  const TK = TINGKAT[ARAS];
   while (G.kursor < G.dist + 165) {
     if (Bos.aktif || (G.dist > G.bosBerikut - 200 && G.kursor > G.bosBerikut - 30)) { G.kursor = Math.max(G.kursor, G.dist + 165); if (!Bos.aktif) break; continue; }
     if (G.kursor >= G.gerbangBerikut && !G.soal) { buatGerbang(G.kursor); G.kursor += 72; G.gerbangBerikut = G.kursor + TK.gerbang; if (Math.abs(G.gerbangBerikut - G.bosBerikut) < 200) G.gerbangBerikut = G.bosBerikut + 220; continue; }
-    const c = { laju: Math.max(G.lajuDasar, 22), dist: G.dist, zona: G.zona };
+    const c = { laju: G.lajuDasar, dist: G.dist, zona: G.zona, pola: TK.pola };
     const p = pilihPola(c);
     const terpakai = new Set();
     for (const [tipe, l, dz, opsi] of p.isi) { spawn(tipe, l, G.kursor + dz, opsi || {}); if (tipe !== 'koin') terpakai.add(l + ':' + Math.round(dz / 8)); }
     const pw = mungkinPower({ peluangPerisai: D.hero === 'perisai' ? 0.06 : 0.03 });
     if (pw) { const l = [-1, 0, 1].find((x) => ![...terpakai].some((k) => k.startsWith(x + ':'))); if (l !== undefined) spawn(pw, l, G.kursor + p.pjg - 4); }
-    G.kursor += p.pjg + Math.max(6, 16 - G.dist / 150);
+    G.kursor += p.pjg + Math.max(TK.jarak * 0.45, TK.jarak - G.dist / 150);
   }
 }
 function buatGerbang(w) {
-  const s = buatSoal(D.tingkat, G.adapt), id = Math.random();
+  const s = buatSoal(ARAS, G.adapt), id = Math.random();
   for (let i = 0; i < 12; i++) spawn('koin', [-1, 0, 1][i % 3], w + 6 + Math.floor(i / 3) * 6, { y: 0.9 });
   [-1, 0, 1].forEach((l, i) => {
     const o = spawn('jawab', l, w + 54, { nilai: s.pilihan[i], gerbang: id });
@@ -167,7 +167,7 @@ function tumbang() {
   semburan(P.x, 1, 0, 30, { warna: [HEROES[D.hero].col, '#2e2620'], kec: 8 });
   if (G.bangkitSisa > 0) {
     G.keadaan = 'bangkit';
-    const s = buatSoal(D.tingkat, Math.min(0, G.adapt));
+    const s = buatSoal(ARAS, Math.min(0, G.adapt));
     setTimeout(() => UI.bukaBangkit(s, 12, (benar) => {
       JAWI.jawab(s.kad, benar);
       if (benar) {
@@ -220,7 +220,7 @@ const apiBos = {
   waktu: 0, lajurPemain: 0,
   lempar(l, jarak) { const o = spawn('bom', l, G.dist + jarak); o.t = 0; Bunyi.sfx('lempar'); },
   bolaJawab() {
-    const s = buatSoal(D.tingkat, Math.min(1, G.adapt)); bosSoal = { s, id: Math.random(), jawaban: null, tampil: 0, w: G.dist + 54, wAwal: G.dist };
+    const s = buatSoal(ARAS, Math.min(1, G.adapt)); bosSoal = { s, id: Math.random(), jawaban: null, tampil: 0, w: G.dist + 54, wAwal: G.dist };
     [-1, 0, 1].forEach((l, i) => { const o = spawn('bolaJawab', l, G.dist + 54, { nilai: s.pilihan[i] }); aturPanel(o.g, s.pilihan[i], { w: 256, h: 256, warna: '#ffffff', garis: '#1a2450', ukuran: 140 }); });
   }
 };
@@ -255,7 +255,7 @@ function kalahkanBos() {
 function lemparObjek(o) { o.selesai = true; o.terlempar = { vx: (Math.random() - 0.5) * 14, vy: 9 + Math.random() * 5, vz: -6, r: Math.random() * 8 }; }
 
 /* ---------- pembaruan tiap frame ---------- */
-const TK = () => TINGKAT[D.tingkat];
+const TK = () => TINGKAT[ARAS];
 function perbaruiMain(dt) {
   const tk = TK();
   // laju
@@ -456,7 +456,7 @@ function gelung(sekarang) {
   if (G.keadaan === 'menu') { G.laju += (14 - G.laju) * Math.min(1, dt * 2); G.dist += G.laju * dt; P.x += (0 - P.x) * dt * 4; P.lajur = 0; P.y = 0; P.diUdara = false; P.guling = 0; }
   if (G.keadaan === 'hitung') {
     const sblm = Math.ceil(3 - hitungT); hitungT += dt; const n = Math.ceil(3 - hitungT);
-    G.laju += (TINGKAT[D.tingkat].lajuAwal * 0.5 - G.laju) * dt * 2; G.dist += G.laju * dt;
+    G.laju += (TINGKAT[ARAS].lajuAwal * 0.5 - G.laju) * dt * 2; G.dist += G.laju * dt;
     if (n !== sblm || hitungT === dt) { if (n > 0) { UI.hitungMundur(n); Bunyi.sfx('hitung', 0); } }
     if (hitungT >= 3) { G.keadaan = 'main'; UI.hitungMundur(UI.tx().lari, true); Bunyi.sfx('hitung', 1); setTimeout(() => { if ($('hitung').textContent === UI.tx().lari) $('hitung').innerHTML = ''; }, 800); G.kursor = G.dist + 30; }
   }

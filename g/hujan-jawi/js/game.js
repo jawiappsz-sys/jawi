@@ -7,13 +7,13 @@
     var s = r.match(/(ng|ny|sy|kh|gh|[^aeiou])?[aeiou]/g); if (!s || s.join('') !== r || s.length < 2) return null; var i = 0, h = [];
     for (var k = 0; k < s.length; k++) { var v = s[k].slice(-1), a = ''; if (s[k].length > 1) a = j[i++] || ''; if (j[i] === VOK[v]) a += j[i++]; if (!a) return null; h.push([s[k], a]); } return i === j.length ? h : null;
   }
-  var kata = JAWI.semua.filter(function (k) { return k.bab === 5; }).map(function (k) { return { rumi: k.rumi, jawi: k.jawi, suku: pecah(k.rumi, k.jawi) }; }).filter(function (k) { return k.suku; }), SEMUA = {};
-  kata.forEach(function (k) { k.suku.forEach(function (s) { SEMUA[s[1]] = s; }); }); SEMUA = Object.keys(SEMUA);
+  var kata = JAWI.semua.filter(function (k) { return k.bab === 5; }).map(function (k) { return { rumi: k.rumi, jawi: k.jawi, suku: pecah(k.rumi, k.jawi) }; }).filter(function (k) { return k.suku; }), SEMUA = {}, L = JAWI.laju;
+  kata.forEach(function (k) { k.suku.forEach(function (s) { SEMUA[s[1]] = s; }); }); SEMUA = Object.keys(SEMUA); if (JAWI.aras === 'senang') kata = kata.filter(function (k) { return k.suku.length === 2; });
   function tanya(g) { g.tanya(g.q.suku.map(function (s, i) { return '<i class="' + (i < S.ke ? 'siap' : i === S.ke ? 'kini' : '') + '">' + s[0] + '</i>'; }).join('') + '<small>Tadah suku kata ' + (S.ke ? JAWI.html(g.q.suku.slice(0, S.ke).map(function (s) { return s[1]; }).join('')) : '') + '</small>'); }
   function titis(g) {
     var perlu = g.q.suku[S.ke][1], ada = S.titis.some(function (t) { return t.j === perlu && t.y < g.H * 0.55; }), lain = SEMUA.filter(function (x) { return x !== perlu && !S.titis.some(function (t) { return t.j === x; }); });
-    var j = !ada && Math.random() < 0.72 ? perlu : lain[Math.floor(Math.random() * lain.length)], lorong = JAWI.acak([0, 1, 2, 3]).filter(function (l) { return l !== S.akhir; })[0]; S.akhir = lorong;
-    S.titis.push({ j: j, l: lorong, y: g.atas - 10, g: Math.random() * 6, v: g.rawak(88, 112) * g.u * (1 + g.ke * 0.035) });
+    var j = !ada && Math.random() < JAWI.nilai(0.92, 0.8, 0.72) ? perlu : lain[Math.floor(Math.random() * lain.length)], lorong = JAWI.acak([0, 1, 2, 3]).filter(function (l) { return l !== S.akhir; })[0]; S.akhir = lorong;
+    S.titis.push({ j: j, l: lorong, y: g.atas - 10, g: Math.random() * 6, v: g.rawak(88, 112) * L * g.u * (1 + g.ke * 0.035) });
   }
   function lx(g, l) { var a = Math.min(g.W, 620); return g.W / 2 - a / 2 + a * (l + 0.5) / 4; }
   function kena(g, t) {
@@ -31,7 +31,7 @@
     langkah: function (g, dt) {
       if (S.gembira > 0) S.gembira -= dt; if (S.oops > 0) S.oops -= dt; if (g.keadaan !== 'main') return;
       var a = Math.min(g.W, 620), d = (g.tekanKunci.ArrowRight ? 1 : 0) - (g.tekanKunci.ArrowLeft ? 1 : 0); if (d) S.tuju = S.x + d * 420 * dt * 2.6; S.tuju = g.had(S.tuju, g.W / 2 - a / 2 + 30, g.W / 2 + a / 2 - 30); S.x += (S.tuju - S.x) * Math.min(1, dt * 14); S.by = g.H - 118 * g.u;
-      if (g.kunci) return; S.beri -= dt; if (S.beri <= 0) { titis(g); S.beri = Math.max(0.85, 1.25 - g.ke * 0.04); }
+      if (g.kunci) return; S.beri -= dt; if (S.beri <= 0) { titis(g); S.beri = Math.max(0.85, 1.25 - g.ke * 0.04) / L; }
       S.titis.slice().forEach(function (t) { t.y += t.v * dt; t.g += dt * 3; if (g.kunci || S.titis.indexOf(t) < 0) return; if (t.y > S.by - 34 * g.u && t.y < S.by + 14 * g.u && Math.abs(lx(g, t.l) - S.x) < 58 * g.u) { S.titis.splice(S.titis.indexOf(t), 1); kena(g, t); } }); S.titis = S.titis.filter(function (t) { return t.y < g.H - 20; });
     },
     lukis: function (g, c) {

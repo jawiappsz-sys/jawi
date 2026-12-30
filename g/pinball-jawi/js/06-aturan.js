@@ -9,7 +9,7 @@ export class Permainan {
   constructor({ level = 'sedang', teks, lapor = () => {} }) {
     this.level = level; this.T = teks; this.keluar = lapor;
     this.fis = new Fisika((n, d) => this.peristiwa(n, d));
-    this.skor = 0; this.bolaKe = 1; this.jumlahBola = 3; this.ekstra = 0;
+    this.skor = 0; this.bolaKe = 1; this.jumlahBola = window.JAWI.nilai(5, 4, 3); this.ekstra = 0;
     this.fase = 'main'; this.t = 0;
     this.soal = null; this.soalJeda = 0.6; this.streak = 0; this.streakTerbaik = 0; this.benar = 0; this.salah = 0; this.benarBola = 0;
     this.riwayat = [];
@@ -52,7 +52,7 @@ export class Permainan {
     this.tampil(this.T.dmd.bola + ' ' + this.bolaKe, this.T.dmd.tarik, 2.4);
     this.keluar('bolaBaru', this.bolaKe);
   }
-  mulaiSimpan(detik = 10) { if (!this.simpanAktif) { this.simpanAktif = true; this.simpan = detik; } }
+  mulaiSimpan(detik = window.JAWI.nilai(22, 14, 8)) { if (!this.simpanAktif) { this.simpanAktif = true; this.simpan = detik; } }
 
   langkah(dt) {
     if (this.fase === 'selesai') return;

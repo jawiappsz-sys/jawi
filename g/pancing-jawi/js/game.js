@@ -3,7 +3,7 @@
   'use strict';
   var WARNA = [['#ff8a5c', '#ffd0a8'], ['#ffc94d', '#fff0b8'], ['#ef6f8e', '#ffc7d2'], ['#8fd6a8', '#dcf6d9'], ['#b79af0', '#e6dbff']], S = {};
   function isi(g) {
-    var o = JAWI.acak(g.q.opts), n = o.length; S.ikan = []; for (var i = 0; i < n; i++) S.ikan.push({ j: o[i], x: g.W * ((i + 0.5) / n) + g.rawak(-20, 20), b: i, d: i % 2 ? 1 : -1, v: g.rawak(24, 40) * (1 + g.ke * 0.05), w: WARNA[(i + g.ke) % 5], f: Math.random() * 6 });
+    var o = JAWI.acak(g.q.opts), n = o.length; S.ikan = []; for (var i = 0; i < n; i++) S.ikan.push({ j: o[i], x: g.W * ((i + 0.5) / n) + g.rawak(-20, 20), b: i, d: i % 2 ? 1 : -1, v: g.rawak(24, 40) * JAWI.laju * (1 + g.ke * 0.05), w: WARNA[(i + g.ke) % 5], f: Math.random() * 6 });
     S.kail = { p: 0, d: 1, s: 0, t: 0 };
   }
   function yIkan(g, k) { var a = S.air + 96 * g.u, b = g.H - 74 * g.u; return a + (b - a) * k.b / Math.max(1, S.ikan.length - 1) + Math.sin(g.t * 1.6 + k.f) * 6 * g.u; }
@@ -15,13 +15,13 @@
   }
   PENTAS({
     tajuk: 'Pancing Jawi', sub: 'Pancing ikan yang membawa ejaan yang betul.', cara: 'Mata kail berayun sendiri. Ketik untuk melontar.', jumlah: 8, nyawa: 4, warnaPercik: ['#bfeaf0', '#fff', '#ffc94d'],
-    soal: function (g) { var q = JAWI.soal('mudah', g.ke > 4 ? 5 : 4, { arah: 'jawi' }); return q; },
+    soal: function (g) { var q = JAWI.soal('mudah', JAWI.nilai(3, g.ke > 4 ? 5 : 4, 5), { arah: 'jawi' }); return q; },
     menu: function () { S = { ikan: [], kail: { p: 0, s: 0 }, a: 0 }; }, mula: function () { S = { a: 0 }; }, soalan: isi,
     tekan: lontar, kekunci: function (g, k) { if (k === ' ' || k === 'Enter' || k === 'ArrowDown') lontar(g); },
     langkah: function (g, dt) {
       if (S.gembira > 0) S.gembira -= dt; if (S.oops > 0) S.oops -= dt; S.ikan.forEach(function (k) { if (k === (S.kail || {}).ikan) return; k.x += k.d * k.v * g.u * dt; var m = 52 * g.u; if (k.x < m) k.d = 1; if (k.x > g.W - m) k.d = -1; });
-      if (g.keadaan !== 'main') return; var k = S.kail; if (!k.s) { k.t += dt; S.a = Math.sin(k.t * 1.35) * 1.02; return; }
-      if (k.s === 1) { k.p += 520 * g.u * dt; var h = hujung(g), kena = S.ikan.filter(function (f) { return Math.abs(f.x - h[0]) < 50 * g.u && Math.abs(yIkan(g, f) - h[1]) < 26 * g.u; })[0]; if (kena) dapat(g, kena); else if (h[1] > g.H - 24 * g.u || h[0] < 4 || h[0] > g.W - 4) k.s = 2; }
+      if (g.keadaan !== 'main') return; var k = S.kail; if (!k.s) { k.t += dt; S.a = Math.sin(k.t * 1.35 * JAWI.laju) * 1.02; return; }
+      if (k.s === 1) { k.p += 520 * g.u * dt; var h = hujung(g), kena = S.ikan.filter(function (f) { return Math.abs(f.x - h[0]) < JAWI.nilai(58, 52, 50) * g.u && Math.abs(yIkan(g, f) - h[1]) < 26 * g.u; })[0]; if (kena) dapat(g, kena); else if (h[1] > g.H - 24 * g.u || h[0] < 4 || h[0] > g.W - 4) k.s = 2; }
       else { k.p -= (k.ikan && !k.ikan.lepas ? 380 : 620) * g.u * dt; if (k.ikan && !k.ikan.lepas) { var q = hujung(g); k.ikan.x = q[0]; k.ikan.tarik = q[1]; } else if (k.ikan) { k.ikan.lepas = false; k.ikan.v *= 1.8; k.ikan = null; } if (k.p <= 0) { k.p = 0; k.s = 0; if (k.ikan) S.ikan = S.ikan.filter(function (f) { return f !== k.ikan; }); k.ikan = null; } }
     },
     lukis: function (g, c) {

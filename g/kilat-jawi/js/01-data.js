@@ -46,10 +46,12 @@ export const ZONA = [
   { langitA: '#120d33', langitB: '#4a2a7a', kabut: '#2a1d55', jalurA: '#2a2f48', jalurB: '#232740', tanah: '#1a1838', tanah2: '#262250', garis: '#ff7ac8', matahari: '#ff9ad8', hemi: ['#c0b4ff', '#3a2a60'], sinar: '#c0b0ff', tepi: '#5ef0ff' }
 ];
 
+/* laju dalam meter sesaat; jarak: ruang kosong antara halangan; pola: jarak larian sebelum halangan sederhana dan sukar muncul */
+export const ARAS = window.JAWI.nilai('mudah', 'sedang', 'sulit');
 export const TINGKAT = {
-  mudah: { lajuAwal: 22, lajuMaks: 38, naik: 0.9, gerbang: 380, lambatSoal: 0.7 },
-  sedang: { lajuAwal: 25, lajuMaks: 46, naik: 1.1, gerbang: 420, lambatSoal: 0.8 },
-  sulit: { lajuAwal: 28, lajuMaks: 54, naik: 1.3, gerbang: 460, lambatSoal: 0.85 }
+  mudah: { lajuAwal: 12, lajuMaks: 19, naik: 0.35, gerbang: 210, lambatSoal: 0.6, jarak: 26, pola: [700, 1e9] },
+  sedang: { lajuAwal: 18, lajuMaks: 32, naik: 0.7, gerbang: 310, lambatSoal: 0.7, jarak: 18, pola: [350, 1000] },
+  sulit: { lajuAwal: 26, lajuMaks: 50, naik: 1.2, gerbang: 440, lambatSoal: 0.85, jarak: 14, pola: [250, 600] }
 };
 
 export const MISI = [

@@ -270,7 +270,7 @@
   try { document.fonts.ready.then(function () { BG = buildBg(); }); } catch (e) {}
 
   /* ---------- keadaan ---------- */
-  var diff = 'mudah', starsSaved = {};
+  var diff = JAWI.nilai('mudah', 'mudah', 'sukar'), starsSaved = {};
   try { starsSaved = JSON.parse(localStorage.getItem('lastik-jawi-stars') || '{}') || {}; } catch (e) { starsSaved = {}; }
   var S = null, engine = null, time = 0, shake = 0, parts = [], floats = [], rings = [], toastT = 0;
 
@@ -295,7 +295,7 @@
     });
     Composite.allBodies(world).forEach(function (b) { if (!b.isStatic) Sleeping.set(b, true); });
     Events.on(engine, 'collisionStart', onCollide);
-    S = { li: li, queue: L.birds.slice(), score: S && S.li === li - 1 && S.keepScore ? S.score : 0, state: 'soalan', active: [], cur: null, trail: [], oldTrails: [], loadT: 0, flightT: 0, waitT: 0,
+    S = { li: li, queue: L.birds.concat(JAWI.nilai(['biasa', 'biasa'], ['biasa'], [])), score: S && S.li === li - 1 && S.keepScore ? S.score : 0, state: 'soalan', active: [], cur: null, trail: [], oldTrails: [], loadT: 0, flightT: 0, waitT: 0,
       correct: 0, wrong: 0, aim: null, pick: null, simT: 0, total: comots.length };
     parts = []; floats = []; rings = []; killQ = [];
     hud(); setHint('');
@@ -360,7 +360,7 @@
     h += '<p class="pow" id="pow"></p>';
     if (curQ.gambar) h += '<img class="gbr" src="' + curQ.gambar + '" alt="">';
     h += '<p class="q">' + JAWI.tanya(curQ) + '</p>';
-    h += '<div class="opts ' + (curQ.opts.length === 3 ? 'n3' : '') + '" id="opts">' + curQ.opts.map(function (v) { return '<button data-uji="opt" data-v="' + v + '">' + JAWI.html(v) + '</button>'; }).join('') + '</div>';
+    h += '<div class="opts ' + (curQ.opts.length === 3 ? curQ.opts.some(function (v) { return v.length > 6; }) ? 'n1' : 'n3' : '') + '" id="opts">' + curQ.opts.map(function (v) { return '<button data-uji="opt" data-v="' + v + '">' + JAWI.html(v) + '</button>'; }).join('') + '</div>';
     h += '<p class="fb" id="fb" aria-live="polite"></p><div class="confetti" id="conf"></div>';
     paperEl.innerHTML = h; paperEl.classList.remove('err'); sheet.hidden = false;
     drawIcons(paperEl);
@@ -454,10 +454,10 @@
     sfx('win'); JAWI.tamat(stars);
     var last = S.li === LEVELS.length - 1;
     paperEl.innerHTML = '<span class="stamp">MENANG!</span><div class="stars">' + [0, 1, 2].map(function (i) { return '<span class="' + (i < stars ? '' : 'off') + '">★</span>'; }).join('') + '</div>' +
-      '<h2>' + (last ? 'Raja Comot tumbang! Semua tahap selesai.' : 'Kubu ' + LEVELS[S.li].nama + ' runtuh!') + '</h2>' +
+      '<h2>' + (last ? 'Raja Comot tumbang! Semua kubu runtuh.' : 'Kubu ' + LEVELS[S.li].nama + ' runtuh!') + '</h2>' +
       '<div class="stats"><div><b>' + S.score + '</b><span>Skor</span></div><div><b>' + S.correct + '/' + (S.correct + S.wrong) + '</b><span>Soalan betul</span></div><div><b>+' + bonus + '</b><span>Bonus Rimau baki</span></div></div>' +
       '<p class="muted">' + (stars === 3 ? 'Tiga bintang! Semua soalan betul dan masih ada Rimau berbaki.' : S.wrong ? 'Jawab semua soalan betul untuk bintang ketiga.' : 'Simpan sekurang-kurangnya satu Rimau untuk bintang tambahan.') + '</p>' +
-      '<div class="row">' + (last ? '<button class="primary" id="wMenu" data-uji="menu">Kembali ke menu</button>' : '<button class="primary" id="wNext" data-uji="seterusnya" style="background:var(--accent);color:#fff">Tahap seterusnya ▸</button>') + '<button id="wAgain">Ulang tahap</button></div><div class="confetti" id="conf"></div>';
+      '<div class="row">' + (last ? '<button class="primary" id="wMenu" data-uji="menu">Kembali ke menu</button>' : '<button class="primary" id="wNext" data-uji="seterusnya" style="background:var(--accent);color:#fff">Kubu seterusnya ▸</button>') + '<button id="wAgain">Ulang tahap</button></div><div class="confetti" id="conf"></div>';
     sheet.hidden = false; confetti();
     if (last) document.getElementById('wMenu').onclick = function () { sheet.hidden = true; toMenu(); };
     else document.getElementById('wNext').onclick = function () { sheet.hidden = true; start(S.li + 1); };
@@ -557,7 +557,7 @@
   }
   function drawTrail(tr, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = PAPER2; ctx.strokeStyle = INK; ctx.lineWidth = 1; tr.forEach(function (p) { ctx.beginPath(); ctx.arc(p.x, p.y, p.big ? 4.5 : 2.6, 0, 6.3); ctx.fill(); ctx.stroke(); }); ctx.restore(); }
   function drawPreview(o) {
-    var vx = -o.x * KV, vy = -o.y * KV, x = SL.x + o.x, y = SL.y + o.y, g = engine.gravity.y * engine.gravity.scale * STEP * STEP, n = diff === 'mudah' ? 34 : 16;
+    var vx = -o.x * KV, vy = -o.y * KV, x = SL.x + o.x, y = SL.y + o.y, g = engine.gravity.y * engine.gravity.scale * STEP * STEP, n = JAWI.nilai(44, 28, 14);
     ctx.save(); ctx.fillStyle = INK;
     for (var i = 1; i <= n * 3; i++) { vy += g; vx *= 0.996; vy *= 0.996; x += vx; y += vy; if (y > GY) break; if (i % 3 === 0) { ctx.globalAlpha = 0.7 * (1 - i / (n * 3)); ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.3); ctx.fill(); } }
     ctx.restore();
@@ -634,7 +634,7 @@
   function hud() {
     if (!S) return;
     var L = LEVELS[S.li];
-    document.getElementById('hLv').textContent = 'Tahap ' + (S.li + 1) + ' · ' + L.nama;
+    document.getElementById('hLv').textContent = (S.li + 1) + ' daripada ' + LEVELS.length + ' · ' + L.nama;
     document.getElementById('hCom').textContent = engine ? comotsLeft() : 0;
     document.getElementById('hBird').textContent = S.queue.length + (S.state === 'sedia' ? 1 : 0);
     document.getElementById('hScore').textContent = S.score;
@@ -707,13 +707,10 @@
     var arr = starsSaved[diff] || [];
     document.getElementById('lvlGrid').innerHTML = LEVELS.map(function (L, i) {
       var st = arr[i] || 0;
-      return '<button class="lvl" data-li="' + i + '" data-uji="tahap-' + (i + 1) + '"><span class="n">Tahap ' + (i + 1) + '</span><span class="op">' + JAWI.html(L.op) + '</span><b>' + L.nama + '</b><span class="st">' + [0, 1, 2].map(function (k) { return '<span class="' + (k < st ? '' : 'off') + '">★</span>'; }).join('') + '</span></button>';
+      return '<button class="lvl" data-li="' + i + '" data-uji="tahap-' + (i + 1) + '"><span class="n">' + (i + 1) + '</span><span class="op">' + JAWI.html(L.op) + '</span><b>' + L.nama + '</b><span class="st">' + [0, 1, 2].map(function (k) { return '<span class="' + (k < st ? '' : 'off') + '">★</span>'; }).join('') + '</span></button>';
     }).join('');
     document.querySelectorAll('.lvl').forEach(function (b) { b.onclick = function () { start(+b.getAttribute('data-li')); }; });
   }
-  ['dMudah', 'dSukar'].forEach(function (id) {
-    document.getElementById(id).onclick = function () { diff = id === 'dMudah' ? 'mudah' : 'sukar'; document.getElementById('dMudah').setAttribute('aria-pressed', diff === 'mudah'); document.getElementById('dSukar').setAttribute('aria-pressed', diff === 'sukar'); renderLevels(); };
-  });
   document.getElementById('birdGuide').innerHTML = BORDER.map(function (t) { return '<div><canvas width="92" height="92" data-ic="' + t + '"></canvas><span><b>' + BIRDS[t].nama.replace('Rimau ', '') + '</b>' + BIRDS[t].ikon + '</span></div>'; }).join('');
   drawIcons(document.getElementById('birdGuide'));
   try { document.fonts.ready.then(function () { drawIcons(document.getElementById('birdGuide')); }); } catch (e) {}

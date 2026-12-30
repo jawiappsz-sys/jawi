@@ -79,6 +79,7 @@
   .vis { text-align: center; font-size: clamp(22px, 5vw, 30px); line-height: 1.25; letter-spacing: 2px; }
   .vis i { font-style: normal; display: inline-block; margin: 0 6px; font: 800 24px var(--font-ui); color: var(--muted); }
   .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .opts.n1 { grid-template-columns: 1fr; } .opts.n1 button { min-height: 54px; padding: 6px; }
   .opts.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .opts button { text-align: center; font: 800 clamp(22px, 5vw, 30px)/1.1 var(--font-ui); padding: 14px 8px; min-height: 64px; font-variant-numeric: tabular-nums; }
   .opts button.ok { background: var(--leaf); color: #fff; border-color: var(--leaf-dark); animation: pop .4s; }

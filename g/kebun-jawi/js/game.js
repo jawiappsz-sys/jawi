@@ -12,7 +12,7 @@
       p: { matahari: 'Matahari', penembak: 'Penembak', tembok: 'Tembok', ranjau: 'Periuk Api', es: 'Penembak Ais', bomCeri: 'Ceri Bom', ganda: 'Berganda' }
     }
   };
-  var G = { state: 'menu', lang: 'ms', lvl: 'mudah', level: 0, t: 0 };
+  var G = { state: 'menu', lang: 'ms', lvl: JAWI.nilai('mudah', 'sederhana', 'sukar'), level: 0, t: 0 };
   function tx() { return TX[G.lang]; }
 
   var PLANTS = {
@@ -238,15 +238,15 @@
   function newLevel(li) {
     var L = LEVELS[li]; G.level = li; uid = 0; plants = {}; zombies = []; peas = []; suns = []; fx = []; parts = []; banners = [];
     mowers = [0, 1, 2, 3, 4].map(function (r) { return { r: r, x: -0.45, run: false, gone: false }; });
-    G.sun = 150; G.wave = 0; G.waveT = 20; G.skyT = 6; G.flagWarn = 0; G.reward = null; G.over = false; G.kills = 0; G.benar = 0; G.salah = 0; G.sunSoal = 0; G.kombo = 0; G.sel = null; G.ghost = null; G.groanT = 4; G.wavePush = false;
+    G.sun = JAWI.nilai(225, 150, 125); G.wave = 0; G.waveT = JAWI.nilai(32, 24, 18); G.skyT = 6; G.flagWarn = 0; G.reward = null; G.over = false; G.kills = 0; G.benar = 0; G.salah = 0; G.sunSoal = 0; G.kombo = 0; G.sel = null; G.ghost = null; G.groanT = 4; G.wavePush = false;
     G.seeds = L.plants.map(function (p) { return { type: p, cdLeft: 0 }; });
     G.preview = []; var types = Object.keys(L.pool); for (var i = 0; i < 6; i++) G.preview.push({ id: 100 + i, type: types[i % types.length], armor: ZTYPES[types[i % types.length]].armor, x: 9.9 + (i % 2) * 0.7 + Math.random() * 0.2, r: 0.4 + i * 0.75 + Math.random() * 0.2, walk: Math.random() * 6, arm: true, flash: 0, slowT: 0 });
   }
   function rowY(r) { return SY(r + 0.5) + C * 0.36; }
   function pickZ(pool) { var tot = 0, k; for (k in pool) tot += pool[k]; var x = Math.random() * tot; for (k in pool) { x -= pool[k]; if (x <= 0) return k; } return 'biasa'; }
-  function spawnZ(type, r, x) { var Z = ZTYPES[type]; zombies.push({ id: ++uid, type: type, r: r, x: x, hp: Z.hp, max: Z.hp, armor: Z.armor, spd: Z.spd * (0.9 + Math.random() * 0.2), walk: Math.random() * 6, eating: null, slowT: 0, flash: 0, arm: true, arm2: true, dead: false, dieT: 0, chompT: 0 }); }
+  function spawnZ(type, r, x) { var Z = ZTYPES[type]; zombies.push({ id: ++uid, type: type, r: r, x: x, hp: Z.hp, max: Z.hp, armor: Z.armor, spd: Z.spd * JAWI.nilai(0.6, 0.85, 1.1) * (0.9 + Math.random() * 0.2), walk: Math.random() * 6, eating: null, slowT: 0, flash: 0, arm: true, arm2: true, dead: false, dieT: 0, chompT: 0 }); }
   function spawnWave() {
-    var L = LEVELS[G.level], w = G.wave, big = L.flags.indexOf(w) >= 0, budget = Math.max(1, Math.round(1 + w * L.mul * 1.6)), rows = [0, 1, 2, 3, 4];
+    var L = LEVELS[G.level], w = G.wave, big = L.flags.indexOf(w) >= 0, budget = Math.max(1, Math.round(1 + w * L.mul * 1.6 * JAWI.nilai(0.7, 0.9, 1.1))), rows = [0, 1, 2, 3, 4];
     if (big) { budget = Math.round(budget * 2.2) + 2; spawnZ('bendera', 2, 9.3); }
     var guard = 0; while (budget > 0 && guard++ < 60) { var ty = pickZ(L.pool), c = ZTYPES[ty].cost; if (w < 2 && ty !== 'biasa') ty = 'biasa', c = 1; if (c > budget && budget < 2) ty = 'biasa', c = 1; budget -= c; spawnZ(ty, rows[Math.floor(Math.random() * 5)], 9.25 + Math.random() * (big ? 1.6 : 0.8)); }
     G.wave++; G.wavePush = big; sfx('erang');
@@ -295,7 +295,7 @@
         var alive = zombies.filter(function (z) { return !z.dead; });
         G.waveT -= dt * (G.wave > 0 && alive.length === 0 ? 4 : 1);
         if (L.flags.indexOf(G.wave) >= 0 && G.waveT < 5 && !G.flagWarn) { G.flagWarn = 1; banner(G.wave === L.waves - 1 ? tx().terakhir : tx().gelombang, null, '#d9534a', 3, true); sfx('terompet'); }
-        if (G.waveT <= 0) { spawnWave(); G.waveT = 22 + Math.random() * 6 - Math.min(6, G.level * 1.5); G.flagWarn = 0; if (L.flags.indexOf(G.wave) >= 0) G.waveT += 4; }
+        if (G.waveT <= 0) { spawnWave(); G.waveT = (22 + Math.random() * 6 - Math.min(6, G.level * 1.5)) * JAWI.nilai(1.45, 1.15, 0.95); G.flagWarn = 0; if (L.flags.indexOf(G.wave) >= 0) G.waveT += 4; }
       } else if (!zombies.some(function (z) { return !z.dead; }) && !G.reward) { win(); }
       G.groanT -= dt; if (G.groanT <= 0) { G.groanT = 5 + Math.random() * 6; if (zombies.some(function (z) { return !z.dead; })) sfx('erang'); }
     }

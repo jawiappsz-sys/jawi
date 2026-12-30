@@ -5,7 +5,9 @@ HB.how = function (h) { var p = h.split(' = '); return JAWI.html(p[0]) + ' = ' +
 
 HB.show = function (id) { ['menu', 'game', 'end'].forEach(function (s) { $(s).hidden = s !== id; }); };
 
+HB.NYAWA = JAWI.nilai(7, 5, 4);
 HB.menuTrek = function () {
+  JAWI.satuButang('.lv', 'data-d', JAWI.nilai('mudah', 'sederhana', 'mencabar'));
   var T = HB.T, open = +(store('bj-buka') || 1);
   $('tracks').innerHTML = HB.TREK.map(function (t, i) {
     var lock = i >= open;
@@ -22,7 +24,7 @@ HB.hud = function (G) {
   var T = HB.T;
   $('hTr').textContent = T('track') + ' ' + (G.trek + 1) + '/' + HB.TREK.length;
   var h = '';
-  for (var i = 0; i < 5; i++) h += '<i data-ic="' + (i < G.nyawa ? 'heart' : 'heartO') + '" class="' + (i < G.nyawa ? '' : 'off') + '"></i>';
+  for (var i = 0; i < HB.NYAWA; i++) h += '<i data-ic="' + (i < G.nyawa ? 'heart' : 'heartO') + '" class="' + (i < G.nyawa ? '' : 'off') + '"></i>';
   if ($('hH').getAttribute('data-n') !== String(G.nyawa)) { $('hH').innerHTML = h; $('hH').setAttribute('data-n', G.nyawa); HB.paintIcons($('hH')); }
   $('hSeed').textContent = G.biji;
   $('hTime').textContent = fmtTime(G.masa);

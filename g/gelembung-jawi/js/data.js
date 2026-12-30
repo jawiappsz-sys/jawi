@@ -14,8 +14,8 @@
   ];
   const LAJU = [[5, 48, 4], [6, 44, 4], [6, 42, 5], [7, 40, 5], [7, 38, 5], [8, 34, 5], [9, 30, 6]];
   let senarai = asas;
-  if (J.bab) { let k = bab(J.bab); if (k.length < 6) k = nombor((x) => x.bab === J.bab || (x.jawi.length <= 4 && x.bab >= 5 && x.bab <= 7)); senarai = ['Pemanasan', 'Sederhana', 'Laju', 'Cabaran'].map((nama) => ({ nama, dari: k })); }
+  if (J.bab) { let k = bab(J.bab); if (k.length < 6) k = nombor((x) => x.bab === J.bab || (x.jawi.length <= 4 && x.bab >= 5 && x.bab <= 7)); senarai = ['Pemanasan', 'Kedua', 'Ketiga', 'Terakhir'].map((nama) => ({ nama, dari: k })); }
   root.GT_KATA = KATA;
-  root.GT_LEVELS = senarai.map((a, i) => { const l = LAJU[J.bab ? i * 2 : i]; return { op: 'abc'[i % 3], nama: a.nama, dari: a.dari, banyak: 6 + Math.min(3, i), target: l[0], rowEvery: l[1], rows: l[2], speed: 900 + i * 20 }; });
+  root.GT_LEVELS = senarai.map((a, i) => { const l = LAJU[J.bab ? i * 2 : i]; return { op: 'abc'[i % 3], nama: a.nama, dari: a.dari, banyak: J.nilai(4, 6, 7) + Math.min(J.nilai(2, 3, 3), i), target: Math.max(4, l[0] + J.nilai(-1, 0, 1)), rowEvery: Math.round(l[1] * J.nilai(1.7, 1.25, 0.9)), rows: Math.max(3, l[2] + J.nilai(-1, 0, 0)), speed: 900 + i * 20 }; });
   root.GT_SEDIA = (lv) => { lv.kolam = pilihKolam(lv.dari, lv.banyak); };
 })(window);

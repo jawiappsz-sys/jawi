@@ -325,7 +325,7 @@
   var GATE_X = [770, 1172], PORTAL_X = 1532;
 
   /* ---------- keadaan ---------- */
-  var state = 'menu', diff = 'mudah', time = 0, chapter = 0;
+  var state = 'menu', diff = JAWI.nilai('mudah', 'sedang', 'sulit'), HATI = JAWI.nilai(5, 4, 3), time = 0, chapter = 0;
   var hearts = 3, score = 0, streak = 0, firstOk = 0, wrongs = 0, itemsTotal = 0, chStart = null;
   var world = null, cam = 0, parts = [], texts = [], amb = [];
   var shake = 0, flash = 0, flashCol = INK, hitstop = 0, clearT = 0, mood = '', moodT = 0;
@@ -345,7 +345,7 @@
     return { lines: lines.slice(0, 3), w: Math.max(50, Math.min(84, mw + 16)), n: Math.min(3, lines.length) };
   }
   function pickQs(ch) {
-    var q = JAWI.soal(diff, 3), k = diff === 'sedang' ? pick([BANK.mudah, BANK.sulit]) : BANK[diff];
+    var q = JAWI.soal(diff, JAWI.nilai(3, 3, 3)), k = diff === 'sedang' ? pick([BANK.mudah, BANK.sulit]) : BANK[diff];
     var baca = { q: JAWI.tanya(q), kad: q, a: [q.ans].concat(q.opts.filter(function (o) { return o !== q.ans; })), why: q.how };
     return [baca, pick(k[ch])];
   }
@@ -362,7 +362,7 @@
     var d = LAYOUT[i];
     world = { i: i, ground: d.g.map(function (s) { return { x0: s[0], x1: s[1] }; }),
       plats: d.p.map(function (p) { return { x: p[0], y: p[1], w: p[2], u: ri(1, 90) }; }),
-      enemies: d.e.map(function (e) { return { a: e[0], b: e[1], x: rf(e[0], e[1] - 30), y: GROUND - 22, w: 26, h: 22, dir: Math.random() < 0.5 ? -1 : 1, sp: 26 + i * 4 + (diff === 'sulit' ? 6 : 0), dead: 0, t: rf(0, 3) }; }),
+      enemies: d.e.map(function (e) { return { a: e[0], b: e[1], x: rf(e[0], e[1] - 30), y: GROUND - 22, w: 26, h: 22, dir: Math.random() < 0.5 ? -1 : 1, sp: (26 + i * 4) * JAWI.nilai(0.5, 0.8, 1.2), dead: 0, t: rf(0, 3) }; }),
       items: [], got: 0, gates: [], bg: null, bgSC: 0 };
     world.plats.forEach(function (p, k) { world.items.push({ x: p.x + p.w / 2, y: p.y - 16, got: false, t: rf(0, 6), k: k }); });
     for (var g = 0; g < world.ground.length - 1; g++) { var gx = (world.ground[g].x1 + world.ground[g + 1].x0) / 2; if (gx < 740) world.items.push({ x: gx, y: GROUND - 58, got: false, t: rf(0, 6), k: g + 5 }); }
@@ -508,8 +508,8 @@
   /* ---------- DOM: hud, soalan, dialog, kad, toast ---------- */
   function hudUpdate() {
     $('hCh').textContent = 'Bab ' + (chapter + 1) + '/4';
-    var h = ''; for (var i = 0; i < 3; i++) h += '<span class="' + (i < hearts ? 'on' : 'off') + '">♥</span>';
-    $('hH').innerHTML = h; $('hH').setAttribute('aria-label', 'Nyawa ' + hearts + ' daripada 3');
+    var h = ''; for (var i = 0; i < HATI; i++) h += '<span class="' + (i < hearts ? 'on' : 'off') + '">♥</span>';
+    $('hH').innerHTML = h; $('hH').setAttribute('aria-label', 'Nyawa ' + hearts + ' daripada ' + HATI);
     $('hI').textContent = world ? (CHAPTERS[chapter].itemShort + ' ' + world.got + '/' + world.items.length) : '';
     $('hS').textContent = 'Markah ' + score;
   }
@@ -539,8 +539,8 @@
   /* ---------- aliran permainan ---------- */
   function show(id) { ['menu', 'game', 'end'].forEach(function (s) { $(s).hidden = s !== id; }); }
   function startGame(d) {
-    diff = d || 'mudah'; audioInit();
-    JAWI.mula(); hearts = 3; score = 0; streak = 0; firstOk = 0; wrongs = 0; itemsTotal = 0; chapter = 0;
+    audioInit();
+    JAWI.mula(); hearts = HATI; score = 0; streak = 0; firstOk = 0; wrongs = 0; itemsTotal = 0; chapter = 0;
     eqLight(0); show('game'); fit();
     var jump = parseInt(QS.get('ch') || '', 10);
     if (jump >= 1 && jump <= 4) { chapter = jump - 1; eqLight(chapter); enterChapter(chapter, false); }
@@ -550,7 +550,7 @@
   }
   function enterChapter(i, withTrans, fx, fy) {
     if (withTrans) takeSnap(fx, fy);
-    chapter = i; buildChapter(i); hearts = 3;
+    chapter = i; buildChapter(i); hearts = HATI;
     chStart = { score: score, firstOk: firstOk, wrongs: wrongs, items: itemsTotal };
     state = 'card'; cardT = 0; say(null);
     var C = CHAPTERS[i];
@@ -1165,7 +1165,7 @@
     var stars = won ? (wrongs <= 1 ? 3 : wrongs <= 3 ? 2 : 1) : 0;
     var sh = ''; for (var i = 0; i < 3; i++) sh += '<span class="' + (i < stars ? '' : 'off') + '">★</span>';
     $('eStars').innerHTML = sh; $('eStars').setAttribute('aria-label', stars + ' daripada 3 bintang');
-    $('eTag').textContent = 'Tahap ' + { mudah: 'Pengembara Cilik', sedang: 'Pengembara Hebat', sulit: 'Pakar Jawi Muda' }[diff];
+    $('eTag').textContent = 'Tahap ' + JAWI.namaAras;
     $('eh').textContent = won ? 'Pengembaraan tamat!' : 'Nyawa habis di Bab ' + (chapter + 1);
     $('eMsg').textContent = won ? (stars === 3 ? 'Hebat! Kamu memang pembaca Jawi yang handal.' : stars === 2 ? 'Bagus! Sedikit lagi untuk tiga bintang.' : 'Tamat! Main lagi untuk kumpul lebih banyak bintang.') : 'Tidak mengapa. Cuba lagi bab ini, nyawamu penuh semula.';
     $('eScore').textContent = score; $('eOk').textContent = firstOk + '/8'; $('eItems').textContent = itemsTotal;
@@ -1180,6 +1180,7 @@
     score = chStart.score; firstOk = chStart.firstOk; wrongs = chStart.wrongs; itemsTotal = chStart.items;
     eqLight(chapter); enterChapter(chapter, false);
   }
+  JAWI.satuButang('.lv', 'data-d', diff);
   function refreshBest() { ['mudah', 'sedang', 'sulit'].forEach(function (d) { var v = store('pengembaraan-jawi-' + d); $('b-' + d).textContent = v ? 'rekod ' + v : ''; }); }
 
   /* ---------- pratonton menu ---------- */

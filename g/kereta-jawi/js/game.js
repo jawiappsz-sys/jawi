@@ -4,10 +4,10 @@
   var PUTUS = 'اأإدذرزوۏءة', WARNA = ['#e9573f', '#f2a63b', '#4aa56b', '#3d8fc4', '#9a62b8', '#d9608f'];
   var kata = JAWI.kolam('mudah').filter(function (k) { return /^[\u0621-\u06FF]{2,6}$/.test(k.jawi); }), giliran = [], S = {};
   if (kata.length < 6) kata = JAWI.semua.filter(function (k) { return (k.bab === 3 || k.bab === 5) && /^[\u0621-\u06FF]{2,6}$/.test(k.jawi); });
-  function soal() { if (!giliran.length) { var a = JAWI.acak(kata), pendek = a.filter(function (k) { return k.jawi.length < 3; }), panjang = a.filter(function (k) { return k.jawi.length > 2; }).concat(JAWI.acak(JAWI.semua.filter(function (k) { return k.bab === 5 && /^[\u0621-\u06FF]{3,5}$/.test(k.jawi); }))); giliran = pendek.slice(0, 3).concat(panjang.slice(0, 5).sort(function (x, y) { return x.jawi.length - y.jawi.length; })); } var k = giliran.shift(); return { rumi: k.rumi, jawi: k.jawi, ans: k.jawi, gambar: k.gambar, how: k.rumi + ' = ' + k.jawi, arah: 'jawi' }; }
+  function soal() { if (!giliran.length) { var a = JAWI.acak(kata), pendek = a.filter(function (k) { return k.jawi.length < 3; }), panjang = a.filter(function (k) { return k.jawi.length > 2; }).concat(JAWI.acak(JAWI.semua.filter(function (k) { return k.bab === 5 && /^[\u0621-\u06FF]{3,5}$/.test(k.jawi); }))); giliran = JAWI.aras === 'susah' ? JAWI.ikutAras(panjang, 8).slice(0, 8).sort(function (x, y) { return x.jawi.length - y.jawi.length; }) : pendek.slice(0, 3).concat(JAWI.ikutAras(panjang, 5).slice(0, 5).sort(function (x, y) { return x.jawi.length - y.jawi.length; })); } var k = giliran.shift(); return { rumi: k.rumi, jawi: k.jawi, ans: k.jawi, gambar: k.gambar, how: k.rumi + ' = ' + k.jawi, arah: 'jawi' }; }
   function butang(g) {
     var h = g.q.jawi.split(''), semua = 'ابتجدرسمنيوکل'.split('').filter(function (x) { return h.indexOf(x) < 0; });
-    g.bawah.innerHTML = ''; JAWI.acak(h.concat(JAWI.acak(semua).slice(0, h.length > 4 ? 1 : 2))).forEach(function (x) {
+    g.bawah.innerHTML = ''; JAWI.acak(h.concat(JAWI.acak(semua).slice(0, JAWI.nilai(0, h.length > 4 ? 1 : 2, 4)))).forEach(function (x) {
       var b = document.createElement('button'); b.textContent = x; b.dataset.h = x; b.setAttribute('aria-label', 'Huruf ' + x); b.onclick = function () { pilih(g, b); }; g.bawah.appendChild(b);
     }); g.ukurAtas();
   }
