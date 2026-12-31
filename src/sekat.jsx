@@ -32,7 +32,7 @@ export function AksesDitutup({ account, emel, semak }) {
           <Google path="/" say={say} label="Guna akaun Google lain" />
           {emel && <Emel ke="/" />}
         </div>
-        <a className="link" href="https://teacherila.com">
+        <a className="link" href="https://teacherila.com/jawiz/">
           Lihat cara dapatkan JawiZ
         </a>
         <p className="fine" role="status">{msg}</p>
