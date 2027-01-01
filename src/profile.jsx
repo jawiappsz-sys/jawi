@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { enabled, wajibAkaun, login, logout, hantarKod, sahkanKod, removeAccount } from "./cloud";
+import { SenaraiAnak } from "./anak";
 import {
   Camera,
   Check,
@@ -153,7 +154,7 @@ export function Emel({ disabled, ke }) {
     </form>
   );
 }
-export function Profile({ account, google, emel, pending, profile, save, install, go, wipe }) {
+export function Profile({ profilAda, adik, anak, semua, gambar, pilihAnak, tambahAnak, padamAnak, account, google, emel, pending, profile, save, install, go, wipe }) {
   const [name, set] = useState(profile.name),
     [pic, select] = useState(profile.pic),
     [message, say] = useState("");
@@ -185,7 +186,10 @@ export function Profile({ account, google, emel, pending, profile, save, install
     }
   }
   return (
+    <>
+    {account && profilAda && <SenaraiAnak {...{ semua, adik, anak, gambar, pilihAnak, tambahAnak, padamAnak }} />}
     <section className="panel center">
+      {account && adik.length > 1 && <h2>Profil {profile.name}</h2>}
       <img src={pic} width="105" className="avatar" alt="Gambar profil kamu" />
       <div className="avatars">
         {[0, 1, 2, 3].map((i) => (
@@ -300,7 +304,7 @@ export function Profile({ account, google, emel, pending, profile, save, install
                 !confirm(
                   "Padam akaun " +
                     account.email +
-                    " daripada JawiZ? Semua bintang, pelekat dan kemajuan dipadam selama-lamanya.",
+                    " daripada JawiZ? " + (adik.length > 1 ? "Semua " + adik.length + " profil serta bintang, pelekat dan kemajuan mereka" : "Semua bintang, pelekat dan kemajuan") + " dipadam selama-lamanya.",
                 )
               )
                 return;
@@ -337,6 +341,7 @@ export function Profile({ account, google, emel, pending, profile, save, install
       )}
       <p role="status">{message}</p>
     </section>
+    </>
   );
 }
 // Google menolak log masuk daripada pelayar di dalam aplikasi lain

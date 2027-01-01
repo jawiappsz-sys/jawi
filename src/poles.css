@@ -925,3 +925,27 @@ summary:focus-visible {
 .emel .kodlain .link:disabled {
   opacity: 0.6;
 }
+/* Profil anak dalam satu akaun */
+.siapa .hello.readers { margin-top: 0; width: 190px; }
+.anakgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 18px 0; }
+.anakgrid button { flex: 0 1 128px; min-width: 0; display: grid; justify-items: center; gap: 5px; padding: 14px 8px; border-radius: 22px; background: #f3ecff; color: #321958; box-shadow: 0 4px #d6c2f7; }
+.anakgrid button:active { transform: translateY(3px); box-shadow: 0 1px #d6c2f7; }
+.anakgrid .avatar { width: 78px; height: 78px; object-fit: cover; }
+.anakgrid b { max-width: 100%; overflow-wrap: anywhere; font-size: 17px; line-height: 1.15; }
+.anakgrid small { display: flex; align-items: center; gap: 4px; font-weight: 800; color: #6a4a9c; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.anak { margin-bottom: 18px; }
+.anak h2 { margin-top: 0; }
+.anak ul { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
+.anak li { display: flex; align-items: center; border-radius: 20px; background: #f7f3ff; box-shadow: 0 4px #dfd1fa; }
+.anak li.kini { background: #edffd3; box-shadow: 0 4px #c3e48d; }
+.pilihanak { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 11px 13px; text-align: left; color: #321958; opacity: 1; }
+.pilihanak .avatar { width: 50px; height: 50px; object-fit: cover; }
+.pilihanak span { flex: 1 1 120px; min-width: 0; display: grid; }
+.pilihanak b { overflow-wrap: anywhere; }
+.pilihanak small { color: #6a4a9c; }
+.pilihanak em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-weight: 800; font-size: 13px; color: #356100; }
+.buanganak { flex: none; width: 48px; height: 48px; margin-right: 5px; display: grid; place-items: center; border-radius: 14px; color: #a12f1c; }
+.anak + .panel h2, .siapa h1 { overflow-wrap: anywhere; }
+.pilihanak:disabled { opacity: 1; filter: none; cursor: default; }
+.pilihanak em { margin-left: 62px; flex-basis: 100%; }

@@ -63,6 +63,11 @@ const [d] = await Promise.all([p.waitForEvent("download"), p.locator("[data-eksp
 await p.fill(".cari input", "AINA@"); assert.equal(await p.locator(".orang-semua .orang").count(), 1); await p.locator(".orang-semua .orang").click();
 await p.locator(".profil h1", { hasText: "Aina" }).waitFor(); assert.equal(await p.locator(".bab-grid li").count(), 22); await ada(p, "iPhone · Safari");
 await p.goBack(); await p.waitForSelector(".cari"); assert.equal(await p.inputValue(".cari input"), "AINA@");
+// Anak kedua dalam akaun Aina: baris sendiri, tab sendiri, rekod tidak bercampur
+await db.query("insert into jawiz_progress(owner,activity,value) values($1,'k2.profile','{\"name\":\"Adik Aina\",\"watak\":3}'),($1,'k2.baca1-1','true'),($1,'k2.kuiz1','{\"mode\":\"kuiz\",\"hits\":6,\"total\":6,\"stars\":3,\"tries\":1}')", [id(2)]);
+const adik = await buka("/murid"); await adik.waitForSelector(".orang-semua"); assert.equal(await adik.locator(".orang-semua .orang").count(), 4); await adik.locator(".orang-semua .orang", { hasText: "Adik Aina" }).click();
+await adik.locator(".profil h1", { hasText: "Adik Aina" }).waitFor(); assert.equal(await adik.locator(".kad b").nth(1).innerText(), "3"); await ada(adik, "1/5 topik · kuiz 6/6").catch(() => ada(adik, "kuiz 6/6")); await adik.screenshot({ path: (process.env.QA || "qa") + "/dash-adik.png" }).catch(() => {});
+await adik.locator(".adik a").first().click(); await adik.locator(".profil h1").getByText("Aina", { exact: true }).waitFor(); assert.equal(await adik.locator(".kad b").nth(1).innerText(), "1"); await adik.context().close(); await db.query("delete from jawiz_progress where activity like 'k2.%'"); await db.query("delete from jawiz_sejarah where anak=2");
 console.log("2. Ringkasan, carta, senarai, carian, muat turun dan rekod murid; nama berniat jahat tidak dijalankan");
 
 await p.locator("nav a", { hasText: "Aktiviti" }).click(); await p.locator("[data-lagi]").click(); await p.waitForFunction(() => document.querySelectorAll(".baris").length === 76);

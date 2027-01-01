@@ -55,6 +55,14 @@ assert.equal((await call(1, "jawiz_dash_masuk", null)).length, 4);
 // Log masuk hari ini dikira aktif walaupun rekod peserta masih lama
 await db.query("update jawiz_peserta set aktif=now()-interval '3 days' where id=$1", [id(4)]);
 assert.equal((await call(1, "jawiz_dash_ringkasan", 7)).aktif_hari, 4); assert(Date.now() - new Date((await call(1, "jawiz_dash_peserta")).find((x) => x.id === id(4)).aktif) < 6e4);
+// Anak kedua Aina dikira sebagai murid sendiri dan tidak mengubah angka Aina
+await put(3, "k2.profile", { name: "Adik Aina", watak: 3 }); await put(3, "k2.kuiz2", { mode: "kuiz", hits: 6, total: 6, stars: 3, tries: 1, date: Date.now() }); await put(3, "k3.profile", { hapus: 1 });
+const l2 = (await call(1, "jawiz_dash_peserta")).find((x) => x.nama === "Aina"); assert.deepEqual([l2.topik, l2.bintang, l2.pelekat, l2.kuiz, l2.purata], [1, 1, 0, 1, 50]);
+assert.deepEqual(l2.anak.map((x) => [x.anak, x.nama, x.topik, x.bintang, x.pelekat, x.purata]), [[2, "Adik Aina", 0, 3, 1, 100]]);
+const r2 = await call(1, "jawiz_dash_ringkasan", 7); assert.deepEqual([r2.murid, r2.bab[1].murid], [5, 2]);
+const s2 = await call(1, "jawiz_dash_seorang", id(3)); assert.equal(s2.anak.length, 1); assert.equal(s2.sejarah.filter((x) => x.anak === 2).length, 1);
+assert((await call(1, "jawiz_dash_aktiviti", false)).some((x) => x.nama === "Adik Aina" && x.anak === 2)); await as(3, "delete from jawiz_progress where activity ~ '^k[0-9]'"); await db.exec("delete from jawiz_sejarah where anak>1");
+await assert.rejects(as(1, "select * from jawiz_dalaman.anak"), /permission denied/);
 console.log("2. Angka laporan betul");
 
 await call(1, "jawiz_dash_tambah_cikgu", " Biasa@Example.com "); await assert.rejects(call(1, "jawiz_dash_tambah_cikgu", "bukan emel"), /check constraint/);

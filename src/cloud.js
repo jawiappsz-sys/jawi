@@ -55,8 +55,10 @@ export const hantarKod = async (email) =>
   ok(await (await client).auth.signInWithOtp({ email, options: { shouldCreateUser: true } }));
 export const sahkanKod = async (email, token) =>
   ok(await (await client).auth.verifyOtp({ email, token, type: "email" }));
-export const logout = async () =>
-  (await client).auth.signOut({ scope: "local" });
+export const logout = async () => {
+  delete sessionStorage["jawiz.anak"];
+  return (await client).auth.signOut({ scope: "local" });
+};
 // Tanpa Internet, sesi yang tamat tempoh tidak dapat disegarkan. Akaun pada peranti ini masih dikenali.
 function tersimpan() {
   try {
@@ -98,11 +100,21 @@ export async function saveCloud(a, items) {
   }));
   if (rows.length) ok(await (await client).from("jawiz_progress").upsert(rows));
 }
+// Profil adik-beradik muncul sendiri sebaik sahaja pangkalan data menyokongnya (lajur anak dalam jawiz_sejarah).
+// Tanpa semakan ini, rekod profil baharu ditolak dan menghalang kemajuan lain daripada dihantar.
+export const profilLast = () => wajibAkaun && localStorage["jawiz.profil"] === "1";
+export async function profilSedia() {
+  if (!profilLast()) {
+    const { error } = await (await client).from("jawiz_sejarah").select("anak").limit(1);
+    if (!error) localStorage["jawiz.profil"] = "1";
+  }
+  return profilLast();
+}
 // Padam akaun dan semua rekod peserta, di awan dan pada peranti ini
 export async function removeAccount(a) {
   ok(await (await client).rpc("jawiz_padam_akaun"));
-  for (const k of ["jawiz." + a.id, "jawiz.antri." + a.id, "pic." + a.id])
-    localStorage.removeItem(k);
+  for (const k of Object.keys(localStorage))
+    if (["jawiz." + a.id, "jawiz.antri." + a.id].includes(k) || k.startsWith("pic." + a.id)) localStorage.removeItem(k);
   await logout();
 }
 // Akses boleh ditutup mengikut e-mel dalam dashboard. Jawapan terakhir disimpan supaya kekal tertutup di luar talian.

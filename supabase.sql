@@ -44,9 +44,10 @@ create table if not exists public.jawiz_progress (
 );
 alter table public.jawiz_progress add column if not exists dikemas timestamptz not null default now();
 -- Hanya kunci yang dikenali: profile, hari, last, baca3-0, kuiz5, tarik-tali8 ...
+-- Profil anak tambahan dalam akaun yang sama memakai awalan k2. hingga k99. (k2.profile, k2.kuiz5). Tanpa awalan = profil pertama.
 alter table public.jawiz_progress drop constraint if exists jawiz_progress_activity_check;
 alter table public.jawiz_progress add constraint jawiz_progress_activity_check
- check (activity ~ '^(profile|hari|last|baca([1-9]|1[0-9]|2[0-2])-[0-9]{1,2}|(?!baca)[a-z][a-z-]{1,24}([1-9]|1[0-9]|2[0-2]))$');
+ check (activity ~ '^(k([2-9]|[1-9][0-9])[.])?(profile|hari|last|baca([1-9]|1[0-9]|2[0-2])-[0-9]{1,2}|(?!baca)[a-z][a-z-]{1,24}([1-9]|1[0-9]|2[0-2]))$');
 alter table public.jawiz_progress drop constraint if exists jawiz_progress_value_check;
 alter table public.jawiz_progress add constraint jawiz_progress_value_check check (pg_column_size(value)<1000);
 alter table public.jawiz_progress enable row level security;
@@ -69,6 +70,7 @@ create table if not exists public.jawiz_sejarah (
  cubaan int,
  masa timestamptz not null default now()
 );
+alter table public.jawiz_sejarah add column if not exists anak smallint not null default 1;
 create index if not exists jawiz_sejarah_owner on public.jawiz_sejarah(owner, masa desc);
 alter table public.jawiz_sejarah enable row level security;
 revoke all on public.jawiz_sejarah from public, anon, authenticated;
@@ -86,6 +88,9 @@ $$;
 create or replace function jawiz_dalaman.jaga_kemajuan() returns trigger
 language plpgsql security definer set search_path='' as $$
 begin
+ -- Profil anak yang sudah dipadam tidak boleh dihidupkan semula oleh peranti lama
+ if new.activity ~ '^k[0-9]+[.]' and exists(select 1 from public.jawiz_progress g where g.owner=new.owner
+  and g.activity=split_part(new.activity,'.',1)||'.profile' and g.value ? 'hapus') then return null; end if;
  new.dikemas := now();
  if tg_op='UPDATE' and new.value ? 'stars' and old.value ? 'stars' then
   new.value := new.value || jsonb_build_object(
@@ -100,31 +105,39 @@ create trigger jaga before insert or update on public.jawiz_progress for each ro
 -- Setiap perubahan kemajuan dicatat dan profil peserta dikemas kini
 create or replace function jawiz_dalaman.catat_kemajuan() returns trigger
 language plpgsql security definer set search_path='' as $$
-declare v jsonb := new.value; m text[]; t numeric; w timestamptz := now();
+declare v jsonb := new.value; m text[]; t numeric; w timestamptz := now(); a int := 1; k text := new.activity;
 begin
  if tg_op='UPDATE' and v is not distinct from old.value then return null; end if;
  insert into public.jawiz_peserta(id) values(new.owner) on conflict (id) do update set aktif=now();
- if new.activity='profile' then
+ if k ~ '^k[0-9]+[.]' then a := substring(k from '^k([0-9]+)')::int; k := split_part(k,'.',2); end if;
+ if a>1 and k='profile' then
+  if v ? 'hapus' then
+   delete from public.jawiz_progress where owner=new.owner and activity like 'k'||a||'.%' and activity<>new.activity;
+   delete from public.jawiz_sejarah where owner=new.owner and anak=a;
+  end if;
+  return null;
+ end if;
+ if k='profile' then
   update public.jawiz_peserta set
    nama=coalesce(nullif(left(trim(v->>'name'),15),''),nama),
    watak=coalesce(jawiz_dalaman.nombor(v,'watak',3)::smallint,watak)
    where id=new.owner;
   return null;
  end if;
- m := regexp_match(new.activity,'^baca([0-9]+)-([0-9]+)$');
+ m := regexp_match(k,'^baca([0-9]+)-([0-9]+)$');
  if m is not null then
   if tg_op='INSERT' then
-   insert into public.jawiz_sejarah(owner,jenis,bab,topik,aktiviti) values(new.owner,'baca',m[1]::int,m[2]::int+1,'baca');
+   insert into public.jawiz_sejarah(owner,anak,jenis,bab,topik,aktiviti) values(new.owner,a,'baca',m[1]::int,m[2]::int+1,'baca');
   end if;
   return null;
  end if;
- m := regexp_match(new.activity,'^([a-z-]+)([0-9]+)$');
+ m := regexp_match(k,'^([a-z-]+)([0-9]+)$');
  if m is null then return null; end if;
  -- masa sebenar bermain, termasuk latihan di luar talian
  t := jawiz_dalaman.nombor(v,'date',9e12);
  if t is not null then w := least(now(), greatest(to_timestamp(t/1000), now()-interval '1 year')); end if;
- insert into public.jawiz_sejarah(owner,jenis,bab,aktiviti,betul,jumlah,bintang,cubaan,masa) values(
-  new.owner, case when m[1]='kuiz' then 'kuiz' else 'main' end, m[2]::int, m[1],
+ insert into public.jawiz_sejarah(owner,anak,jenis,bab,aktiviti,betul,jumlah,bintang,cubaan,masa) values(
+  new.owner, a, case when m[1]='kuiz' then 'kuiz' else 'main' end, m[2]::int, m[1],
   jawiz_dalaman.nombor(v,'hits',1000)::int, jawiz_dalaman.nombor(v,'total',1000)::int,
   coalesce(jawiz_dalaman.nombor(v,'dapat',3),jawiz_dalaman.nombor(v,'stars',3))::smallint,
   jawiz_dalaman.nombor(v,'tries',1e6)::int, w);
@@ -191,16 +204,16 @@ create policy akses on public.jawiz_progress as restrictive for all to authentic
 create or replace view jawiz_dalaman.laporan_peserta as
 select p.id, p.nama, u.email as emel, p.daftar, u.last_sign_in_at as log_masuk_akhir, p.aktif as aktif_akhir,
  (select count(*) from public.jawiz_progress g where g.owner=p.id and g.activity ~ '^baca[0-9]') as topik_dibaca,
- (select coalesce(sum(jawiz_dalaman.nombor(g.value,'stars',3)),0)::int from public.jawiz_progress g where g.owner=p.id) as bintang,
+ (select coalesce(sum(jawiz_dalaman.nombor(g.value,'stars',3)),0)::int from public.jawiz_progress g where g.owner=p.id and g.activity !~ '^k[0-9]+[.]') as bintang,
  (select count(*) from public.jawiz_progress g where g.owner=p.id and g.activity ~ '^kuiz[0-9]' and jawiz_dalaman.nombor(g.value,'stars',3)=3) as pelekat,
- (select count(*) from public.jawiz_sejarah s where s.owner=p.id and s.jenis='main') as kali_main,
- (select count(*) from public.jawiz_sejarah s where s.owner=p.id and s.jenis='kuiz') as kali_kuiz,
- (select round(100.0*sum(s.betul)/nullif(sum(s.jumlah),0)) from public.jawiz_sejarah s where s.owner=p.id and s.jenis='kuiz') as purata_kuiz
+ (select count(*) from public.jawiz_sejarah s where s.owner=p.id and s.anak=1 and s.jenis='main') as kali_main,
+ (select count(*) from public.jawiz_sejarah s where s.owner=p.id and s.anak=1 and s.jenis='kuiz') as kali_kuiz,
+ (select round(100.0*sum(s.betul)/nullif(sum(s.jumlah),0)) from public.jawiz_sejarah s where s.owner=p.id and s.anak=1 and s.jenis='kuiz') as purata_kuiz
 from public.jawiz_peserta p join auth.users u on u.id=p.id
 order by p.aktif desc;
 create or replace view jawiz_dalaman.laporan_bab as
 select b as bab,
- count(distinct s.owner) as peserta,
+ count(distinct (s.owner,s.anak)) filter (where s.owner is not null) as peserta,
  count(*) filter (where s.jenis='baca') as topik_dibaca,
  count(*) filter (where s.jenis='main') as kali_main,
  count(*) filter (where s.jenis='kuiz') as kali_kuiz,

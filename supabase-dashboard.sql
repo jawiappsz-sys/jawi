@@ -93,6 +93,12 @@ begin
  if not coalesce((select terbuka from jawiz_dalaman.tetapan),false) then perform jawiz_dalaman.semak(); end if;
 end $$;
 
+-- PROFIL ANAK: satu baris bagi setiap anak tambahan dalam satu akaun (profil pertama ialah jawiz_peserta sendiri)
+create or replace view jawiz_dalaman.anak as
+select g.owner, substring(g.activity from '^k([0-9]+)')::int as anak, coalesce(nullif(left(trim(g.value->>'name'),15),''),'Anak') as nama,
+ coalesce(jawiz_dalaman.nombor(g.value,'watak',3),1)::int as watak
+from public.jawiz_progress g where g.activity ~ '^k[0-9]+[.]profile$' and not g.value ? 'hapus';
+
 -- RINGKASAN: murid sahaja, hari mengikut waktu Malaysia -------------------
 create or replace function public.jawiz_dash_ringkasan(p_hari int default 14) returns jsonb
 language plpgsql stable security definer set search_path='' as $$
@@ -102,11 +108,11 @@ begin
  mula := (h-n+1)::timestamp at time zone z;
  with m as (select * from jawiz_dalaman.orang where not cikgu),
  s as (select x.* from public.jawiz_sejarah x join m on m.id=x.owner where x.masa>=mula),
- d as (select (masa at time zone z)::date as h, count(*) filter (where jenis='baca') baca, count(*) filter (where jenis='main') main, count(*) filter (where jenis='kuiz') kuiz, count(distinct owner) murid from s group by 1),
- b as (select x.bab, count(distinct x.owner) murid, count(*) filter (where x.jenis='baca') baca, count(*) filter (where x.jenis='main') main, count(*) filter (where x.jenis='kuiz') kuiz,
+ d as (select (masa at time zone z)::date as h, count(*) filter (where jenis='baca') baca, count(*) filter (where jenis='main') main, count(*) filter (where jenis='kuiz') kuiz, count(distinct (owner,anak)) murid from s group by 1),
+ b as (select x.bab, count(distinct (x.owner,x.anak)) murid, count(*) filter (where x.jenis='baca') baca, count(*) filter (where x.jenis='main') main, count(*) filter (where x.jenis='kuiz') kuiz,
    round(100.0*sum(x.betul) filter (where x.jenis='kuiz')/nullif(sum(x.jumlah) filter (where x.jenis='kuiz'),0)) purata from public.jawiz_sejarah x join m on m.id=x.owner group by 1)
  select jsonb_build_object(
-  'murid',(select count(*) from m),
+  'murid',(select count(*) from m)+(select count(*) from jawiz_dalaman.anak a join m on m.id=a.owner),
   'baharu',(select count(*) from m where daftar>=now()-interval '7 days'),
   'aktif_hari',(select count(*) from m where (aktif at time zone z)::date=h),
   'aktif_minggu',(select count(*) from m where aktif>=now()-interval '7 days'),
@@ -126,14 +132,22 @@ declare c boolean := jawiz_dalaman.ialah_cikgu();
 begin
  perform jawiz_dalaman.semak_baca();
  return (with g as (select owner, count(*) filter (where activity ~ '^baca[0-9]') topik, coalesce(sum(jawiz_dalaman.nombor(value,'stars',3)),0)::int bintang,
-   count(*) filter (where activity ~ '^kuiz[0-9]' and jawiz_dalaman.nombor(value,'stars',3)=3) pelekat from public.jawiz_progress group by 1),
+   count(*) filter (where activity ~ '^kuiz[0-9]' and jawiz_dalaman.nombor(value,'stars',3)=3) pelekat from public.jawiz_progress where activity !~ '^k[0-9]+[.]' group by 1),
   s as (select owner, count(*) filter (where jenis='main') main, count(*) filter (where jenis='kuiz') kuiz,
-   round(100.0*sum(betul) filter (where jenis='kuiz')/nullif(sum(jumlah) filter (where jenis='kuiz'),0)) purata from public.jawiz_sejarah group by 1),
+   round(100.0*sum(betul) filter (where jenis='kuiz')/nullif(sum(jumlah) filter (where jenis='kuiz'),0)) purata from public.jawiz_sejarah where anak=1 group by 1),
+  ga as (select owner, substring(activity from '^k([0-9]+)')::int anak, max(dikemas) aktif, count(*) filter (where activity ~ '[.]baca[0-9]') topik,
+   coalesce(sum(jawiz_dalaman.nombor(value,'stars',3)),0)::int bintang, count(*) filter (where activity ~ '[.]kuiz[0-9]' and jawiz_dalaman.nombor(value,'stars',3)=3) pelekat
+   from public.jawiz_progress where activity ~ '^k[0-9]+[.]' group by 1,2),
+  sa as (select owner, anak, count(*) filter (where jenis='main') main, count(*) filter (where jenis='kuiz') kuiz,
+   round(100.0*sum(betul) filter (where jenis='kuiz')/nullif(sum(jumlah) filter (where jenis='kuiz'),0)) purata from public.jawiz_sejarah where anak>1 group by 1,2),
+  an as (select a.owner, jsonb_agg(jsonb_build_object('anak',a.anak,'nama',a.nama,'watak',a.watak,'aktif',ga.aktif,'topik',ga.topik,'bintang',ga.bintang,'pelekat',ga.pelekat,
+   'main',coalesce(sa.main,0),'kuiz',coalesce(sa.kuiz,0),'purata',sa.purata) order by a.anak) senarai
+   from jawiz_dalaman.anak a join ga on ga.owner=a.owner and ga.anak=a.anak left join sa on sa.owner=a.owner and sa.anak=a.anak group by 1),
   l as (select owner, count(*) masuk, max(masa) masuk_akhir from jawiz_dalaman.log_masuk group by 1)
   select coalesce(jsonb_agg(jsonb_build_object('id',o.id,'nama',o.nama,'watak',o.watak,'emel',o.emel,'cikgu',o.cikgu,'daftar',o.daftar,'aktif',o.aktif,
    'topik',coalesce(g.topik,0),'bintang',coalesce(g.bintang,0),'pelekat',coalesce(g.pelekat,0),'main',coalesce(s.main,0),'kuiz',coalesce(s.kuiz,0),'purata',s.purata,
-   'masuk',coalesce(l.masuk,0),'masuk_akhir',l.masuk_akhir,'disekat',case when c then o.disekat is not null end) order by o.aktif desc),'[]'::jsonb)
-  from jawiz_dalaman.orang o left join g on g.owner=o.id left join s on s.owner=o.id left join l on l.owner=o.id);
+   'anak',coalesce(an.senarai,'[]'::jsonb),'masuk',coalesce(l.masuk,0),'masuk_akhir',l.masuk_akhir,'disekat',case when c then o.disekat is not null end) order by o.aktif desc),'[]'::jsonb)
+  from jawiz_dalaman.orang o left join g on g.owner=o.id left join s on s.owner=o.id left join l on l.owner=o.id left join an on an.owner=o.id);
 end $$;
 
 create or replace function public.jawiz_dash_seorang(p_id uuid) returns jsonb
@@ -143,7 +157,8 @@ begin
  return (select jsonb_build_object('id',o.id,'nama',o.nama,'watak',o.watak,'emel',o.emel,'cikgu',o.cikgu,'daftar',o.daftar,'aktif',o.aktif,
   'disekat',case when jawiz_dalaman.ialah_cikgu() then o.disekat is not null end,
   'kemajuan',(select coalesce(jsonb_object_agg(activity,value),'{}'::jsonb) from public.jawiz_progress where owner=o.id),
-  'sejarah',(select coalesce(jsonb_agg(to_jsonb(x)-'owner'),'[]'::jsonb) from (select * from public.jawiz_sejarah where owner=o.id order by masa desc,id desc limit 60) x),
+  'anak',(select coalesce(jsonb_agg(jsonb_build_object('anak',a.anak,'nama',a.nama,'watak',a.watak) order by a.anak),'[]'::jsonb) from jawiz_dalaman.anak a where a.owner=o.id),
+  'sejarah',(select coalesce(jsonb_agg(to_jsonb(x)-'owner'-'urut'),'[]'::jsonb) from (select * from (select s.*, row_number() over (partition by s.anak order by s.masa desc,s.id desc) urut from public.jawiz_sejarah s where s.owner=o.id) y where urut<=60 order by masa desc,id desc) x),
   'masuk',(select coalesce(jsonb_agg(jsonb_build_object('masa',x.masa,'peranti',x.peranti)),'[]'::jsonb) from (select * from jawiz_dalaman.log_masuk where owner=o.id order by id desc limit 20) x))
   from jawiz_dalaman.orang o where o.id=p_id);
 end $$;
@@ -154,8 +169,8 @@ language plpgsql stable security definer set search_path='' as $$
 begin
  perform jawiz_dalaman.semak_baca();
  return (select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (
-  select s.id,s.owner,o.nama,o.watak,s.jenis,s.bab,s.topik,s.aktiviti,s.betul,s.jumlah,s.bintang,s.cubaan,s.masa
-  from public.jawiz_sejarah s join jawiz_dalaman.orang o on o.id=s.owner
+  select s.id,s.owner,s.anak,coalesce(a.nama,o.nama) nama,coalesce(a.watak,o.watak) watak,s.jenis,s.bab,s.topik,s.aktiviti,s.betul,s.jumlah,s.bintang,s.cubaan,s.masa
+  from public.jawiz_sejarah s join jawiz_dalaman.orang o on o.id=s.owner left join jawiz_dalaman.anak a on a.owner=s.owner and a.anak=s.anak
   where o.cikgu=coalesce(p_cikgu,false) and (p_jenis is null or s.jenis=p_jenis) and (p_bab is null or s.bab=p_bab)
    and (p_masa is null or (s.masa,s.id)<(p_masa,p_id))
   order by s.masa desc,s.id desc limit 50) x);

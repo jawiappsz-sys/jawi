@@ -58,6 +58,17 @@ assert.equal(g.value.stars, 2); assert.equal(g.value.tries, 2); assert.equal(g.v
 for (const k of ["kuiz23", "kuiz0", "x", "DROP", "baca5", "main 5"]) await assert.rejects(put(1, k, true), /check constraint/);
 await assert.rejects(put(1, "last", { x: Array.from({ length: 900 }, () => Math.random()) }), /check constraint/);
 console.log("2. Setiap aktiviti dicatat dan bintang tidak menurun");
+// Anak kedua dalam akaun yang sama: rekod berasingan, profil pertama tidak berubah
+const sebelum = JSON.stringify(await as(1, "select * from jawiz_progress where activity !~ '^k[0-9]' order by activity")), nama1 = (await as(1, "select nama from jawiz_peserta"))[0].nama;
+await put(1, "k2.profile", { name: "Adik", watak: 3 }); await put(1, "k2.kuiz22", { id: 22, mode: "kuiz", hits: 2, total: 6, stars: 1, dapat: 1, tries: 1, date: Date.now() }); await put(1, "k2.baca1-0", true); await put(1, "k2.hari", { d: "2027-01-01" }); await put(1, "k3.profile", { name: "Kecil" }); await put(1, "k3.baca1-0", true);
+assert.equal(JSON.stringify(await as(1, "select * from jawiz_progress where activity !~ '^k[0-9]' order by activity")), sebelum); assert.equal((await as(1, "select nama from jawiz_peserta"))[0].nama, nama1);
+assert.deepEqual((await as(1, "select anak,jenis,betul from jawiz_sejarah where anak>1 order by id")).map((x) => [x.anak, x.jenis, x.betul]), [[2, "kuiz", 2], [2, "baca", null], [3, "baca", null]]);
+for (const k of ["k1.profile", "k0.kuiz1", "k100.kuiz1", "k2.kuiz23", "k2.k3.kuiz1", "k2."]) await assert.rejects(put(1, k, true), /check constraint/);
+await put(1, "k2.profile", { hapus: Date.now() }); await put(1, "k2.profile", { name: "Adik" }); await put(1, "k2.baca1-1", true); // peranti lama tidak menghidupkan semula
+assert.deepEqual((await as(1, "select activity from jawiz_progress where activity like 'k%' and activity ~ '^k[0-9]' order by 1")).map((x) => x.activity), ["k2.profile", "k3.baca1-0", "k3.profile"]);
+assert.deepEqual((await as(1, "select anak from jawiz_sejarah where anak>1")).map((x) => x.anak), [3]); assert.equal((await log(1)).filter((x) => x.anak === 1).length, 5);
+await as(1, "delete from jawiz_progress where activity ~ '^k[0-9]'"); await db.exec("delete from jawiz_sejarah where anak>1");
+console.log("2b. Anak lain dalam akaun yang sama: rekod berasingan, padam tidak menyentuh anak lain");
 
 for (const t of ["peserta", "progress", "sejarah"]) {
   assert.equal((await as(2, `select * from jawiz_${t}`)).length, t === "peserta" ? 1 : 0);

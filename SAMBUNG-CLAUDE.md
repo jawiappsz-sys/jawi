@@ -68,3 +68,11 @@ Satu video bagi setiap bab (22 video, suara Cikgu Ila), dimainkan pada `/bab/<n>
 - 22 game bab menerima `?bab=…&aras=senang|pertengahan|susah`. Dalam game, guna `JAWI.nilai(senang, pertengahan, susah)`, `JAWI.laju` dan `JAWI.namaAras` (`public/g/_kit/jawi.js`). Jangan tambah pilihan tahap lain dalam menu game.
 - Sebutan: `public/suku/` mengandungi 611 rakaman suku kata dan perkataan, senarainya `src/suku.json`; nama huruf di `public/huruf/`. Suara peranti hanya digunakan jika tiada rakaman. Jika merakam semula "ca" atau "co", tulis "Cha" dan "Choh" pada penjana suara; tulisan "Ca" keluar sebagai "ka".
 - Uji semasa `npm run serve` berjalan: `npm run test:tahap` (22 game × 3 tahap, sampai habis, kelajuan, dan permainan belajar dalam 22 bab).
+
+## Profil adik-beradik dalam satu akaun (1 Januari 2027)
+
+Satu e-mel boleh mempunyai sehingga lima profil (`HAD_ANAK` dalam `src/progress.js`). Profil pertama memakai kunci asal dalam `jawiz_progress`, jadi rekod lama tidak dipindahkan. Profil lain memakai awalan `k2.` hingga `k99.`; nombor profil yang dipadam tidak digunakan semula dan ditanda `{hapus}` supaya peranti lama tidak menghidupkannya semula. `jawiz_sejarah.anak` menyimpan nombor profil.
+
+- Butang "Tambah profil" muncul sendiri hanya selepas `supabase-profil-20270101.sql` dijalankan dalam SQL Editor (`profilSedia` dalam `src/cloud.js`).
+- Halaman murid tidak memakai perkataan "anak" (disemak oleh `check.mjs`). Dashboard memaparkan setiap profil sebagai seorang murid: `/murid/<id>?anak=2`.
+- Uji: `npm run test:anak`, `npm run test:sql`, `npm run test:dashboard`.

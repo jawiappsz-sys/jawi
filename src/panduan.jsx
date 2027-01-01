@@ -12,7 +12,7 @@ import {
   UserRound,
   Compass,
 } from "lucide-react";
-import { enabled, wajibAkaun, caraLast } from "./cloud";
+import { enabled, wajibAkaun, caraLast, profilLast } from "./cloud";
 // Laman tanpa log masuk: semua petunjuk akaun Google tidak ditunjukkan
 const roles = [
   ["belajar", "Cara belajar", "Dari pilih bab sampai dapat pelekat", BookOpen],
@@ -38,11 +38,11 @@ const guides = {
     intro: "Akaun menyimpan bintang, pelekat dan topik yang sudah dibaca.",
     steps: [
       ["masuk", "Log masuk", "Guna e-mel yang sama semasa pembelian. Ketik butang Google di halaman pertama, kemudian pilih akaun kamu.", "Buka Profil", ["profil"]],
-      ["nama", "Pilih watak dan nama", "Guna nama panggilan sahaja. Nama dan watak boleh ditukar pada bila-bila masa.", "Tukar nama atau watak", ["profil"]],
+      ["nama", "Pilih watak dan nama", "Guna nama panggilan sahaja. Nama dan watak boleh ditukar pada bila-bila masa." + (profilLast() ? " Ada adik-beradik? Tambah profil dalam Profil." : ""), "Tukar nama atau watak", ["profil"]],
       ["akaun", "Semak simpanan", "Profil menunjukkan “Kemajuan disimpan dalam akaun”. Tanpa Internet, kemajuan menunggu dan dihantar kemudian.", "Semak Profil", ["profil"]],
       ["hasil", "Sambung di peranti lain", "Masuk dengan e-mel yang sama. Bintang, pelekat dan topik terakhir muncul semula.", "Lihat Hasil Saya", ["hasil"]],
     ],
-    after: ["Apa yang disimpan?", "E-mel, nama panggilan, watak dan kemajuan belajar. Foto profil kekal pada peranti. Semua rekod boleh dipadam sendiri dalam Profil."],
+    after: ["Apa yang disimpan?", "E-mel, nama panggilan, watak dan kemajuan belajar bagi setiap profil. Foto profil kekal pada peranti. Semua rekod boleh dipadam sendiri dalam Profil."],
   },
 };
 const install = [
@@ -58,7 +58,10 @@ const soalanEmel = [
 const faq = [
   ["E-mel mana yang perlu digunakan?", "Guna e-mel yang sama semasa pembelian JawiZ. E-mel lain dikira sebagai akaun yang berasingan."],
   ["Kemajuan saya hilang. Kenapa?", wajibAkaun ? "Semak e-mel dalam Profil. Kemajuan disimpan mengikut e-mel, jadi masuk dengan e-mel yang sama seperti sebelum ini." : enabled ? "Tanpa akaun, kemajuan disimpan dalam pelayar pada peranti itu sahaja. Masuk dengan Google supaya kemajuan disimpan dalam akaun dan muncul pada peranti lain." : "Kemajuan disimpan dalam pelayar pada peranti itu sahaja. Buka JawiZ dalam pelayar dan peranti yang sama, dan jangan kosongkan data pelayar."],
-  ["Bolehkah dua orang guna satu telefon?", "Boleh. Log keluar dalam Profil, kemudian masuk dengan e-mel yang lain. Kemajuan setiap akaun berasingan."],
+  ["Ada adik-beradik. Perlukah e-mel lain?", "Tidak perlu. Buka Profil dan ketik “Tambah profil”. Setiap profil ada bintang, pelekat dan markah sendiri dalam akaun yang sama, sehingga lima profil."],
+  ["Jika nama ditukar, hilangkah kemajuan?", "Tidak. Menukar nama hanya mengubah nama profil itu. Untuk adik-beradik, tambah profil baharu supaya kemajuan tidak bercampur."],
+  ["Bolehkah dua orang guna satu telefon?", profilLast() ? "Boleh. Setiap kali JawiZ dibuka, pilih siapa yang belajar. Untuk bertukar di tengah jalan, ketik gambar watak di penjuru atas dan pilih profil lain." : "Boleh. Log keluar dalam Profil, kemudian masuk dengan e-mel yang lain. Kemajuan setiap akaun berasingan."],
+  ["Bagaimana tahu bab mana yang perlu diulang?", "Buka Hasil Saya. Bab yang markah kuiznya di bawah 60% disenaraikan di bawah “Cuba sekali lagi”."],
   ["Dahulu belajar tanpa akaun. Hilangkah jika log masuk?", "Tidak. Kemajuan pada peranti itu dipindahkan ke akaun yang pertama masuk."],
   ["Google tidak membenarkan log masuk.", "Buka JawiZ dalam Chrome atau Safari. Google menyekat log masuk daripada pelayar dalam aplikasi seperti Instagram dan Facebook."],
   ["Kenapa butang “Dengar” tiada?", "Butang itu muncul jika peranti mempunyai suara Bahasa Melayu atau Bahasa Indonesia. Suara boleh ditambah dalam tetapan bahasa peranti."],
@@ -68,7 +71,7 @@ const faq = [
   ["Bagaimana mendapat pelekat?", "Jawab semua soalan kuiz bab dengan tepat pada cubaan pertama. Kuiz boleh diulang seberapa banyak kali."],
   ["Kenapa video belum ada?", "Video dimuat naik mengikut bab apabila siap. Sementara itu, setiap topik mempunyai kad bergerak."],
   ["Bagaimana menukar nama atau watak?", "Ketik gambar watak di penjuru atas, tukar nama atau watak, kemudian ketik “Simpan profil”."],
-].filter(([q]) => enabled || !/dua orang|log masuk|E-mel mana/.test(q));
+].filter(([q]) => profilLast() || !/adik-beradik|nama ditukar/.test(q)).filter(([q]) => enabled || !/dua orang|adik-beradik|nama ditukar|log masuk|E-mel mana/.test(q));
 export function Panduan({ page, go, tour, install: prompt }) {
   const g = (enabled || page !== "akaun") && guides[page];
   if (g)

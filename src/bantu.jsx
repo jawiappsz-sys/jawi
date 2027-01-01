@@ -1,7 +1,7 @@
 // Bantuan ringkas setiap skrin (butang ?) dan jelajah pertama di halaman utama
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
-import { enabled, wajibAkaun } from "./cloud";
+import { enabled, wajibAkaun, profilLast } from "./cloud";
 export const tips = {
   edu: ["Pilih bab", "belajar", [
     "Mula dengan Bab 1. Bab boleh dibuka mengikut apa-apa urutan.",
@@ -74,9 +74,11 @@ export const tips = {
   hasil: ["Hasil Saya", "belajar", [
     "Bintang datang daripada permainan dan kuiz. Bintang menaikkan pangkat.",
     "Pelekat berwarna bermaksud kuiz bab itu mendapat markah penuh.",
+    "Bab yang markah kuiznya di bawah 60% muncul di “Cuba sekali lagi”.",
     "Ketik pelekat yang berkunci untuk terus menjawab kuiznya.",
   ]],
   profil: ["Profil", enabled ? "akaun" : "soalan", [
+    ...(profilLast() ? ["Ketik “Tambah profil” supaya kemajuan adik-beradik tidak bercampur."] : []),
     "Tukar nama, watak atau foto, kemudian ketik “Simpan profil”.",
     ...(enabled ? ["Log masuk supaya kemajuan boleh disambung pada peranti lain."] : []),
     wajibAkaun ? "Semak “Kemajuan disimpan dalam akaun” sebelum bertukar peranti." : (enabled ? "Tanpa akaun, kemajuan" : "Kemajuan") + " disimpan dalam pelayar pada peranti ini sahaja.",

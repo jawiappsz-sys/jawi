@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState, useEffect, useRef } from "react";
+import React, { useMemo, Suspense, lazy, useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowLeft,
@@ -24,10 +24,11 @@ import "./montaj.css";
 import { Play, tone } from "./play";
 import { AksesDitutup } from "./sekat";
 import { Profile, Welcome } from "./profile";
+import { PilihAnak } from "./anak";
 import { Home, List, menu } from "./home";
 import { Results, modeNames } from "./results";
-import { semakAkses, tertutup, wajibAkaun, client, currentAccount, caraLast, caraMasuk, hadir, loadCloud, saveCloud } from "./cloud";
-import { book, read, store, merge, diff, starsOf, gamesOf, markDay, spellable } from "./progress";
+import { semakAkses, tertutup, wajibAkaun, client, currentAccount, caraLast, caraMasuk, hadir, loadCloud, saveCloud, profilSedia, profilLast } from "./cloud";
+import { book, read, store, merge, diff, starsOf, gamesOf, markDay, spellable, awalan, pandang, senaraiAnak, nomborBaharu, bersih, HAD_ANAK } from "./progress";
 import { url, parse, legacy } from "./rute";
 import { jaga, pesan } from "./jaga";
 import { arked, isArked } from "./arked";
@@ -191,7 +192,9 @@ function App() {
     [key, restart] = useState(0),
     [muted, mute] = useState(localStorage.mute === "1"),
     [account, auth] = useState(null),
-    [data, write] = useState(() => read("guest")),
+    [semua, write] = useState(() => read("guest")),
+    [profilAda, setProfilAda] = useState(profilLast),
+    [pilihan, setPilihan] = useState(() => sessionStorage["jawiz.anak"] || ""),
     [videos, video] = useState({}),
     [error, warn] = useState(""),
     [ready, setReady] = useState(!client),
@@ -209,6 +212,12 @@ function App() {
     s = sub || 0,
     home = p === "home",
     who = account?.id || "guest",
+    adik = senaraiAnak(semua),
+    // Pilihan anak hanya untuk tab ini, supaya dua tab boleh membuka dua anak
+    dipilih = adik.find((x) => who + ":" + x.n === pilihan)?.n,
+    anak = dipilih || 1,
+    gambar = who + (anak > 1 ? ".k" + anak : ""),
+    data = useMemo(() => pandang(semua, anak), [semua, anak]),
     ref = useRef(),
     loaded = useRef(0),
     buka = useRef(0),
@@ -220,7 +229,7 @@ function App() {
   const profile = {
     name: "Kawan",
     ...data.profile,
-    pic: picOf(who, data.profile),
+    pic: picOf(gambar, data.profile),
   };
   // Rekod masuk giliran dahulu. Giliran dikosongkan hanya selepas awan mengesahkannya.
   async function flush(a = ref.current.account) {
@@ -234,18 +243,41 @@ function App() {
       store(box, left);
       wait(!!Object.keys(left).length);
     } catch {
-      wait(true);
+      // Kiriman lain mungkin sudah berjaya sementara yang ini gagal
+      wait(!!Object.keys(read(box)).length);
     }
   }
-  function save(k, v) {
-    const next = { ...read(who), [k]: v };
+  const save = (k, v) => simpan(awalan(anak) + k, v);
+  function simpan(k, v) {
+    const next = bersih({ ...read(who), [k]: v });
     write(next);
     store(who, next);
     if (account) {
-      store("antri." + who, { ...read("antri." + who), [k]: v });
+      store("antri." + who, bersih({ ...read("antri." + who), [k]: v }));
       wait(true);
       flush();
     }
+  }
+  function pilihAnak(n, id = who) {
+    sessionStorage["jawiz.anak"] = id + ":" + n;
+    setPilihan(id + ":" + n);
+  }
+  // Rekod awan dibaca dahulu supaya dua peranti tidak memberi nombor yang sama kepada dua anak
+  async function tambahAnak(v) {
+    if (!navigator.onLine || !(await openAccount())) return "Perlu Internet untuk menambah profil. Cuba lagi.";
+    const kini = read(who),
+      n = nomborBaharu(kini);
+    if (senaraiAnak(kini).length >= HAD_ANAK || n > 99) return "Had profil sudah dicapai.";
+    simpan("k" + n + ".profile", { name: v.name, watak: v.watak });
+    pilihAnak(n);
+    pesan("Profil " + v.name + " sedia");
+    go("home");
+  }
+  function padamAnak(n) {
+    delete localStorage["pic." + who + ".k" + n];
+    if (n === anak) pilihAnak(1);
+    simpan("k" + n + ".profile", { hapus: Date.now() });
+    pesan("Profil dipadam");
   }
   async function openAccount() {
     const a = await currentAccount();
@@ -264,11 +296,10 @@ function App() {
       if (tutup) return false;
       const guest = read("guest"),
         // profil yang ditukar di luar talian mengatasi profil awan
-        waiting = read("antri." + a.id).profile;
+        waiting = Object.entries(read("antri." + a.id)).filter(([k]) => /(^|\.)profile$/.test(k) && !cloud[k]?.hapus);
       if (guest.profile) guest.profile = { watak: watakOf(localStorage["pic.guest"]), ...guest.profile };
       // Kemajuan tetamu pada peranti ini dipindahkan ke dalam akaun yang baru masuk
-      const all = merge(merge(guest, read(a.id)), cloud);
-      if (waiting) all.profile = waiting;
+      const all = bersih({ ...merge(merge(guest, read(a.id)), cloud), ...Object.fromEntries(waiting) });
       store(a.id, all);
       store("antri." + a.id, diff(all, cloud));
       if (Object.keys(guest).length) {
@@ -284,6 +315,7 @@ function App() {
       await flush(a);
       synced.current = a.id;
       hadir(a, read(a.id).last).catch(() => {});
+      profilSedia().then(setProfilAda).catch(() => {});
       return true;
     } catch {
       warn("Rekod awan tidak dapat dibuka. Kemajuan disimpan pada peranti.");
@@ -418,6 +450,10 @@ function App() {
       document.removeEventListener("visibilitychange", seen);
     };
   }, [account?.id]);
+  // Seorang anak sahaja: terus masuk. Anak kedua yang ditambah pada peranti lain tidak mengganggu sesi ini.
+  useEffect(() => {
+    if (account && ready && !dipilih && adik.length === 1) pilihAnak(1);
+  }, [account?.id, ready, dipilih, adik.length]);
   useEffect(() => {
     document.title = tabTitle(at);
   }, [at]);
@@ -489,7 +525,7 @@ function App() {
       if (e.name !== "AbortError") pesan("Salin pautan daripada bar alamat pelayar.");
     }
   }
-  const day = (kind) => save("hari", markDay(read(who).hari, kind));
+  const day = (kind) => save("hari", markDay(pandang(read(who), anak).hari, kind));
   function finish(id, mode, n, hits, total) {
     const k = mode + id,
       prev = data[k];
@@ -561,6 +597,18 @@ function App() {
       />
     );
   }
+  if (account && !dipilih && adik.length > 1 && !open)
+    return (
+      <PilihAnak
+        semua={semua}
+        adik={adik}
+        pic={(x) => picOf(who + (x.n > 1 ? ".k" + x.n : ""), x)}
+        pilih={(n) => {
+          pilihAnak(n);
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
   const focus = activity.includes(p);
   const sound = (
     <button
@@ -641,7 +689,7 @@ function App() {
           </div>
         </div>
       )}
-      <main key={p + (num ?? "") + (sub ?? "") + key} className={"wrap " + (!home ? "inside" : "")}>
+      <main key={anak + p + (num ?? "") + (sub ?? "") + key} className={"wrap " + (!home ? "inside" : "")}>
         {error && (
           <p role="alert" className="ribbon">
             {error}
@@ -706,6 +754,18 @@ function App() {
               </section>
             ) : p === "profil" ? (
               <Profile
+                profilAda={profilAda}
+                adik={adik}
+                anak={anak}
+                semua={semua}
+                gambar={(x) => picOf(who + (x.n > 1 ? ".k" + x.n : ""), x)}
+                pilihAnak={(n) => {
+                  pilihAnak(n);
+                  pesan("Sekarang giliran " + adik.find((x) => x.n === n).name);
+                  go("home");
+                }}
+                tambahAnak={tambahAnak}
+                padamAnak={padamAnak}
                 account={account}
                 google={google}
                 emel={emel}
@@ -721,8 +781,8 @@ function App() {
                 save={(v) => {
                   if (!ready) return warn("Tunggu sebentar sehingga akaun siap.");
                   const watak = watakOf(v.pic);
-                  if (watak == null) localStorage["pic." + who] = v.pic;
-                  else delete localStorage["pic." + who];
+                  if (watak == null) localStorage["pic." + gambar] = v.pic;
+                  else delete localStorage["pic." + gambar];
                   save("profile", { ...data.profile, name: v.name, ...(watak != null && { watak }) });
                   pesan("Profil disimpan");
                   go("home");

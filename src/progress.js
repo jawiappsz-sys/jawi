@@ -25,11 +25,38 @@ export const today = (t = Date.now()) => {
     .map((x) => String(x).padStart(2, "0"))
     .join("-");
 };
+// Beberapa anak dalam satu akaun. Profil pertama memakai kunci asal; anak lain memakai awalan k2. hingga k99.
+export const HAD_ANAK = 5;
+const ANAK = /^k(\d+)\./;
+export const awalan = (n) => (n > 1 ? "k" + n + "." : "");
+export const pandang = (semua, n) =>
+  Object.fromEntries(
+    Object.entries(semua)
+      .filter(([k]) => +(ANAK.exec(k)?.[1] || 1) === n)
+      .map(([k, v]) => [k.replace(ANAK, ""), v]),
+  );
+export const senaraiAnak = (semua) =>
+  Object.entries(semua)
+    .filter(([k, v]) => k.replace(ANAK, "") === "profile" && v && !v.hapus)
+    .map(([k, v]) => ({ n: +(ANAK.exec(k)?.[1] || 1), ...v }))
+    .sort((a, b) => a.n - b.n);
+// Nombor anak yang dipadam tidak digunakan semula
+export const nomborBaharu = (semua) =>
+  Math.max(1, ...Object.keys(semua).map((k) => +(ANAK.exec(k)?.[1] || 1))) + 1;
+// Rekod anak yang sudah dipadam dibuang, kecuali tandanya
+export const bersih = (semua) =>
+  Object.fromEntries(
+    Object.entries(semua).filter(([k]) => {
+      const m = ANAK.exec(k);
+      return !m || k === m[0] + "profile" || !semua[m[0] + "profile"]?.hapus;
+    }),
+  );
 // Rekod peranti dan awan digabung supaya latihan luar talian tidak hilang.
 export function merge(local, cloud) {
   const out = { ...cloud };
   for (const [k, a] of Object.entries(local)) {
-    const b = cloud[k];
+    const b = cloud[k],
+      pokok = k.replace(ANAK, "");
     if (b == null) out[k] = a;
     else if (a?.mode) {
       const late = (a.date || 0) >= (b.date || 0) ? a : b;
@@ -38,8 +65,8 @@ export function merge(local, cloud) {
         stars: Math.max(a.stars || 0, b.stars || 0),
         tries: Math.max(a.tries || 0, b.tries || 0),
       };
-    } else if (k === "hari" && a.d > b.d) out[k] = a;
-    else if (k === "last" && (a.t || 0) > (b.t || 0)) out[k] = a;
+    } else if (pokok === "hari" && a.d > b.d) out[k] = a;
+    else if (pokok === "last" && (a.t || 0) > (b.t || 0)) out[k] = a;
   }
   return out;
 }

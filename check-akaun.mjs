@@ -77,7 +77,7 @@ async function device(dev, path = "/") {
 const goto = (p, x) => p.evaluate((x) => { history.pushState({}, "", x); dispatchEvent(new PopStateEvent("popstate")); }, x);
 const rows = async (sql, ...a) => { await lock.catch(() => {}); return (await db.query(sql, a)).rows; };
 const until = async (what, f) => { for (let i = 0; i < 80; i++) { if (await f()) return; await new Promise((ok) => setTimeout(ok, 100)); } throw Error("tidak berlaku: " + what); };
-const saved = async (p) => { try { await p.locator(".account").getByText("Kemajuan disimpan dalam akaun").waitFor(); } catch (e) { throw Error("belum disimpan: " + p.url() + " " + (await p.locator("body").innerText()).slice(0, 300)); } };
+const saved = async (p) => { try { await p.locator(".account").getByText("Kemajuan disimpan dalam akaun").waitFor(); } catch (e) { throw Error("belum disimpan: " + p.url() + " " + (await p.locator("body").innerText()).slice(-700)); } };
 
 // 1. Akaun wajib: tiada jalan masuk tanpa akaun, termasuk melalui alamat terus, sejarah pelayar atau kemajuan tetamu lama
 const TETAMU = { profile: { name: "Tetamu", watak: 1 }, "baca3-0": true, "tarik-tali8": { id: 8, mode: "tarik-tali", hits: 5, total: 5, stars: 3, dapat: 3, tries: 1, date: Date.now() } };
