@@ -9,3 +9,5 @@
 @font-face{font-family:"Jawi";src:url(fon/naskh-ha-700.woff2) format("woff2");font-weight:100 900;font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 .jw{font-family:"Jawi",serif!important;font-weight:700;direction:rtl;unicode-bidi:isolate;line-height:1.45}
 @media (pointer:coarse){.tools .muted.keys{display:none}}
+/* Butang mula sentiasa kelihatan pada skrin kecil atau telefon baring */
+#menu .aksi:has(#bMula),#menu>#mMain{position:sticky;bottom:8px;z-index:5}
