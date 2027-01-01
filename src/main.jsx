@@ -40,7 +40,8 @@ import { SuisMuzik, useMuzik } from "./suis";
 import "./glow.css"; // tema mengatasi gaya asas
 import "./arked.css";
 import "./cerita.css";
-import "./poles.css"; // terakhir: navigasi, panduan dan kemasan
+import "./poles.css"; // navigasi, panduan dan kemasan
+import "./skrin.css"; // terakhir: penyesuaian saiz skrin
 // Bahagian berat (gerakan nota, panduan) dimuat apabila diperlukan
 const Chapter = lazy(() => import("./chapter").then((m) => ({ default: m.Chapter })));
 const Panduan = lazy(() => import("./panduan").then((m) => ({ default: m.Panduan })));

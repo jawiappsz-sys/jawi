@@ -133,3 +133,6 @@ body.pv #qText { font-size: 18px; padding-bottom: 4px; } body.pv #qText.goal { f
 body.pv #qOpts { display: none; }
 body.pv .ccard, body.pv .hint { display: none !important; }
 @media (prefers-reduced-motion: reduce) { #qText.pop, .ccard, .toast { animation: none; } }
+
+/* Butang Main sentiasa kelihatan pada skrin kecil atau telefon baring */
+#menu .levels{position:sticky;bottom:8px;z-index:5}

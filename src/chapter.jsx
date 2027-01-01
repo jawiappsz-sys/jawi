@@ -247,7 +247,7 @@ function Tracing({ c, finishTrace }) {
     [tahap, tukar] = useState(() => Math.max(0, tahapAkhir("tekap")));
   useEffect(() => (sebutKad(r, j), senyap), [selected]);
   return (
-    <section className="panel center">
+    <section className="panel center tekap">
       <SuisTahap game="tekap" tahap={tahap} tukar={tukar} />
       {pickArt(r) && <img className="gamePic" src={art(pickArt(r))} alt="" />}
       <h2>{r}</h2>

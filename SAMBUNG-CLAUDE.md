@@ -76,3 +76,4 @@ Satu e-mel boleh mempunyai sehingga lima profil (`HAD_ANAK` dalam `src/progress.
 - Butang "Tambah profil" muncul sendiri hanya selepas `supabase-profil-20270101.sql` dijalankan dalam SQL Editor (`profilSedia` dalam `src/cloud.js`).
 - Halaman murid tidak memakai perkataan "anak" (disemak oleh `check.mjs`). Dashboard memaparkan setiap profil sebagai seorang murid: `/murid/<id>?anak=2`.
 - Uji: `npm run test:anak`, `npm run test:sql`, `npm run test:dashboard`.
+- Saiz skrin: penyesuaian telefon kecil, telefon baring, tablet dan komputer ada dalam `src/skrin.css` (dimuat paling akhir). Uji 13 saiz × 29 halaman dengan `npm run test:skrin`; `GAMBAR=folder` menyimpan tangkapan skrin.

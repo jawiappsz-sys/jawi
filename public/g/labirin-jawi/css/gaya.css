@@ -139,3 +139,6 @@
   .opts button .jw { font-size: 1.45em; }
   .slots span, .tiles button { font-family: 'Jawi', serif; line-height: 1.2; }
   .words button span .jw { font-size: 24px; line-height: 1.3; }
+
+/* Butang Main sentiasa kelihatan pada skrin kecil atau telefon baring */
+#menu .levels{position:sticky;bottom:8px;z-index:5}

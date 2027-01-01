@@ -332,7 +332,7 @@ function Main({ chapter: c, mode, finish, go, tahap }) {
     );
   }
   return (
-    <section className="panel center">
+    <section className="panel center main">
       <img
         className="gamePic"
         src={
