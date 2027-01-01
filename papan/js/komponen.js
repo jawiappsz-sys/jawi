@@ -23,7 +23,7 @@ export const barisAktiviti = (x, orang = true) => {
   const [buat, apa] = perbuatan(x);
   return html`<li class="baris ${x.jenis}">
     ${orang ? muka(x) : html`<span class="bulat jenis">${ikon(ikonJenis[x.jenis])}</span>`}
-    <div class="isi">${orang && html`<a class="nama" href="/murid/${x.owner}">${x.nama}</a>`}<span><b class="buat ${x.jenis}">${buat}</b> ${apa}</span><small><span>Bab ${x.bab}</span><i> · </i><span>${jam(x.masa)}</span></small></div>
+    <div class="isi">${orang && html`<a class="nama" href="/murid/${x.owner}${x.anak > 1 ? "?anak=" + x.anak : ""}">${x.nama}</a>`}<span><b class="buat ${x.jenis}">${buat}</b> ${apa}</span><small><span>Bab ${x.bab}</span><i> · </i><span>${jam(x.masa)}</span></small></div>
     <div class="hujung">${x.jumlah ? html`<b>${x.betul}/${x.jumlah}</b>` : ""}${x.bintang != null ? bintang(x.bintang) : ""}</div></li>`;
 };
 // Data yang disegarkan sendiri tidak membuang baris yang sudah dibuka dengan "Tunjuk lagi"

@@ -83,3 +83,6 @@ a.nama { text-decoration: underline; text-decoration-color: #cbb8ee; text-underl
 .hadir .tanda { flex: none; } .hadir .tanda:not(.hijau) { background: #fff; }
 .hadir .baharu { background: #eefcd6; box-shadow: inset 0 0 0 2px #a9e83a; }
 .senarai .baharu { background: #f3fde2; border-radius: 14px; }
+
+/* Anak dalam satu akaun */
+.adik { all: unset; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; } .adik a { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 16px 6px 8px; border-radius: 999px; background: #fff; color: #321958; text-decoration: none; } .adik a[aria-current] { background: #c3fa56; }

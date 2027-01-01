@@ -11,7 +11,7 @@ function jadual() {
   const l = pilih();
   if (!l.length) return kosong(data.some((o) => !o.cikgu) ? "Tiada murid yang sepadan." : "Belum ada murid. Senarai muncul selepas murid log masuk di JawiZ.", 2);
   return html`<p class="kira">${l.length} murid</p><div class="orang kepala-jadual" role="group" aria-label="Susun senarai"><span></span>${lajur.map(([k, t, pc]) => html`<button class="${pc ? "pc" : ""}" data-susun="${k}" aria-pressed="${k === susun}">${t}</button>`)}<span></span></div>
-  <div class="orang-semua">${l.slice(0, had).map((o) => html`<a class="orang" href="/murid/${o.id}">${muka(o)}<span class="siapa"><b>${o.nama}</b><small>${o.emel}</small></span><span class="bila">${o.disekat ? html`<span class="tanda merah">Disekat</span>` : status(o)}</span>
+  <div class="orang-semua">${l.slice(0, had).map((o) => html`<a class="orang" href="/murid/${o.id}${o.no ? "?anak=" + o.no : ""}">${muka(o)}<span class="siapa"><b>${o.nama}</b><small>${o.emel}</small></span><span class="bila">${o.disekat ? html`<span class="tanda merah">Disekat</span>` : status(o)}</span>
     <span class="n"><b>${o.topik}<i>/${jumlahTopik}</i></b><small>topik</small></span><span class="n"><b>${o.bintang}</b><small>bintang</small></span><span class="n"><b>${o.pelekat}<i>/22</i></b><small>pelekat</small></span><span class="n ${o.purata != null && o.purata < 60 ? "rendah" : ""}"><b>${o.purata == null ? "–" : o.purata + "%"}</b><small>kuiz</small></span><span class="n pc"><b>${o.main}</b><small>main</small></span><span class="n pc tarikh">${tarikh(o.daftar)}</span><span class="n"><b>${o.masuk}</b><small>kali masuk</small></span>${ikon("kanan", 20)}</a>`)}</div>
   ${l.length > had && html`<button class="lembut lebar" data-lagi>Tunjuk lagi</button>`}`;
 }
@@ -20,7 +20,8 @@ const sel = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'
 export default {
   tajuk: "Murid", segar: true,
   muat: (api) => api("peserta"),
-  terima(d) { data = d; },
+  // Setiap anak dalam satu akaun dipaparkan sebagai seorang murid
+  terima(d) { data = d.flatMap((o) => [o, ...(o.anak || []).map((a) => ({ ...o, ...a, no: a.anak }))]); },
   papar() {
     return html`<div class="atas"><h1>Murid</h1><button class="lembut" data-eksport>${ikon("turun", 20)} Excel</button></div>
     <label class="cari">${ikon("cari")}<input type="search" placeholder="Cari nama atau e-mel" aria-label="Cari nama atau e-mel" value="${cari}"></label>
