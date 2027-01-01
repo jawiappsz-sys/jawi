@@ -723,7 +723,7 @@ button.sel {
   container-type: inline-size;
   position: relative;
   background:
-    linear-gradient(transparent 65%, #d6caee 65% 65.6%, transparent 65.6%),
+    linear-gradient(transparent 65.4%, #a98be0 65.4% 66.7%, transparent 66.7%),
     #faf8ff;
   display: grid;
   place-items: center;

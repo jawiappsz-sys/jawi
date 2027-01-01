@@ -21,9 +21,14 @@ export const namaFail = (rumi) => {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 };
-export const adaSuku = (rumi) => ada.has(namaFail(rumi));
-// Benar jika teks hanya mengandungi nama huruf tunggal, contohnya "د" atau "س ش"
-export const adaBunyi = (teks) => pecah(teks).every(Boolean);
+// Fail rakaman bagi satu kad. Nama huruf didahulukan (Ra disebut "ro"), termasuk kad yang memaparkan semua bentuknya (ج جـ ـجـ ـج).
+// Kemudian suku kata atau perkataan, dan akhir sekali beberapa nama huruf berturut-turut.
+export function rakaman(rumi, jawi) {
+  const x = [...new Set((jawi || "").replace(/ـ/g, "").trim().split(/\s+/))], nama = x.map((a) => huruf[a]?.bunyi);
+  const semua = nama.every(Boolean) ? nama.map((a) => "/huruf/" + a) : null;
+  if (semua && x.length === 1 && huruf[x[0]].nama === rumi) return semua;
+  return ada.has(namaFail(rumi)) ? ["/suku/" + namaFail(rumi)] : semua;
+}
 const muat = (nama) =>
   (simpan[nama] ||= fetch(nama + ".m4a")
     .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
@@ -41,7 +46,7 @@ export function senyap() {
   src = null;
 }
 export const sebutHuruf = (teks) => main(pecah(teks).filter(Boolean).map((x) => "/huruf/" + x));
-export const sebutSuku = (rumi) => main(["/suku/" + namaFail(rumi)]);
+export const sebutKad = (rumi, jawi) => main(rakaman(rumi, jawi) || []);
 async function main(fail) {
   senyap();
   const AC = window.AudioContext || window.webkitAudioContext;

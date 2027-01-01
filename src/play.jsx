@@ -5,6 +5,7 @@ import { book } from "./progress";
 import { useJaga } from "./jaga";
 import { PilihTahap, TAHAP } from "./tahap";
 import { berbunyi, redup } from "./muzik";
+import { huruf, naikHuruf } from "./huruf";
 import {
   ArrowRight,
   Check,
@@ -44,7 +45,8 @@ export function mix(list) {
 }
 // Tekap dengan semakan: berapa banyak bentuk diliputi dan berapa kemas goresannya
 const W = 900,
-  H = 400;
+  H = 400,
+  GARIS = 262; // sama dengan garisan .paper dalam style.css (65.5%)
 // [bahagian bentuk yang mesti diliputi, kekemasan, tebal garisan] bagi Senang, Pertengahan, Susah
 const TEKAP = [
   [0.5, 0.28, 34],
@@ -68,21 +70,23 @@ export function Trace({ word, done, tahap = 1 }) {
       g.direction = "rtl";
       g.textAlign = "center";
       g.textBaseline = "alphabetic";
-      g.font = font(230);
+      // Huruf tunggal sama saiz semuanya; perkataan dikecilkan supaya muat di atas dan di bawah garisan
+      g.font = font(100);
       const box = g.measureText(word),
-        size = Math.min(
-          250,
-          (230 * W * 0.84) / box.width,
-          (230 * H * 0.8) /
-            (box.actualBoundingBoxAscent + box.actualBoundingBoxDescent),
-        );
+        size = huruf[word]
+          ? 270 // lam yang dinaikkan masih muat
+          : Math.min(
+              250,
+              (100 * W * 0.84) / box.width,
+              (100 * (GARIS - 24)) / box.actualBoundingBoxAscent,
+              (100 * (H - GARIS - 16)) / Math.max(1, box.actualBoundingBoxDescent),
+            );
       g.font = font(size);
-      const m = g.measureText(word);
       g.fillStyle = "#cdb8f3";
       g.fillText(
         word,
         W / 2,
-        H / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2,
+        GARIS - naikHuruf(word) * size,
       );
     };
     paint();

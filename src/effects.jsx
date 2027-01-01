@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import { X, Volume2, ArrowLeft, ArrowRight } from "lucide-react";
 import { art, pickArt } from "./illustrations";
 import { cakap } from "./muzik";
-import { adaBunyi, adaSuku, sebutHuruf, sebutSuku, senyap } from "./bunyi";
+import { rakaman, sebutKad, senyap } from "./bunyi";
+import { huruf, naikHuruf } from "./huruf";
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const colours = ["#c3fa56", "#ffd84a", "#ff8ad4", "#7fe3ff", "#b88bff"];
 // Taburan bintang ketika berjaya
@@ -80,14 +81,28 @@ export function speak(text) {
 }
 // Rakaman dahulu: suku kata atau perkataan, kemudian nama huruf. Suara peranti selalu tersalah sebut (ca, ga, ka), jadi pilihan terakhir sahaja
 export function Speak({ text, jawi }) {
-  const suara = useVoice(), kata = adaSuku(text), huruf = !kata && adaBunyi(jawi);
-  return kata || huruf || suara ? (
-    <button className="soft" onClick={() => (kata ? sebutSuku(text) : huruf ? sebutHuruf(jawi) : speak(text))}>
+  const suara = useVoice(), ada = rakaman(text, jawi);
+  return ada || suara ? (
+    <button className="soft" onClick={() => (ada ? sebutKad(text, jawi) : speak(text))}>
       <Volume2 />
       Dengar
     </button>
   ) : null;
 }
+// Huruf tunggal dilukis pada garisan supaya jelas bahagian yang duduk di atas dan yang turun ke bawah
+export const Aksara = ({ rumi, jawi, className }) =>
+  huruf[jawi]?.nama === rumi ? (
+    <svg className="aksara" viewBox="0 -14 180 134" role="img" aria-label={jawi} data-huruf={jawi}>
+      <path d="M8 85H172" stroke="#b79be8" strokeWidth="2" strokeLinecap="round" />
+      <text x="90" y={84 - naikHuruf(jawi) * 100} fontSize="100" textAnchor="middle" direction="rtl">
+        {jawi}
+      </text>
+    </svg>
+  ) : (
+    <b dir="rtl" className={className}>
+      {jawi}
+    </b>
+  );
 // Kad contoh yang dibesarkan
 export function Zoom({ items, index, move, close }) {
   const ref = useRef();
@@ -98,6 +113,7 @@ export function Zoom({ items, index, move, close }) {
     d.showModal();
     return () => (synth?.cancel(), senyap());
   }, []);
+  useEffect(() => void sebutKad(rumi, jawi), [index]); // terus berbunyi apabila kad dibuka atau ditukar
   return (
     <dialog
       ref={ref}
@@ -115,9 +131,7 @@ export function Zoom({ items, index, move, close }) {
           <X />
         </button>
         {pic && <img src={art(pic)} alt="" />}
-        <b dir="rtl" className={jawi.length > 16 ? "long" : ""}>
-          {jawi}
-        </b>
+        <Aksara rumi={rumi} jawi={jawi} className={jawi.length > 16 ? "long" : ""} />
         <h2>{rumi}</h2>
         <Speak text={rumi} jawi={jawi} />
         <div className="line">

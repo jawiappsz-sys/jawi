@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowLeft,
@@ -16,7 +16,8 @@ import { Story, Montage } from "./montaj";
 import { art, pickArt, scene } from "./illustrations";
 import { Trace, tone } from "./play";
 import { SuisTahap, tahapAkhir } from "./tahap";
-import { Zoom, Meter, confetti } from "./effects";
+import { Aksara, Meter, Speak, Zoom, confetti } from "./effects";
+import { sebutKad, senyap } from "./bunyi";
 import { pesan } from "./jaga";
 import { GameUtama } from "./arked.jsx";
 import { gameBab } from "./arked";
@@ -244,11 +245,13 @@ function Tracing({ c, finishTrace }) {
     [selected, choose] = useState(0),
     [r, j] = pairs[selected],
     [tahap, tukar] = useState(() => Math.max(0, tahapAkhir("tekap")));
+  useEffect(() => (sebutKad(r, j), senyap), [selected]);
   return (
     <section className="panel center">
       <SuisTahap game="tekap" tahap={tahap} tukar={tukar} />
       {pickArt(r) && <img className="gamePic" src={art(pickArt(r))} alt="" />}
       <h2>{r}</h2>
+      <Speak text={r} jawi={j} />
       <p>Ikut tulisan pudar dengan jari, dari kanan ke kiri.</p>
       <Trace key={selected + "-" + tahap} word={j} tahap={tahap} done={() => finishTrace(c.id)} />
       <div className="line pager">
@@ -389,7 +392,7 @@ function Lesson({ c, s, go, openLesson, data, finishTopic }) {
                     {pickArt(a) && !hidden && (
                       <img src={art(pickArt(a))} alt="" />
                     )}
-                    <b dir="rtl">{b}</b>
+                    <Aksara rumi={a} jawi={b} />
                     <span>{hidden && !revealed.includes(i) ? "?" : a}</span>
                   </button>
                 ))}

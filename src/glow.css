@@ -1257,3 +1257,18 @@ img[src^="/montaj/obj6"],img[src^="/montaj/obj7"],img[src="/montaj/obj80.webp"]{
 @media(max-width:345px){header .line{gap:4px}.kid span{max-width:35px}}
 
 .keylink{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;color:white;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+
+/* Huruf tunggal pada garisan */
+.aksara {
+  display: block;
+  width: min(100%, 132px);
+  margin: 0 auto;
+}
+.aksara text {
+  font-family: "Noto Naskh Arabic", serif;
+  font-weight: 600;
+  fill: #5a1fc0;
+}
+.zoomcard .aksara {
+  width: min(70%, 240px);
+}

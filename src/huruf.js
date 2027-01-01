@@ -1,6 +1,9 @@
 // Cara menulis 37 huruf Jawi tunggal. Urutan goresan dan kedudukan pada garisan mengikut buku rujukan (halaman "Cara Menulis Huruf Jawi Tunggal dengan Betul").
 // Kanvas 600 × 244, garisan pada y = 164. "|" = pensel membelok tajam tanpa diangkat; setiap goresan baharu = pensel diangkat.
 export const GARISAN = 164;
+// Fon Naskh menurunkan perut lam, ya dan ye di bawah garisan. Dalam jadual Cikgu Ila tiga huruf ini duduk di atas garisan,
+// jadi bentuk tunggalnya dinaikkan (nisbah saiz fon). Huruf lain sudah tepat pada garis asas fon.
+export const naikHuruf = (aksara) => (["ل", "ي", "ى"].includes(aksara) ? 0.255 : 0);
 const BA = ["350 94 357 124 347 146 300 156 262 153 245 137 244 110"],
   HA = ["258 114 268 99 300 107 346 112 | 346 112 304 124 276 148 265 178 279 203 310 209 346 198"],
   DAL = ["306 92 320 118 326 142 312 154 286 157 260 149"],
