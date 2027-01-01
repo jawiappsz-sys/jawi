@@ -103,7 +103,7 @@ await goto(a, "/profil"); await a.locator(".anak").waitFor(); await gmbr(a, "pro
 await tambah(a, "Adik", 3); assert.equal(await bintang(a), "0"); assert((await a.getAttribute(".kid img", "src")).endsWith("a3.webp"));
 await goto(a, "/hasil"); assert.equal(await a.getByText("Cuba sekali lagi").count(), 0);
 await goto(a, "/bab/1"); await a.waitForSelector(".topic"); assert.equal(await a.locator(".topic.done").count(), 0);
-await goto(a, "/bab/1/nota/1"); await a.locator(".dock .lime").click(); await until("bacaan adik", async () => (await dalam("k2.baca1-0")) === true); assert(await dalam("k2.hari")); assert(await dalam("k2.last"));
+await goto(a, "/bab/1/nota/1"); await a.locator(".dock .lime").click(); await until("bacaan adik", async () => (await dalam("k2.baca1-0")) === true); await until("hari dan kedudukan adik", async () => (await dalam("k2.hari")) && (await dalam("k2.last")));
 await goto(a, "/bab/5/main"); await a.locator(".arkedkad").click(); await a.locator('[data-tahap="senang"]').click();
 const f = await (await a.waitForSelector(".arkedmain iframe")).contentFrame(); await f.waitForFunction(() => window.JAWI?.bab === 5); await f.evaluate(() => parent.postMessage({ sumber: "arked-jawi", jenis: "tamat", bintang: 2, betul: 4, jumlah: 5 }, location.origin));
 await until("permainan adik", async () => (await rows("select * from jawiz_sejarah where anak=2 and jenis='main' and bintang=2")).length === 1); await utuh();
