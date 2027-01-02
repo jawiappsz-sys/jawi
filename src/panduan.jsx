@@ -63,7 +63,7 @@ const faq = [
   ["Bolehkah dua orang guna satu telefon?", profilLast() ? "Boleh. Setiap kali JawiZ dibuka, pilih siapa yang belajar. Untuk bertukar di tengah jalan, ketik gambar watak di penjuru atas dan pilih profil lain." : "Boleh. Log keluar dalam Profil, kemudian masuk dengan e-mel yang lain. Kemajuan setiap akaun berasingan."],
   ["Bagaimana tahu bab mana yang perlu diulang?", "Buka Hasil Saya. Bab yang markah kuiznya di bawah 60% disenaraikan di bawah “Cuba sekali lagi”."],
   ["Dahulu belajar tanpa akaun. Hilangkah jika log masuk?", "Tidak. Kemajuan pada peranti itu dipindahkan ke akaun yang pertama masuk."],
-  ["E-mel saya Yahoo, bukan Gmail. Boleh masuk?", caraLast().emel ? "Boleh. Di halaman pertama, taip alamat Yahoo kamu di bawah butang Google, kemudian masukkan kod yang dihantar ke e-mel itu." : "Boleh. Di halaman pertama, buka “Guna Yahoo atau e‑mel lain” dan ikut empat langkahnya. Selepas itu, butang Google berfungsi dengan alamat Yahoo kamu."],
+  ["E-mel saya Yahoo, bukan Gmail. Boleh masuk?", "Boleh. Di halaman pertama, taip alamat Yahoo kamu di bawah butang Google, kemudian masukkan kod yang dihantar ke e-mel itu."],
   ["Google tidak membenarkan log masuk.", "Buka JawiZ dalam Chrome atau Safari. Google menyekat log masuk daripada pelayar dalam aplikasi seperti Instagram dan Facebook."],
   ["Kenapa butang “Dengar” tiada?", "Butang itu muncul jika peranti mempunyai suara Bahasa Melayu atau Bahasa Indonesia. Suara boleh ditambah dalam tetapan bahasa peranti."],
   ["Bagaimana mematikan muzik?", "Tekan butang not muzik di bahagian atas game, kuiz atau nota. JawiZ mengingati pilihan kamu untuk semua skrin."],

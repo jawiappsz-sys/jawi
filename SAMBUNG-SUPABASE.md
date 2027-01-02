@@ -16,6 +16,8 @@ Butang "Masuk dengan Google" muncul sendiri di JawiZ. Tidak perlu terbitkan semu
 
 ## Log masuk dengan e-mel selain Gmail
 
+**Sudah dihidupkan pada 2 Januari 2027.** Kod dihantar oleh Resend (pelan percuma: 100 e-mel sehari, 3,000 sebulan) daripada `jawiz@teacherila.com`. Rekod DNS `resend._domainkey`, `send`, `rsend` dan `_dmarc` berada di Cloudflare; jangan padam. Templat e-mel: `emel-kod.html`, dipakai untuk **Confirm sign up** dan **Magic link or OTP**. Had: 60 e-mel sejam, 60 saat bagi setiap murid.
+
 Murid menaip e-mel, menerima kod 6 digit dan masuk tanpa kata laluan. Ruang e-mel muncul sendiri di JawiZ apabila Email dihidupkan, jadi buat ikut turutan ini:
 
 1. **Authentication → Emails → SMTP Settings**: hidupkan custom SMTP dahulu. Penghantar asal Supabase hanya menghantar kepada ahli projek.
