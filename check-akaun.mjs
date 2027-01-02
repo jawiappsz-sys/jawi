@@ -84,6 +84,8 @@ const TETAMU = { profile: { name: "Tetamu", watak: 1 }, "baca3-0": true, "tarik-
 const bekas = (p) => p.evaluate((d) => (localStorage["jawiz.guest"] = JSON.stringify(d)), TETAMU);
 const lama = await device({ google: true });
 await lama.locator(".google").waitFor(); assert.equal(await lama.locator(".tetamu,.input").count(), 0);
+await lama.locator(".yahoo summary").click(); assert.match(await lama.locator(".yahoo a").getAttribute("href"), /^https:\/\/accounts\.google\.com\/SignUpWithoutGmail/); assert.equal(await lama.locator(".yahoo li").count(), 4);
+for (const w of [320, 390, 768, 1280]) { await lama.setViewportSize({ width: w, height: 800 }); assert(await lama.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "melimpah yahoo " + w); await lama.screenshot({ path: (process.env.QA || "qa") + "/yahoo-" + w + ".png", fullPage: true }).catch(() => {}); } await lama.setViewportSize({ width: 390, height: 844 });
 await bekas(lama); await lama.evaluate(() => history.replaceState({ nama: true }, ""));
 for (const u of ["/", "/bab/1/nota/1", "/permainan", "/lembaran", "/video", "/cerita", "/profil", "/hasil"]) {
   await lama.goto(base + u); await lama.getByText("Kemajuan kamu pada peranti ini masih ada").waitFor(); assert.equal(await lama.locator(".kid,.dock,.input,nav").count(), 0, u);
@@ -181,7 +183,7 @@ const t9 = Date.now(); await a.goto(base + "/bab/1"); await a.waitForSelector(".
 console.log("9. Belajar di luar talian dengan sesi lama");
 // 10. E-mel selain Gmail: kod dihantar, kod salah ditolak, kemajuan disimpan, halaman yang dibuka dikekalkan
 const y = { google: true, emel: true, sibuk: true }, e = await device(y, "/bab/3"), gmbr = (n) => e.screenshot({ path: (process.env.QA || "qa") + "/emel-" + n + ".png", fullPage: true }).catch(() => {});
-await e.getByText("sama semasa pembelian").waitFor(); await e.locator(".emel .input").fill(" Murid@Yahoo.com "); await gmbr(1);
+await e.getByText("sama semasa pembelian").waitFor(); await e.locator(".emel").waitFor(); assert.equal(await e.locator(".yahoo").count(), 0); await e.locator(".emel .input").fill(" Murid@Yahoo.com "); await gmbr(1);
 await e.getByText("Hantar kod ke e-mel").click(); await e.getByText("Tunggu sebentar").waitFor(); y.sibuk = false;
 await e.getByText("Hantar kod ke e-mel").click(); await e.getByText("murid@yahoo.com").waitFor(); assert(await e.getByText("Hantar semula (").isDisabled());
 await e.locator(".kod").fill("999999"); await e.locator(".emel .lime").click(); await e.getByText("Kod itu salah").waitFor(); await gmbr(2);

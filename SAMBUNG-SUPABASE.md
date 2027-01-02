@@ -23,6 +23,8 @@ Murid menaip e-mel, menerima kod 6 digit dan masuk tanpa kata laluan. Ruang e-me
 3. **Sign In / Providers → Email**: hidupkan, tetapkan Email OTP Length kepada 6. Biarkan **Confirm email** hidup.
 4. **Rate Limits**: naikkan had e-mel sejam (asalnya 30).
 
+Selagi Email belum dihidupkan, halaman pertama menunjukkan panel **Guna Yahoo atau e-mel lain**: murid mendaftarkan alamat Yahoo sebagai akaun Google, kemudian masuk dengan butang Google. Panel itu hilang sendiri apabila Email dihidupkan.
+
 Sesi kata laluan ditolak oleh `jawiz_dalaman.sesi_sah()` kerana JawiZ tidak menggunakan kata laluan.
 
 ## Apa yang disimpan

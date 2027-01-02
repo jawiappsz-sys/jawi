@@ -58,7 +58,7 @@ const check = async () => {
   const e = await p.evaluate(() => ({
     over: document.documentElement.scrollWidth - innerWidth,
     broken: [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src),
-    noname: [...document.querySelectorAll("button,a")].filter((b) => !(b.innerText.trim() || b.getAttribute("aria-label"))).map((b) => b.outerHTML.slice(0, 90)),
+    noname: [...document.querySelectorAll("button,a")].filter((b) => b.checkVisibility() && !(b.innerText.trim() || b.getAttribute("aria-label"))).map((b) => b.outerHTML.slice(0, 90)),
     lost: document.body.innerText.includes("Alamat ini tiada") || document.body.innerText.includes("tersangkut"),
   }));
   if (e.over > 0 || e.broken.length || e.noname.length || e.lost) throw Error("susun atur " + p.url() + " " + JSON.stringify(e));

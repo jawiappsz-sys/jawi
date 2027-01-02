@@ -12,6 +12,8 @@ import {
   ArrowRight,
   CircleCheck,
   CloudOff,
+  ExternalLink,
+  Mail,
   Trash2,
 } from "lucide-react";
 // Logo rasmi Google untuk butang log masuk
@@ -92,7 +94,7 @@ export function Emel({ disabled, ke }) {
   }
   return (
     <form className="emel" onSubmit={untuk ? masuk : minta}>
-      <p className="atau"><span>atau</span></p>
+      <p className="atau"><span>atau guna Yahoo dan e-mel lain</span></p>
       {untuk ? (
         <>
           <p className="kodke">
@@ -129,7 +131,7 @@ export function Emel({ disabled, ke }) {
       ) : (
         <>
           <label>
-            Guna e-mel lain
+            Alamat e-mel kamu
             <input
               key="emel"
               className="input"
@@ -147,13 +149,33 @@ export function Emel({ disabled, ke }) {
           <button className="lime wide" disabled={disabled || busy || !emel.trim()}>
             {busy ? "Menghantar…" : "Hantar kod ke e-mel"}
           </button>
-          <p className="fine">Yahoo, Outlook, iCloud dan e-mel lain boleh digunakan. Tiada kata laluan diperlukan.</p>
+          <p className="fine">Yahoo, Outlook, iCloud dan e-mel lain boleh digunakan. Kamu akan menerima kod, jadi tiada kata laluan diperlukan.</p>
         </>
       )}
       <p className="fine" role="status">{msg}</p>
     </form>
   );
 }
+// Selagi kod e-mel belum dihidupkan: alamat Yahoo boleh dijadikan akaun Google, kemudian butang Google berfungsi dengannya
+export const YahooGoogle = () => (
+  <details className="silap yahoo">
+    <summary>
+      <Mail size={20} /> Guna Yahoo atau e‑mel lain
+    </summary>
+    <div>
+      <p>Google memaparkan “tidak ditemui”? Daftarkan alamat Yahoo kamu dengan Google dahulu. Percuma, sekali sahaja, dan kamu tidak perlu membuat Gmail.</p>
+      <ol>
+        <li>Tekan <b>Daftar e-mel dengan Google</b> di bawah dan isi nama.</li>
+        <li>Apabila diminta alamat e-mel, pilih untuk guna <b>e‑mel sedia ada</b>. Taip alamat Yahoo semasa pembelian.</li>
+        <li>Buka Yahoo Mail, salin kod daripada Google, kemudian cipta kata laluan.</li>
+        <li>Kembali ke sini, tekan <b>Masuk dengan Google</b> dan pilih alamat Yahoo itu.</li>
+      </ol>
+      <a className="soft wide" href="https://accounts.google.com/SignUpWithoutGmail?hl=ms" target="_blank" rel="noopener noreferrer">
+        Daftar e-mel dengan Google <ExternalLink size={18} />
+      </a>
+    </div>
+  </details>
+);
 export function Profile({ profilAda, adik, anak, semua, gambar, pilihAnak, tambahAnak, padamAnak, account, google, emel, pending, profile, save, install, go, wipe }) {
   const [name, set] = useState(profile.name),
     [pic, select] = useState(profile.pic),
@@ -264,7 +286,7 @@ export function Profile({ profilAda, adik, anak, semua, gambar, pilihAnak, tamba
               <Google path="/profil" say={say} />
             </>
           )}
-          {emel && <Emel />}
+          {emel ? <Emel /> : google && <YahooGoogle />}
           <p className="fine">
             {enabled && "Tanpa akaun · "}Kemajuan disimpan dalam pelayar ini sahaja.
           </p>
@@ -376,7 +398,7 @@ export function Welcome({ enter, ready, google, emel, account, note, go, naming,
               )}
               <p className="beli">Log masuk dengan e-mel yang <b>sama semasa pembelian</b>.</p>
               <Google disabled={!ready} path={location.pathname} say={say} />
-              {emel && <Emel disabled={!ready} />}
+              {emel ? <Emel disabled={!ready} /> : google && <YahooGoogle />}
               <p className="fine">
                 {ada
                   ? "Kemajuan kamu pada peranti ini masih ada. Log masuk untuk menyambungnya."

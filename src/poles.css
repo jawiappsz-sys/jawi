@@ -949,3 +949,10 @@ summary:focus-visible {
 .anak + .panel h2, .siapa h1 { overflow-wrap: anywhere; }
 .pilihanak:disabled { opacity: 1; filter: none; cursor: default; }
 .pilihanak em { margin-left: 62px; flex-basis: 100%; }
+/* E-mel Yahoo sementara kod e-mel belum dihidupkan */
+.yahoo { margin: 14px 0 4px; }
+.yahoo summary { gap: 10px; line-height: 1.25; }
+.yahoo ol { margin: 10px 0 14px; padding-left: 22px; line-height: 1.5; }
+.yahoo li + li { margin-top: 6px; }
+.yahoo a { margin-bottom: 12px; }
+.emel .atau { text-align: center; }
